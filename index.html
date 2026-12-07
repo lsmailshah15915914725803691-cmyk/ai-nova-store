@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#131921">
+<meta name="description" content="AI NOVA STORE - discover and download AI assistants for Android, Windows, iOS and Web.">
+<script src="firebase-config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<title>AI NOVA STORE | AI assistants for everyone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+<script>window.NOVA_LOGO="data:image/svg+xml,"+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#3A8DFF'/><stop offset='1' stop-color='#9472FF'/></linearGradient></defs><circle cx='50' cy='50' r='50' fill='url(#g)'/><text x='50' y='68' font-size='56' font-family='Arial,sans-serif' font-weight='700' fill='#fff' text-anchor='middle'>N</text></svg>");</script>
+<style>
+:root{--bg:#EAEDED;--card:#fff;--ink:#0F1111;--muted:#565959;--link:#007185;--line:#D5D9D9;--soft:#F0F2F2;--price:#B12704;--hd:#131921;--nav:#232F3E;--or:#FF9900;--yel:#FFD814;--yel2:#F7CA00;--buy:#FFA41C;--star:#F08804;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);background:var(--hd)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1318;--card:#1A2128;--ink:#ECF0F2;--muted:#A9B4BC;--link:#4FC3D9;--line:#334048;--soft:#232C34;--price:#FF8A70;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1318;--card:#1A2128;--ink:#ECF0F2;--muted:#A9B4BC;--link:#4FC3D9;--line:#334048;--soft:#232C34;--price:#FF8A70;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+h1,h2,.logo{font-family:Outfit,system-ui,sans-serif}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:var(--link)}
+.w{max-width:1500px;margin:0 auto;padding:0 14px}
+/* header */
+.hd{background:var(--hd);color:#fff}
+.hd .in{display:flex;align-items:center;gap:12px;padding:10px 14px;flex-wrap:wrap;max-width:1500px;margin:0 auto}
+.logo{font:800 26px/1 Outfit,sans-serif;letter-spacing:-.3px;color:#fff;text-decoration:none;white-space:nowrap;padding:6px 8px;border:1px solid transparent;border-radius:3px}
+.logo b{color:var(--or)}.logo:hover{border-color:#fff}
+.sb{flex:1;display:flex;min-width:240px;order:3;width:100%}
+.sb{border-radius:12px;overflow:hidden;box-shadow:0 0 0 2px transparent}.sb:focus-within{box-shadow:0 0 0 3px var(--or)}
+.sb select{background:#EDEDED;color:#333;border:0;padding:0 6px 0 10px;width:82px;font-size:14px}
+.sb input{flex:1;min-width:0;border:0;padding:11px 12px;font-size:16px;color:#0F1111;background:#fff}
+.sb button{background:var(--or);border:0;width:50px;font-size:20px;color:#111}
+.sb button:hover{background:#FA8900}
+.acts{display:flex;gap:6px;margin-left:auto;align-items:center}
+.hb{background:none;border:1px solid transparent;color:#fff;padding:7px 8px;border-radius:8px;font-weight:700;white-space:nowrap}
+@media(max-width:520px){.hide-s{display:none}}.hb:hover{border-color:#fff}
+.cnt{color:var(--or);font-weight:800}
+@media(min-width:760px){.sb{order:0;width:auto}.acts{margin-left:0}}
+.sub{background:var(--nav);color:#fff;display:flex;gap:2px;overflow-x:auto;padding:0 8px}
+.sub button{background:none;border:1px solid transparent;color:#fff;padding:9px 11px;white-space:nowrap;font-size:14px;border-radius:3px}
+.sub button:hover,.sub button.on{border-color:#fff}
+/* banner */
+.ban{position:relative;background:radial-gradient(500px 260px at 88% 10%,#FFB84D55,transparent),radial-gradient(520px 300px at 0% 100%,#3DD9C455,transparent),linear-gradient(120deg,#14284A,#245C86 60%,#3E9AA6);color:#fff;padding:38px 0 150px;overflow:hidden}
+.ban.solo{padding-bottom:64px}.ban.solo:after{display:none}
+.pill{display:inline-block;background:#ffffff26;border:1px solid #ffffff40;border-radius:99px;padding:4px 12px;font-size:13px;margin-bottom:12px;backdrop-filter:blur(6px)}
+.ban:after{content:"";position:absolute;inset:auto 0 0;height:140px;background:linear-gradient(transparent,var(--bg))}
+.ban h1{font:700 clamp(26px,5vw,44px)/1.1 Arial,sans-serif;margin:0 0 8px;max-width:20ch}
+.ban p{margin:0 0 16px;max-width:52ch;font-size:17px;opacity:.95}
+.cta{background:var(--yel);color:#0F1111;border:1px solid var(--yel2);border-radius:20px;padding:9px 20px;font-weight:600}.cta:hover{background:var(--yel2)}
+.ban .art{position:absolute;right:5%;top:10px;font-size:150px;opacity:.14;pointer-events:none}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:-118px;position:relative;z-index:2}
+@media(max-width:759px){.cats{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:6px}.cc{min-width:80%;scroll-snap-align:start}.mg{grid-template-columns:1fr 1fr 1fr!important}.mi{font-size:24px!important}}
+.cc{background:var(--card);padding:18px;border-radius:16px;box-shadow:0 6px 20px #0002}
+.cc h2{font-size:20px;margin:0 0 12px;font-weight:700}
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mini{background:none;border:0;text-align:left;padding:0;color:var(--ink);font-size:12px}
+.mi{display:grid;place-items:center;aspect-ratio:1;background:var(--soft);border-radius:14px;font-size:34px;overflow:hidden;margin-bottom:4px}
+.mi img,.pimg img,.big img,.ci img{width:100%;height:100%;object-fit:cover}
+.mini span.n{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ph{color:var(--muted);font-size:13px;grid-column:1/-1;padding:18px 0}
+.see{background:none;border:0;color:var(--link);padding:12px 0 0;font-size:14px}.see:hover{text-decoration:underline;color:#C7511F}
+.bx{background:var(--card);margin-top:16px;padding:18px;border-radius:16px;box-shadow:0 4px 16px #0001}
+.bx h2{margin:0 0 12px;font-size:21px}
+.hs{display:flex;gap:14px;overflow-x:auto;padding-bottom:6px}.hs .pc{width:150px;flex-shrink:0;border:0}
+/* product cards */
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.top select{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:8px;padding:6px 8px}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:12px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:16px;transition:box-shadow .2s;display:flex;flex-direction:column;overflow:hidden}
+.pimg{border:0;padding:0;background:var(--soft);aspect-ratio:1;display:grid;place-items:center;font-size:64px;overflow:hidden;color:var(--ink);margin:8px;border-radius:12px}
+.pc:hover{box-shadow:0 8px 24px #0002}
+.tl{width:100%;height:100%;display:grid;place-items:center;color:#fff;font-weight:800;font-family:Outfit,sans-serif;text-shadow:0 2px 8px #0004}
+.pb{padding:10px 12px 14px;display:flex;flex-direction:column;gap:3px;flex:1}
+.pt{background:none;border:0;padding:0;text-align:left;color:var(--ink);font-size:15px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pt:hover{color:#C7511F}
+.rt{font-size:13px;color:var(--link)}.st{color:var(--star);letter-spacing:1px}
+.pp{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}.amt{font-size:21px;font-weight:500}.cur{font-size:13px;align-self:flex-start;margin-top:3px}
+.mrp{font-size:12px;color:var(--muted);text-decoration:line-through}.off{font-size:12px;color:var(--price)}
+.pd2{font-size:12px;color:var(--muted);margin-bottom:6px}
+.ab{margin-top:auto;font-weight:600;background:var(--yel);color:#0F1111;border:1px solid var(--yel2);border-radius:20px;padding:7px 10px;font-size:13px}.ab:hover{background:var(--yel2)}
+.empty{grid-column:1/-1;padding:40px 10px;text-align:center;color:var(--muted)}
+/* footer */
+.tt{background:#37475A;color:#fff;text-align:center;padding:14px;margin-top:30px;font-size:13px;border:0;width:100%}
+.ft{background:var(--nav);color:#DDD;padding:30px 14px;font-size:14px}
+.ft .g{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.ft b{color:#fff;display:block;margin-bottom:6px}.ft a{display:block;color:#DDD;text-decoration:none;margin:4px 0}
+.ft2{background:var(--hd);color:#aaa;text-align:center;padding:16px;font-size:12px}
+/* modals */
+.modal{position:fixed;inset:0;z-index:50;background:#000a;display:none;place-items:center;padding:12px}.modal.show{display:grid}
+.dlg{width:min(940px,100%);max-height:92vh;overflow:auto;background:var(--card);border-radius:18px;padding:20px;position:relative}
+.dlg.sm{width:min(560px,100%)}
+@media(max-width:759px){.modal{padding:0;place-items:end center}.dlg,.dlg.sm{width:100%;border-radius:20px 20px 0 0;max-height:90vh;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}}
+.x{position:absolute;right:10px;top:8px;border:0;background:var(--soft);color:var(--ink);width:34px;height:34px;border-radius:50%;font-size:20px}
+.pd{display:grid;grid-template-columns:1fr;gap:18px;margin-top:10px}
+@media(min-width:760px){.pd{grid-template-columns:260px 1fr 250px}}
+.big{aspect-ratio:1;background:var(--soft);border-radius:20px;display:grid;place-items:center;font-size:110px;overflow:hidden}
+.pd h2{margin:0 0 4px;font-size:24px;line-height:1.2}
+.pd hr{border:0;border-top:1px solid var(--line);margin:10px 0}
+.desc{white-space:pre-wrap;color:var(--ink)}
+.buy{border:1px solid var(--line);border-radius:8px;padding:14px;align-self:start;display:grid;gap:8px}
+.buy .amt{font-size:28px}
+.b1,.b2,.b3{border-radius:20px;padding:9px;text-align:center;text-decoration:none;display:block;border:1px solid;font-size:14px;color:#0F1111}
+.b1{background:var(--yel);border-color:var(--yel2)}.b2{background:var(--buy);border-color:#FF8F00}.b3{background:var(--soft);border-color:var(--line);color:var(--ink)}
+.b2[disabled]{opacity:.5;cursor:default}
+.shots{display:flex;gap:8px;overflow-x:auto;margin-top:12px}.shots img{height:200px;border-radius:8px;border:1px solid var(--line)}
+.info{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px;margin:8px 0}.info dt{color:var(--muted)}.info dd{margin:0}
+.ci{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.ci .i{width:64px;height:64px;border-radius:8px;background:var(--soft);display:grid;place-items:center;font-size:30px;overflow:hidden;flex-shrink:0}
+.ci .m{flex:1;min-width:0}.ci a.l,.ci button.l{background:none;border:0;color:var(--link);padding:0;font-size:13px;margin-right:10px}
+.field{display:grid;gap:4px;margin:11px 0}.field label{font-size:13px;font-weight:700}
+.field input,.field select,.field textarea{border:1px solid #888;border-radius:4px;padding:9px;background:var(--card);color:var(--ink);width:100%}
+.field textarea{min-height:80px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.prev{display:flex;gap:6px;flex-wrap:wrap}.prev img{height:52px;border-radius:6px;border:1px solid var(--line)}
+.msg{font-size:13px;margin:8px 0;min-height:18px;color:var(--price)}.msg.ok{color:#067D62}
+.note{background:var(--soft);padding:10px 12px;border-radius:6px;font-size:13px;color:var(--muted)}
+.dng{background:var(--card);border:1px solid #C40000;color:#C40000;border-radius:20px;padding:8px 14px}.dng.sure{background:#C40000;color:#fff}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #007185;outline-offset:2px}
+
+.hd .in{flex-direction:column;align-items:stretch;gap:10px;flex-wrap:nowrap}
+.r1{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.hd .sb{order:0;width:100%;min-width:0}
+.logo{display:flex;align-items:center;gap:9px;font-size:23px;padding:2px 4px}
+.lg{width:40px;height:40px;border-radius:50%;box-shadow:0 0 16px #3A8DFF99;flex-shrink:0}
+@media(min-width:760px){.hd .in{flex-direction:row;align-items:center}.r1{display:contents}.hd .sb{flex:1}.acts{order:2}}
+.sub{padding:0 6px;gap:0;scrollbar-width:none}.sub::-webkit-scrollbar{display:none}
+.sub button{border:0;border-bottom:3px solid transparent;border-radius:0;padding:11px 12px}
+.sub button:hover{background:#ffffff14;border-bottom-color:transparent}.sub button.on{border-bottom-color:var(--or);font-weight:700}
+.ban img.art{display:none;width:150px;height:150px;border-radius:50%;opacity:1;right:6%;top:26px;box-shadow:0 0 50px #4A8CFF99,0 0 0 3px #ffffff22}
+@media(min-width:760px){.ban img.art{display:block}}
+.cr{display:flex;gap:14px;align-items:center}.cr img{width:88px;height:88px;border-radius:50%;box-shadow:0 0 24px #3A8DFF66;flex-shrink:0}
+
+/* sort chips */
+.sorts{display:flex;gap:8px;overflow-x:auto;width:100%;padding:2px 0 6px;scrollbar-width:none}.sorts::-webkit-scrollbar{display:none}
+.sc{white-space:nowrap;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:99px;padding:8px 15px;font-size:14px;transition:background .25s,color .25s,border-color .25s,transform .15s}
+.sc:active{transform:scale(.94)}
+.sc.on{background:#131921;color:#fff;border-color:var(--or);box-shadow:0 0 0 2px #FF990044}
+.amt.free{color:#067D62;font-weight:700}
+.cnt{display:inline-block}
+/* animations */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes popIn{from{opacity:0;transform:scale(.9) translateY(14px)}to{opacity:1;transform:none}}
+@keyframes sheetUp{from{opacity:0;transform:translateY(70px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes slideDown{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:none}}
+@keyframes floaty{50%{transform:translateY(-12px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes shimmer{to{background-position:-200% 0}}
+@keyframes bump{40%{transform:scale(1.7)}}
+@keyframes glow{50%{box-shadow:0 0 70px #4A8CFFcc,0 0 0 3px #ffffff33}}
+.splash{position:fixed;inset:0;z-index:100;background:radial-gradient(600px 420px at 50% 40%,#17356f,#070d1f);display:grid;place-items:center;transition:opacity .6s ease,visibility .6s,transform .6s}
+.splash.out{opacity:0;visibility:hidden;transform:scale(1.08)}
+.sp-in{display:grid;place-items:center;gap:8px;text-align:center;color:#fff;position:relative}
+.sp-in img{width:120px;height:120px;border-radius:50%;position:relative;z-index:1;animation:popIn .9s cubic-bezier(.2,1.2,.3,1) backwards,glow 2.2s ease-in-out .9s infinite}
+.ring{position:absolute;top:-14px;left:50%;margin-left:-74px;width:148px;height:148px;border-radius:50%;border:2px solid transparent;border-top-color:#49d8ff;border-right-color:#9472ff;animation:spin 1.2s linear infinite}
+.sp-in b{font:800 24px Outfit,sans-serif;letter-spacing:.5px;margin-top:16px;animation:fadeUp .7s .35s backwards}
+.sp-in span{color:#a9bde0;font-size:14px;animation:fadeUp .7s .55s backwards}
+body.ready .hd{animation:slideDown .7s cubic-bezier(.2,.8,.2,1) backwards}
+body.ready .ban .w>*{animation:fadeUp .8s cubic-bezier(.2,.8,.2,1) backwards}
+body.ready .ban .w>*:nth-child(2){animation-delay:.12s}body.ready .ban .w>*:nth-child(3){animation-delay:.24s}body.ready .ban .w>*:nth-child(4){animation-delay:.36s}
+.ban img.art{animation:floaty 5s ease-in-out infinite,glow 3s ease-in-out infinite}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+.pc{animation:popIn .55s cubic-bezier(.2,1,.3,1) backwards;transition:box-shadow .25s,transform .25s}.pc:hover{transform:translateY(-4px)}
+.res .pc:nth-child(2),.hs .pc:nth-child(2){animation-delay:.06s}.res .pc:nth-child(3),.hs .pc:nth-child(3){animation-delay:.12s}.res .pc:nth-child(4),.hs .pc:nth-child(4){animation-delay:.18s}.res .pc:nth-child(5),.hs .pc:nth-child(5){animation-delay:.24s}.res .pc:nth-child(n+6),.hs .pc:nth-child(n+6){animation-delay:.3s}
+.cc{animation:fadeUp .6s cubic-bezier(.2,.8,.2,1) backwards}.cc:nth-child(2){animation-delay:.08s}.cc:nth-child(3){animation-delay:.16s}.cc:nth-child(4){animation-delay:.24s}
+.pimg img,.mi img{transition:transform .5s}.pc:hover .pimg img{transform:scale(1.06)}
+.ab,.cta,.b1,.b2,.hb{transition:transform .15s,background .2s,box-shadow .2s}.ab:active,.cta:active,.b1:active,.b2:active{transform:scale(.96)}.cta:hover{box-shadow:0 6px 18px #0004}
+.modal.show{animation:fade .25s backwards}
+.modal.show .dlg{animation:popIn .4s cubic-bezier(.2,1,.3,1) backwards}
+@media(max-width:759px){.modal.show .dlg{animation:sheetUp .45s cubic-bezier(.2,1,.3,1) backwards}}
+.sk{height:250px;border-radius:16px;background:linear-gradient(90deg,var(--soft) 25%,var(--card) 50%,var(--soft) 75%);background-size:200% 100%;animation:shimmer 1.3s linear infinite}
+.big,.d-img{animation:popIn .5s .1s cubic-bezier(.2,1,.3,1) backwards}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.splash{display:none}.rv{opacity:1;transform:none}}
+
+/* mobile header fit */
+html,body{overflow-x:clip}.hd{overflow-x:clip}
+.r1{min-width:0}.logo{min-width:0;flex-shrink:1}.acts{flex-shrink:0}
+@media(max-width:520px){.logo{font-size:20px;gap:7px}.lg{width:34px;height:34px}.hb{padding:7px 6px}.acts{gap:2px}}
+/* filters */
+.fl{max-width:1500px;margin:0 auto;padding:0 14px 10px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;align-items:center}.fl::-webkit-scrollbar{display:none}
+.fc{white-space:nowrap;border:1px solid #ffffff55;background:#ffffff14;color:#fff;border-radius:99px;padding:6px 13px;font-size:13px;transition:background .2s,color .2s,border-color .2s,transform .15s}
+.fc:active{transform:scale(.94)}.fc.on{background:var(--or);border-color:var(--or);color:#111;font-weight:700}
+.fs{width:1px;height:20px;background:#ffffff33;flex-shrink:0}
+a.ab,a.b1,a.b2,a.b3{text-align:center;text-decoration:none;display:block}
+.dc{font-size:12px;color:var(--muted)}
+/* share + reviews */
+.shr{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:10px;margin-top:2px}
+.lnk{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--soft);color:var(--ink);font-size:13px}
+.rvs{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}.rvs h3{margin:0 0 8px;font-size:19px}.rvs h4{margin:16px 0 4px;font-size:16px}
+.rvw{border-bottom:1px solid var(--line);padding:10px 0}.mt{color:var(--muted);font-size:12px}
+.rvw .l{background:none;border:0;color:var(--link);padding:0;font-size:13px;margin-top:4px}
+.stp{display:flex;gap:2px}.stp button{background:none;border:0;font-size:32px;line-height:1;color:var(--star);padding:2px 3px}
+</style>
+</head>
+<body>
+<div class="splash" id="splash" aria-hidden="true"><div class="sp-in"><div class="ring"></div><img src="nova-logo.png" onerror="this.onerror=null;this.src=NOVA_LOGO" alt=""><b>AI NOVA STORE</b><span>Discover the future of AI apps</span></div></div>
+<header class="hd"><div class="in"><div class="r1"><a class="logo" href="#top"><img class="lg" src="nova-logo.png" onerror="this.onerror=null;this.src=NOVA_LOGO" alt="">ai nova<b>.store</b></a><div class="acts"><button class="hb" id="adminOpen" hidden aria-label="Upload app">+<span class="hide-s"> Upload</span></button><button class="hb" id="authBtn">Sign in</button><button class="hb" id="subOpen" hidden aria-label="Submit your AI">＋<span class="hide-s"> Submit your AI</span></button><button class="hb" id="revOpen" hidden>📝<span class="hide-s"> Reviews</span> <span class="cnt" id="rvn">0</span></button><button class="hb" id="cartBtn" aria-label="Cart">🛒<span class="hide-s"> Cart</span> <span class="cnt" id="cn">0</span></button></div></div><form class="sb" id="sf" role="search"><select id="sCat" aria-label="Category"><option value="All">All</option><option value="AI Assistant">AI</option><option value="Voice Assistant">Voice</option><option value="Coding Assistant">Coding</option><option value="Creative Assistant">Creative</option></select><input id="q" type="search" placeholder="Search AI assistants" aria-label="Search"><button type="submit" aria-label="Search">⌕</button></form></div>
+<div class="fl" id="fl" role="group" aria-label="Filters"><button class="fc" data-fp="free">Free</button><button class="fc" data-fp="paid">Paid</button><span class="fs"></span><button class="fc" data-fo="Android">Android</button><button class="fc" data-fo="Windows">Windows</button><button class="fc" data-fo="iOS">iOS</button><button class="fc" data-fo="Web">Web</button><span class="fs"></span><button class="fc" data-f4>4★ &amp; up</button><button class="fc" data-fclear hidden>✕ Clear</button></div>
+<nav class="sub" id="sub"><button data-cat="All" class="on">☰ All</button><button data-cat="__deals">Today’s Deals</button><button data-cat="AI Assistant">AI Assistants</button><button data-cat="Voice Assistant">Voice AI</button><button data-cat="Coding Assistant">Coding AI</button><button data-cat="Creative Assistant">Creative AI</button></nav></header>
+
+<section class="ban" id="top"><div class="w"><span class="pill" id="bl">✦ AI NOVA STORE</span><h1 id="bt">Find the right AI assistant</h1><p id="bp">Chat, voice, coding and creativity, all in one store.</p><button class="cta" id="bc" data-go="res">Shop now</button></div><img class="art" src="nova-logo.png" onerror="this.onerror=null;this.src=NOVA_LOGO" alt=""></section>
+
+<main class="w">
+  <div class="cats" id="cats"></div>
+  <div class="bx" id="newBox" hidden><h2>New arrivals</h2><div class="hs" id="newRow"></div></div>
+  <div class="bx" id="res"><div class="top"><h2 style="margin:0" id="rh">All apps</h2><div class="sorts" id="sorts" role="group" aria-label="Sort by"><button class="sc on" data-sort="new">Newest</button><button class="sc" data-sort="lo">Price: Low to high</button><button class="sc" data-sort="hi">Price: High to low</button><button class="sc" data-sort="rate">Top rated</button><button class="sc" data-sort="dl">Most downloaded</button></div></div><div class="res" id="grid"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div></div>
+</main>
+
+<button class="tt" id="tt">Back to top</button>
+<div class="ft"><div class="g"><div class="cr"><img src="ismailgptx-logo.png" onerror="this.style.display='none'" alt="IsmailGPT X logo"><div><b>AI NOVA STORE</b>An independent store for AI assistants, created by Ismail Shah (IsmailGPT X).</div></div><div><b>Shop</b><a href="#res" data-cat="AI Assistant">AI Assistants</a><a href="#res" data-cat="Voice Assistant">Voice AI</a><a href="#res" data-cat="Coding Assistant">Coding AI</a></div><div><b>Good to know</b>Check the developer and link before installing any app.<a href="#top" data-priv>Privacy</a></div></div></div>
+<div class="ft2">© <span id="yr"></span> AI NOVA STORE · Discover · Explore · Innovate</div>
+
+<div class="modal" id="dm"><div class="dlg"><button class="x" data-close aria-label="Close">×</button><div id="db"></div></div></div>
+<div class="modal" id="cm"><div class="dlg sm"><button class="x" data-close aria-label="Close">×</button><h2 style="margin:0 0 6px">Shopping Cart</h2><div id="cb"></div></div></div>
+<div class="modal" id="sm"><div class="dlg sm"><button class="x" data-close aria-label="Close">×</button><h2 style="margin:0 0 6px">Your AI apps</h2>
+<p class="note">Add your own AI to the store. It goes live only after the store owner approves it. Until then only you and the store owner can see it. Nobody else can edit or remove your app.</p>
+<p class="note" id="subNote" hidden style="margin-top:10px">Please sign in (top right) to submit an app.</p>
+<button class="b2" id="subNew" data-subnew style="width:100%;margin:12px 0">＋ Add your AI</button><div id="sml"></div></div></div>
+<div class="modal" id="pv"><div class="dlg sm"><button class="x" data-close aria-label="Close">×</button><h2 style="margin:0 0 8px">Privacy</h2>
+<div class="desc" style="font-size:14px">• You sign in with Google. Your email is only used for sign-in and is never shown to other users. We do not collect your phone number or location.
+• The name you type on a review or app is public. Everything else stays hidden from other users.
+• An app you submit is private (you and the store owner only) until the owner approves it.
+• Only you can edit or ask to remove your own app. Other users cannot change it.
+• Reviews are shown only after approval. Download counts show a number only, never who downloaded.
+• The store owner can remove any content that is unsafe or misleading.</div></div></div>
+<div class="modal" id="rm"><div class="dlg sm"><button class="x" data-close aria-label="Close">×</button><h2 style="margin:0 0 6px">Approvals</h2><div id="rq"></div></div></div>
+<div class="modal" id="am"><div class="dlg sm"><button class="x" data-close aria-label="Close">×</button>
+<h2 id="ft" style="margin:0 0 8px">Upload an app</h2>
+<p class="note" id="noteA">Only you see this form. Images upload to the store. APK files can’t be uploaded here, so keep your APK on Google Drive or GitHub Releases and paste the https link below.</p>
+<p class="note" id="noteU" hidden>Your app is private until the store owner approves it. Use https links only. Images must be links (https://...).</p>
+<form id="af">
+<div class="field"><label for="fN">App name *</label><input id="fN" required maxlength="45"></div>
+<div class="two"><div class="field"><label for="fC">Category *</label><select id="fC"><option>AI Assistant</option><option>Voice Assistant</option><option>Coding Assistant</option><option>Creative Assistant</option></select></div><div class="field"><label for="fP">Platform</label><select id="fP"><option>Android</option><option>Windows</option><option>iOS</option><option>Web</option></select></div></div>
+<div class="two"><div class="field"><label for="fPr">Price in ₹ (0 = free)</label><input id="fPr" type="number" min="0" step="1" value="0"></div><div class="field"><label for="fM">Old price ₹ (optional)</label><input id="fM" type="number" min="0" step="1"></div></div>
+<div class="two" id="rowR"><div class="field"><label for="fR">Rating 0–5 (optional)</label><input id="fR" type="number" min="0" max="5" step="0.1"></div><div class="field"><label for="fRc">Number of ratings (optional)</label><input id="fRc" type="number" min="0" step="1"></div></div>
+<div class="two"><div class="field"><label for="fV">Version</label><input id="fV" maxlength="20" placeholder="1.0.0"></div><div class="field" id="fldDl"><label for="fDl">Starting downloads (optional)</label><input id="fDl" type="number" min="0" step="1"></div></div>
+<div class="field"><label for="fDv">Developer name (shown publicly, optional)</label><input id="fDv" maxlength="40"></div>
+<div class="field"><label for="fS">Short description *</label><input id="fS" required maxlength="110"></div>
+<div class="field"><label for="fD">Full description</label><textarea id="fD" maxlength="1500"></textarea></div>
+<div class="field"><label for="fL">Download or app link</label><input id="fL" type="url" placeholder="https://..."></div>
+<div class="field" id="fldIu" hidden><label for="fIu">Icon image link (https, optional)</label><input id="fIu" type="url" placeholder="https://..."></div>
+<div class="field" id="fldI"><label for="fI">App icon (image)</label><input id="fI" type="file" accept="image/*"><div class="prev" id="ip"></div></div>
+<div class="field" id="fldSu" hidden><label for="fSu">Screenshot links, one per line (up to 5, optional)</label><textarea id="fSu"></textarea></div>
+<div class="field" id="fldSh"><label for="fSh">Screenshots (up to 5)</label><input id="fSh" type="file" accept="image/*" multiple><div class="prev" id="sp"></div></div>
+<div class="field" id="fldF"><label><input id="fF" type="checkbox"> Feature this app in the banner</label></div>
+<div class="msg" id="fm" role="status"></div>
+<button class="b2" type="submit" id="sv" style="width:100%">Save app</button>
+</form></div></div>
+
+<script>
+const $=i=>document.getElementById(i);
+const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const okImg=u=>typeof u==="string"&&(u.startsWith("/_blob/")||u.startsWith("https://")||u.startsWith("data:image/")||u.startsWith("blob:"));
+const okLink=u=>typeof u==="string"&&u.startsWith("https://");
+const CATS=["AI Assistant","Voice Assistant","Coding Assistant","Creative Assistant"];
+const CN={"AI Assistant":"AI Assistants","Voice Assistant":"Voice AI","Coding Assistant":"Coding AI","Creative Assistant":"Creative AI"};
+let db=null,assets=null,isAdmin=false,apps=[],cat="All",query="",sort="new",editing=null,loaded=false,cart=[];
+let fPrice="",fPlat=new Set(),f4=false,uid=null,canW=null,approved={},revDocs=[],currentId=null,rvStars=0,toks={},routed=false;
+let dlMap={},myDl={},userMode=false,subEditing=null,subDocs=[];
+const cs=(v,n)=>String(v==null?"":v).slice(0,n);
+const mySubs=()=>{const r=subDocs.find(x=>x.uid===uid);return r&&r.items?r.items:{}};
+const cleanSub=it=>({name:cs(it.name,45).trim()||"Untitled",category:CATS.includes(it.category)?it.category:"AI Assistant",platform:["Android","Windows","iOS","Web"].includes(it.platform)?it.platform:"Android",price:Math.min(num(it.price),1000000),mrp:Math.min(num(it.mrp),1000000),version:cs(it.version,20),short:cs(it.short,110),desc:cs(it.desc,1500),link:okLink(it.link)?cs(it.link,500):"",icon:typeof it.icon==="string"&&it.icon.startsWith("https://")?cs(it.icon,500):"",shots:(Array.isArray(it.shots)?it.shots:[]).filter(x=>typeof x==="string"&&x.startsWith("https://")).slice(0,5).map(x=>cs(x,500)),dev:cs(it.dev,40)});
+function pendingSubs(){if(!isAdmin)return[];const o=[];subDocs.forEach(r=>Object.keys(r.items||{}).forEach(k=>{const it=r.items[k];if(it&&it.status==="pending")o.push(Object.assign({},it,{uid:r.uid,id:k}))}));return o.sort((a,b)=>num(b.ts)-num(a.ts))}
+const dlTotal=a=>Math.round(num(a.downloads))+(dlMap[a.id]||0);
+const fmtN=n=>{const f=(v,u)=>(Math.round(v*10)/10).toString().replace(/\.0$/,"")+u;return n<1000?String(n):n<999950?f(n/1000,"K"):f(n/1000000,"M")};
+const dcl=a=>{const n=dlTotal(a);return n>0?`<div class="dc">⬇ ${fmtN(n)} downloads</div>`:""};
+async function track(id){if(!db||!uid||canW===false||myDl[id])return;myDl[id]=1;try{const ref=db.doc("dl/"+uid),s=await ref.get();if(s.exists)await ref.update({apps:{[id]:Date.now()}});else await ref.set({apps:{[id]:Date.now()}})}catch(e){delete myDl[id]}}
+const fActive=()=>!!fPrice||fPlat.size>0||f4;
+const clearF=()=>{fPrice="";fPlat.clear();f4=false};
+const inCart=()=>cart.map(id=>apps.find(a=>a.id===id)).filter(a=>a&&num(a.price));
+const passF=a=>{const p=num(a.price);if(fPrice==="free"&&p)return false;if(fPrice==="paid"&&!p)return false;if(fPlat.size&&!fPlat.has(String(a.platform||"")))return false;if(f4&&num(a.rating)<4)return false;return true};
+function syncChips(){const fl=$("fl");fl.querySelectorAll("[data-fp]").forEach(b=>{const on=b.dataset.fp===fPrice;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+ fl.querySelectorAll("[data-fo]").forEach(b=>{const on=fPlat.has(b.dataset.fo);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+ const b4=fl.querySelector("[data-f4]");b4.classList.toggle("on",f4);b4.setAttribute("aria-pressed",f4);fl.querySelector("[data-fclear]").hidden=!fActive()}
+function tokMap(){const used={},m={};[...apps].sort((x,y)=>(num(x.created)-num(y.created))).forEach(a=>{const b="app-"+(String(a.name||"").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")||"x");let t=b;if(used[t])t=b+"-"+String(a.id).replace(/[^a-zA-Z0-9]/g,"").slice(0,5).toLowerCase();used[t]=1;m[a.id]=t});return m}
+const clearHash=()=>{if(location.hash.startsWith("#app-")){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){location.hash=""}}};
+const closeDm=()=>{$("dm").classList.remove("show");currentId=null;clearHash()};
+const closeAll=()=>{document.querySelectorAll(".modal.show").forEach(m=>m.classList.remove("show"));currentId=null;clearHash()};
+function route(){const h=decodeURIComponent(location.hash.slice(1));
+ if(!h.startsWith("app-")){if(currentId&&$("dm").classList.contains("show")){$("dm").classList.remove("show");currentId=null}return true}
+ const id=Object.keys(toks).find(k=>toks[k]===h);if(!id)return false;if(currentId!==id)openD(id);return true}
+const fdate=t=>t?new Date(t).toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"}):"";
+try{const c=JSON.parse(localStorage.getItem("nova_cart")||"[]");if(Array.isArray(c))cart=c}catch(e){}
+function bumpCart(){const n=inCart().length,c=$("cn");c.textContent=n;c.classList.remove("bump");void c.offsetWidth;c.classList.add("bump")}
+const saveCart=()=>{try{localStorage.setItem("nova_cart",JSON.stringify(cart))}catch(e){}};
+const num=v=>{const n=Number(v);return isFinite(n)&&n>0?n:0};
+const hue=n=>[...String(n)].reduce((h,c)=>(h*31+c.charCodeAt(0))%360,7);
+const ico=a=>{if(okImg(a.icon))return `<img src="${safe(a.icon)}" alt="">`;const h=hue(a.name);return `<span class="tl" style="background:linear-gradient(135deg,hsl(${h} 72% 48%),hsl(${(h+45)%360} 70% 34%))">${safe((a.name||"✦").trim().charAt(0).toUpperCase())}</span>`};
+const stars=r=>{r=Math.round(num(r));return "★".repeat(r)+"☆".repeat(5-r)};
+function priceHtml(a){const p=num(a.price),m=num(a.mrp);
+ let h=p?`<span class="cur">₹</span><span class="amt">${p.toLocaleString("en-IN")}</span>`:`<span class="amt free">Free</span>`;
+ if(m>p&&m)h+=`<span class="mrp">₹${m.toLocaleString("en-IN")}</span>`+(p?`<span class="off">(${Math.round((m-p)*100/m)}% off)</span>`:"");return h}
+const rate=a=>num(a.rating)?`<div class="rt"><span class="st" aria-label="${num(a.rating)} out of 5">${stars(a.rating)}</span> ${num(a.ratings)?"("+num(a.ratings).toLocaleString("en-IN")+")":""}</div>`:"";
+const getBtn=a=>num(a.price)?`<button class="ab" data-add="${safe(a.id)}">Add to cart</button>`:(okLink(a.link)?`<a class="ab" data-track="${safe(a.id)}" href="${safe(a.link)}" target="_blank" rel="noopener noreferrer">Download</a>`:`<button class="ab" data-d="${safe(a.id)}">Download</button>`);
+const card=a=>`<article class="pc"><button class="pimg" data-d="${safe(a.id)}" aria-label="${safe(a.name)}">${ico(a)}</button><div class="pb"><button class="pt" data-d="${safe(a.id)}">${safe(a.name)}</button>${rate(a)}${dcl(a)}<div class="pp">${priceHtml(a)}</div><div class="pd2">Instant download · ${safe(a.platform||a.category)}</div>${getBtn(a)}</div></article>`;
+
+function render(){
+ syncChips();
+ if(!loaded)return;
+ if(!db){$("grid").innerHTML='<div class="empty">The store is not connected to its database yet. Add your Firebase settings in firebase-config.js (see SETUP.txt).</div>';return}
+ $("subOpen").hidden=!(db&&!isAdmin);
+ toks=tokMap();const f=apps.find(a=>a.featured);
+ $("bt").textContent=f?f.name:"Find the right AI assistant";$("bp").textContent=f?f.short:"Chat, voice, coding and creativity, all in one store.";
+ $("bc").dataset.go=f?"":"res";$("bc").dataset.d=f?f.id:"";$("bc").textContent=f?"See details":"Shop now";
+ $("bl").textContent=f?"★ Featured app":"✦ AI NOVA STORE";
+ const filtering=cat!=="All"||!!query||fActive();const withApps=CATS.filter(c=>apps.some(a=>a.category===c));const showCats=!filtering&&apps.length>=4&&withApps.length>=2;$("cats").hidden=!showCats;$("top").classList.toggle("solo",!showCats);
+ $("cats").innerHTML=withApps.map(c=>{const l=apps.filter(a=>a.category===c).slice(0,4);
+  return `<div class="cc"><h2>${CN[c]}</h2><div class="mg">${l.length?l.map(a=>`<button class="mini" data-d="${safe(a.id)}"><div class="mi">${ico(a)}</div><span class="n">${safe(a.name)}</span></button>`).join(""):'<div class="ph">Nothing here yet.</div>'}</div><button class="see" data-cat="${c}">See all</button></div>`}).join("");
+ $("newBox").hidden=filtering||apps.length<6;$("newRow").innerHTML=apps.slice(0,8).map(card).join("");
+ const q=query.toLowerCase();
+ let l=apps.filter(a=>(cat==="All"||(cat==="__deals"?(a.featured||num(a.mrp)>num(a.price)):a.category===cat))&&[a.name,a.category,a.short,a.desc].join(" ").toLowerCase().includes(q)&&passF(a));
+ if(sort==="lo")l.sort((a,b)=>num(a.price)-num(b.price));else if(sort==="hi")l.sort((a,b)=>num(b.price)-num(a.price));else if(sort==="rate")l.sort((a,b)=>num(b.rating)-num(a.rating));else if(sort==="dl")l.sort((a,b)=>dlTotal(b)-dlTotal(a));
+ $("rh").textContent=(cat==="All"?"All apps":cat==="__deals"?"Today’s Deals":CN[cat])+" · "+l.length+(l.length===1?" result":" results");
+ $("grid").innerHTML=l.length?l.map(card).join(""):`<div class="empty">${apps.length?'No results. Try another search or category.<br><button class="ab" data-clear style="max-width:180px;margin:12px auto 0;display:block">Clear filters</button>':(isAdmin?"No apps yet. Tap “+ Upload app” at the top to add your first one.":"No apps have been added yet. Check back soon.")}</div>`;
+ $("cn").textContent=inCart().length;
+}
+function setCat(c){cat=c;$("sCat").value=CATS.includes(c)?c:"All";document.querySelectorAll("#sub button").forEach(b=>b.classList.toggle("on",b.dataset.cat===c));render()}
+function openD(id){
+ const a=apps.find(x=>x.id===id);if(!a)return;
+ const sh=(a.shots||[]).filter(okImg).map(u=>`<img src="${safe(u)}" alt="Screenshot of ${safe(a.name)}">`).join("");
+ const date=a.created?new Date(a.created).toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"}):"—";
+ const pdHead=`<div class="pd"><div><div class="big">${ico(a)}</div></div>
+ <div><h2>${safe(a.name)}</h2><div>${rate(a)||'<span class="note" style="padding:2px 8px">No ratings yet</span>'}</div><hr><div class="pp">${priceHtml(a)}</div><dl class="info"><dt>Category</dt><dd>${safe(a.category)}</dd><dt>Platform</dt><dd>${safe(a.platform||"—")}</dd>${dlTotal(a)>0?`<dt>Downloads</dt><dd>${fmtN(dlTotal(a))}</dd>`:""}${a.dev?`<dt>Developer</dt><dd>${safe(a.dev)}</dd>`:""}<dt>Version</dt><dd>${safe(a.version||"Not specified")}</dd><dt>Added</dt><dd>${safe(date)}</dd></dl><hr><b>About this app</b><p class="desc">${safe(a.desc||a.short)}</p>${sh?`<div class="shots">${sh}</div>`:""}</div>`;
+ const paid=num(a.price)>0,tk=toks[a.id]||"",wa="https://wa.me/?text="+encodeURIComponent(a.name+" – "+location.href.split("#")[0]+"#"+tk);
+ const main=paid?(okLink(a.link)?`<a class="b2" data-track="${safe(a.id)}" href="${safe(a.link)}" target="_blank" rel="noopener noreferrer">Buy now</a>`:`<button class="b2" disabled>Link coming soon</button>`)+`<button class="b1" data-add="${safe(a.id)}">Add to cart</button>`:(okLink(a.link)?`<a class="b2" data-track="${safe(a.id)}" href="${safe(a.link)}" target="_blank" rel="noopener noreferrer">Download</a>`:`<button class="b2" disabled>Link coming soon</button>`);
+ $("db").innerHTML=pdHead+` <div class="buy"><div class="pp">${priceHtml(a)}</div><div style="color:#067D62">Instant download</div>
+ ${main}
+ <div class="shr"><button class="b3" data-copy="${safe(a.id)}">Copy link</button><a class="b3" href="${safe(wa)}" target="_blank" rel="noopener noreferrer">Share on WhatsApp</a><input class="lnk" id="lnk" readonly hidden aria-label="Link to this app"></div>
+ ${isAdmin?`<button class="b3" data-edit="${safe(a.id)}">Edit listing</button><button class="dng" data-del="${safe(a.id)}">Delete</button>`:""}</div></div>
+ <div class="rvs"><h3>Customer reviews</h3><div id="rvSum"></div><div id="rvList"></div><div id="rvMine"></div><div id="rvForm"></div></div>`;
+ $("dm").classList.add("show");
+ currentId=a.id;paintRv();renderForm();if(tk&&location.hash!=="#"+tk)location.hash=tk;
+}
+
+
+function setMode(u){userMode=u;["rowR","fldDl","fldI","fldSh","fldF","noteA"].forEach(i=>$(i).hidden=u);["fldIu","fldSu","noteU"].forEach(i=>$(i).hidden=!u);$("sv").textContent=u?"Submit for approval":"Save app"}
+function openMine(){const ok=!!db&&!!uid&&canW!==false;$("subNew").hidden=!ok;$("subNote").hidden=ok;paintMine();$("sm").classList.add("show")}
+function paintMine(){const it=mySubs(),ids=Object.keys(it).sort((a,b)=>num(it[b].ts)-num(it[a].ts));
+ $("sml").innerHTML=ids.length?ids.map(id=>{const x=it[id],live=x.live&&apps.some(a=>a.id===id);
+  const st=x.del?"Removal requested":x.status==="rejected"?"Not approved":x.status==="pending"?"Waiting for approval":live?"Live":"Removed by the store";
+  return `<div class="rvw"><b>${safe(x.name)}</b> <span class="mt">${safe(st)}</span><div style="margin-top:4px"><button class="l" style="margin-right:14px" data-sed="${safe(id)}">Edit</button><button class="l" data-sdel="${safe(id)}">Delete</button></div></div>`}).join(""):'<p class="empty">You have not added any AI yet.</p>'}
+function openSubForm(id){
+ setMode(true);subEditing=id||null;editing=null;const a=id?(mySubs()[id]||{}):{};
+ $("ft").textContent=id?"Edit your AI":"Submit your AI";
+ $("fN").value=a.name||"";$("fC").value=a.category||"AI Assistant";$("fP").value=a.platform||"Android";$("fPr").value=num(a.price);$("fM").value=num(a.mrp)||"";
+ $("fV").value=a.version||"";$("fDv").value=a.dev||"";$("fS").value=a.short||"";$("fD").value=a.desc||"";$("fL").value=a.link||"";
+ $("fIu").value=a.icon||"";$("fSu").value=(a.shots||[]).join("\n");
+ $("fm").textContent="";$("fm").className="msg";$("sv").disabled=false;$("sm").classList.remove("show");$("am").classList.add("show")}
+async function saveSub(m,b){
+ try{
+  if(!db||!uid||canW===false)throw new Error("Please sign in first.");
+  const link=$("fL").value.trim();if(link&&!okLink(link))throw new Error("The link must start with https://");
+  const icon=$("fIu").value.trim();if(icon&&!icon.startsWith("https://"))throw new Error("The icon link must start with https://");
+  const shots=$("fSu").value.split("\n").map(x=>x.trim()).filter(Boolean).slice(0,5);if(shots.some(x=>!x.startsWith("https://")))throw new Error("Screenshot links must start with https://");
+  const mine=mySubs(),id=subEditing||("u"+Date.now().toString(36)+Math.random().toString(36).slice(2,6));
+  if(!mine[id]&&Object.keys(mine).length>=10)throw new Error("You can add up to 10 apps.");
+  const prev=mine[id]||{};
+  const item=Object.assign(cleanSub({name:$("fN").value,category:$("fC").value,platform:$("fP").value,price:$("fPr").value,mrp:$("fM").value,version:$("fV").value,short:$("fS").value,desc:$("fD").value,link,icon,shots,dev:$("fDv").value}),{status:"pending",live:!!prev.live,ts:Date.now()});
+  await db.doc("submissions/"+uid).set({items:Object.assign({},mine,{[id]:item})});
+  m.className="msg ok";m.textContent="Submitted. It goes live after approval.";setTimeout(()=>{$("am").classList.remove("show");openMine()},700);
+ }catch(err){m.textContent=(err&&err.message)||"Could not submit. Please try again.";b.disabled=false}
+}
+async function decideSub(u,id,ok){
+ const doc=subDocs.find(r=>r.uid===u),it=doc&&doc.items?doc.items[id]:null;if(!it)return;
+ if(!ok){await db.doc("submissions/"+u).update({items:{[id]:it.del?{del:false,status:"approved"}:{status:"rejected"}}});return}
+ if(it.del){await db.collection("apps").doc(id).delete();const rest=Object.assign({},doc.items);delete rest[id];await db.doc("submissions/"+u).set({items:rest});return}
+ const ref=db.collection("apps").doc(id),ex=await ref.get(),o=ex.exists?(ex.data()||{}):{};
+ await ref.set(Object.assign(cleanSub(it),{emoji:"✦",featured:!!o.featured,rating:num(o.rating),ratings:Math.round(num(o.ratings)),downloads:Math.round(num(o.downloads)),ownerUid:u,created:o.created||Date.now()}));
+ await db.doc("submissions/"+u).update({items:{[id]:{status:"approved",live:true}}});
+}
+const mineItem=()=>{const r=revDocs.find(x=>x.uid===uid);return r&&r.items?r.items[currentId]:null};
+function pendingList(){if(!isAdmin)return[];const o=[];revDocs.forEach(r=>Object.keys(r.items||{}).forEach(k=>{const it=r.items[k];if(it&&it.status==="pending")o.push(Object.assign({},it,{uid:r.uid,appId:k}))}));return o.sort((a,b)=>num(b.ts)-num(a.ts))}
+function paintRv(){
+ if(!currentId||!$("rvSum"))return;const id=currentId;
+ const l=(approved[id]||[]).slice().sort((a,b)=>num(b.ts)-num(a.ts));
+ const avg=l.length?l.reduce((t,x)=>t+num(x.stars),0)/l.length:0;
+ $("rvSum").innerHTML=l.length?`<div class="rt"><span class="st">${stars(avg)}</span> <b>${avg.toFixed(1)}</b> · ${l.length} ${l.length===1?"review":"reviews"}</div>`:'<div class="note">No reviews yet. Be the first to review this app.</div>';
+ $("rvList").innerHTML=l.map(x=>`<div class="rvw"><div><span class="st">${stars(x.stars)}</span> <b>${safe(x.name||"Anonymous")}</b> <span class="mt">${safe(fdate(x.ts))}</span></div>${x.text?`<p class="desc" style="margin:4px 0 0">${safe(x.text)}</p>`:""}${isAdmin?`<button class="l" data-rrm="${safe(x.uid)}" data-ra="${safe(id)}">Remove</button>`:""}</div>`).join("");
+ const m=mineItem(),el=$("rvMine");
+ el.innerHTML=m?`<p class="note" style="margin-top:10px">${m.status==="approved"?"Your review is live.":m.status==="rejected"?"Your last review was not approved.":"Your review is waiting for approval."}</p>`:"";
+}
+function renderForm(){
+ const f=$("rvForm");if(!f)return;
+ if(!db||!uid||canW===false){f.innerHTML='<p class="note" style="margin-top:12px">Sign in (top right) to write a review.</p>';return}
+ const m=mineItem();rvStars=m?num(m.stars):0;
+ f.innerHTML=`<h4>Write a review</h4><div class="stp" role="group" aria-label="Your rating">${[1,2,3,4,5].map(i=>`<button type="button" data-star="${i}" aria-label="${i} star${i>1?"s":""}">${i<=rvStars?"★":"☆"}</button>`).join("")}</div><div class="field"><label for="rvName">Your name</label><input id="rvName" maxlength="30"></div><div class="field"><label for="rvText">Your review (optional)</label><textarea id="rvText" maxlength="400"></textarea></div><div class="msg" id="rvMsg" role="status"></div><button type="button" class="b1" data-rsubmit style="width:100%">Submit review</button><p class="note" style="margin-top:8px">Your review appears after the store owner approves it.</p>`;
+ $("rvName").value=m?m.name||"":"";$("rvText").value=m?m.text||"":"";
+}
+async function submitReview(){
+ const m=$("rvMsg");m.className="msg";
+ if(!rvStars){m.textContent="Please choose a star rating first.";return}
+ const item={stars:rvStars,text:$("rvText").value.trim().slice(0,400),name:$("rvName").value.trim().slice(0,30)||"Anonymous",status:"pending",ts:Date.now()};
+ try{const ref=db.doc("reviews/"+uid),s=await ref.get();
+  if(s.exists)await ref.update({items:{[currentId]:item}});else await ref.set({items:{[currentId]:item}});
+  m.className="msg ok";m.textContent="Thank you! Your review will appear after approval."}
+ catch(e){m.textContent="Could not save your review. Please try again."}
+}
+async function moderate(u,appId,ok){
+ const it=((revDocs.find(r=>r.uid===u)||{}).items||{})[appId];if(!it)return;
+ const aref=db.doc("approved/"+appId),s=await aref.get();
+ let list=((s.exists&&(s.data().list||[]))||[]).filter(x=>x.uid!==u);
+ if(ok)list.push({uid:u,name:it.name,stars:it.stars,text:it.text,ts:it.ts});
+ await aref.set({list});
+ await db.doc("reviews/"+u).update({items:{[appId]:{status:ok?"approved":"rejected"}}});
+}
+function paintQueue(){
+ const l=pendingList(),sl=pendingSubs();
+ const subHtml=sl.map(r=>`<div class="rvw"><b>${safe(r.name)}</b> <span class="mt">${safe(r.category)} · ${safe(r.platform)} · ${num(r.price)?"₹"+num(r.price):"Free"}</span>${r.del?'<div class="note" style="margin-top:6px">The developer asked to remove this app.</div>':`<p class="desc" style="margin:4px 0 0">${safe(r.short)}</p>${r.link?`<div class="mt" style="word-break:break-all">${safe(r.link)}</div>`:""}`}<div style="display:flex;gap:8px;margin-top:8px"><button class="b1" style="flex:1" data-sa="${safe(r.id)}" data-su="${safe(r.uid)}" data-ok="1">${r.del?"Remove app":"Approve"}</button><button class="b3" style="flex:1" data-sa="${safe(r.id)}" data-su="${safe(r.uid)}" data-ok="0">${r.del?"Keep":"Reject"}</button></div></div>`).join("");
+ const revHtml=l.map(r=>{const a=apps.find(x=>x.id===r.appId);return `<div class="rvw"><b>${safe(a?a.name:"Deleted app")}</b><div><span class="st">${stars(r.stars)}</span> ${safe(r.name)}</div>${r.text?`<p class="desc" style="margin:4px 0 0">${safe(r.text)}</p>`:""}<div style="display:flex;gap:8px;margin-top:8px"><button class="b1" style="flex:1" data-ru="${safe(r.uid)}" data-ra="${safe(r.appId)}" data-ok="1">Approve</button><button class="b3" style="flex:1" data-ru="${safe(r.uid)}" data-ra="${safe(r.appId)}" data-ok="0">Reject</button></div></div>`}).join("");
+ $("rq").innerHTML=(subHtml||revHtml)?(subHtml?`<h3 style="margin:8px 0 0;font-size:17px">New AI apps</h3>${subHtml}`:"")+(revHtml?`<h3 style="margin:14px 0 0;font-size:17px">Reviews</h3>${revHtml}`:""):'<p class="empty">Nothing is waiting for approval.</p>';
+}
+function refreshRv(){$("rvn").textContent=pendingList().length+pendingSubs().length;if($("sm").classList.contains("show"))paintMine();if(currentId&&$("dm").classList.contains("show"))paintRv();if($("rm").classList.contains("show"))paintQueue()}
+function openCart(){
+ const l=inCart();
+ const sum=l.reduce((s,a)=>s+num(a.price),0);
+ $("cb").innerHTML=l.length?l.map(a=>`<div class="ci"><div class="i">${ico(a)}</div><div class="m"><b>${safe(a.name)}</b><div class="pp">${priceHtml(a)}</div>${okLink(a.link)?`<a class="l" data-track="${safe(a.id)}" href="${safe(a.link)}" target="_blank" rel="noopener noreferrer">Get app</a>`:""}<button class="l" data-rm="${safe(a.id)}">Delete</button></div></div>`).join("")+`<p style="text-align:right;font-size:18px;margin:14px 0 0">Subtotal (${l.length} ${l.length===1?"item":"items"}): <b>${sum?"₹"+sum.toLocaleString("en-IN"):"Free"}</b></p>`:'<p class="empty">Your cart is empty.</p>';
+ $("cm").classList.add("show");
+}
+document.addEventListener("click",async e=>{
+ const t=e.target;
+ const pr=t.closest("[data-priv]");if(pr){e.preventDefault();$("pv").classList.add("show");return}
+ if(t.closest("[data-subnew]")){return openSubForm(null)}
+ const se=t.closest("[data-sed]");if(se){return openSubForm(se.dataset.sed)}
+ const sd=t.closest("[data-sdel]");if(sd){if(!sd.dataset.sure){sd.dataset.sure="1";sd.textContent="Tap again to delete";return}
+  try{const it=Object.assign({},mySubs()),id=sd.dataset.sdel,x=it[id];if(x&&x.live&&apps.some(a=>a.id===id))it[id]=Object.assign({},x,{del:true,status:"pending"});else delete it[id];await db.doc("submissions/"+uid).set({items:it})}catch(err){sd.textContent="Failed. Retry"}return}
+ const sa=t.closest("[data-sa]");if(sa){sa.disabled=true;try{await decideSub(sa.dataset.su,sa.dataset.sa,sa.dataset.ok==="1")}catch(err){sa.disabled=false;sa.textContent="Failed. Retry"}return}
+ const tr=t.closest("[data-track]");if(tr)track(tr.dataset.track);
+ const fp=t.closest("[data-fp]");if(fp){fPrice=fPrice===fp.dataset.fp?"":fp.dataset.fp;return render()}
+ const fo=t.closest("[data-fo]");if(fo){const v=fo.dataset.fo;fPlat.has(v)?fPlat.delete(v):fPlat.add(v);return render()}
+ if(t.closest("[data-f4]")){f4=!f4;return render()}
+ if(t.closest("[data-fclear]")){clearF();return render()}
+ const cp=t.closest("[data-copy]");if(cp){const u=location.href.split("#")[0]+"#"+(toks[cp.dataset.copy]||"");
+  try{await navigator.clipboard.writeText(u);cp.textContent="Link copied ✓";setTimeout(()=>{cp.textContent="Copy link"},1600)}
+  catch(err){const i=$("lnk");if(i){i.value=u;i.hidden=false;i.focus();i.select()}}return}
+ const st=t.closest("[data-star]");if(st){rvStars=+st.dataset.star;document.querySelectorAll("[data-star]").forEach(b=>{b.textContent=+b.dataset.star<=rvStars?"★":"☆"});return}
+ if(t.closest("[data-rsubmit]")){return submitReview()}
+ const ru=t.closest("[data-ru]");if(ru){ru.disabled=true;try{await moderate(ru.dataset.ru,ru.dataset.ra,ru.dataset.ok==="1")}catch(err){ru.disabled=false;ru.textContent="Failed. Retry"}return}
+ const rr=t.closest("[data-rrm]");if(rr){if(!rr.dataset.sure){rr.dataset.sure="1";rr.textContent="Tap again to remove";return}try{await moderate(rr.dataset.rrm,rr.dataset.ra,false)}catch(err){rr.textContent="Failed. Retry"}return}
+ const d=t.closest("[data-d]");if(d&&d.dataset.d){$("cm").classList.remove("show");return openD(d.dataset.d)}
+ const go=t.closest("[data-go]");if(go&&go.dataset.go){$(go.dataset.go).scrollIntoView({behavior:"smooth"});return}
+ const ad=t.closest("[data-add]");if(ad){if(!cart.includes(ad.dataset.add)){cart.unshift(ad.dataset.add);saveCart()}bumpCart();ad.textContent="Added ✓";setTimeout(()=>{ad.textContent="Add to cart"},1400);return}
+ const rm=t.closest("[data-rm]");if(rm){cart=cart.filter(x=>x!==rm.dataset.rm);saveCart();render();openCart();return}
+ const cl=t.closest("[data-clear]");if(cl){clearF();query="";$("q").value="";setCat("All");return}
+ const ct=t.closest("[data-cat]");if(ct){e.preventDefault();setCat(ct.dataset.cat);$("res").scrollIntoView({behavior:"smooth"});return}
+ const ed=t.closest("[data-edit]");if(ed){closeDm();openForm(ed.dataset.edit);return}
+ const dl=t.closest("[data-del]");if(dl){if(!dl.classList.contains("sure")){dl.classList.add("sure");dl.textContent="Tap again to delete";return}
+  try{await db.collection("apps").doc(dl.dataset.del).delete();closeDm()}catch(err){dl.textContent="Could not delete. Try again."}return}
+ if(t.closest("[data-close]")||t.classList.contains("modal"))closeAll();
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll()});
+window.addEventListener("hashchange",route);
+$("subOpen").onclick=openMine;$("revOpen").onclick=()=>{paintQueue();$("rm").classList.add("show")};
+$("cartBtn").onclick=openCart;$("tt").onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
+$("sf").addEventListener("submit",e=>{e.preventDefault();query=$("q").value.trim();setCat($("sCat").value);$("res").scrollIntoView({behavior:"smooth"})});
+$("q").addEventListener("input",()=>{query=$("q").value.trim();render()});
+$("sCat").addEventListener("change",()=>setCat($("sCat").value));
+$("sorts").addEventListener("click",e=>{const b=e.target.closest("[data-sort]");if(!b)return;sort=b.dataset.sort;document.querySelectorAll(".sc").forEach(x=>x.classList.toggle("on",x===b));render()});
+$("yr").textContent=new Date().getFullYear();
+
+/* admin */
+const pv=(el,u)=>{el.textContent="";(u||[]).filter(okImg).forEach(x=>{const i=document.createElement("img");i.src=x;i.alt="";el.appendChild(i)})};
+function openForm(id){
+ setMode(false);subEditing=null;editing=id?apps.find(x=>x.id===id):null;const a=editing||{};
+ $("ft").textContent=editing?"Edit listing":"Upload an app";
+ $("fN").value=a.name||"";$("fC").value=a.category||"AI Assistant";$("fP").value=a.platform||"Android";$("fPr").value=num(a.price);$("fM").value=num(a.mrp)||"";
+ $("fR").value=num(a.rating)||"";$("fRc").value=num(a.ratings)||"";$("fV").value=a.version||"";$("fDl").value=num(a.downloads)||"";$("fDv").value=a.dev||"";$("fS").value=a.short||"";$("fD").value=a.desc||"";$("fL").value=a.link||"";
+ $("fF").checked=!!a.featured;$("fI").value="";$("fSh").value="";pv($("ip"),a.icon?[a.icon]:[]);pv($("sp"),a.shots);
+ $("fm").textContent="";$("fm").className="msg";$("sv").disabled=false;$("am").classList.add("show");
+}
+$("adminOpen").onclick=()=>openForm(null);
+async function up(f){if(!f.type.startsWith("image/"))throw new Error("Only image files are allowed.");if(f.size>8*1024*1024)throw new Error("“"+f.name+"” is too large. Maximum is 8 MB.");return(await assets.upload(f)).url}
+$("af").addEventListener("submit",async e=>{
+ e.preventDefault();const m=$("fm"),b=$("sv");m.className="msg";m.textContent="Saving…";b.disabled=true;
+ if(userMode){await saveSub(m,b);return}
+ try{
+  const o=editing||{};let ic=o.icon||"",sh=o.shots||[];
+  const iF=$("fI").files[0],sF=[...$("fSh").files].slice(0,5);
+  if((iF||sF.length)&&!assets)throw new Error("Image upload is not available in this view.");
+  if(iF)ic=await up(iF);if(sF.length){sh=[];for(const f of sF)sh.push(await up(f))}
+  const link=$("fL").value.trim();if(link&&!okLink(link))throw new Error("The link must start with https://");
+  const r=Math.min(5,num($("fR").value));
+  const data={name:$("fN").value.trim(),category:$("fC").value,platform:$("fP").value,price:num($("fPr").value),mrp:num($("fM").value),rating:r,ratings:Math.round(num($("fRc").value)),downloads:Math.round(num($("fDl").value)),dev:$("fDv").value.trim(),ownerUid:o.ownerUid||"",version:$("fV").value.trim(),short:$("fS").value.trim(),desc:$("fD").value.trim(),link,icon:ic,emoji:o.emoji||"✦",shots:sh,featured:$("fF").checked,created:o.created||Date.now()};
+  await(editing?db.collection("apps").doc(editing.id):db.collection("apps").doc()).set(data);
+  m.className="msg ok";m.textContent="Saved.";setTimeout(()=>$("am").classList.remove("show"),500);
+ }catch(err){m.textContent=(err&&err.message)||"Could not save. Please try again.";b.disabled=false}
+});
+$("fI").addEventListener("change",e=>{const f=e.target.files[0];pv($("ip"),f?[URL.createObjectURL(f)]:[])});
+$("fSh").addEventListener("change",e=>pv($("sp"),[...e.target.files].slice(0,5).map(f=>URL.createObjectURL(f))));
+
+/* data (Firebase) */
+function shrink(file,max){max=max||480;return new Promise((res,rej)=>{const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(img.width*k));c.height=Math.max(1,Math.round(img.height*k));const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);res(c.toDataURL("image/jpeg",.78))};img.onerror=()=>rej(new Error("Could not read this image."));img.src=url})}
+(function(){
+ const cfg=window.FIREBASE_CONFIG;
+ if(!window.firebase||!cfg||!cfg.apiKey||cfg.apiKey==="PASTE_HERE"){loaded=true;render();return}
+ firebase.initializeApp(cfg);
+ const auth=firebase.auth(),fs=firebase.firestore(),FP=firebase.firestore.FieldPath;
+ const wr=r=>({id:r.id,get:()=>r.get(),set:d=>r.set(d),delete:()=>r.delete(),update:d=>{const a=[];(function w(o,p){Object.keys(o).forEach(k=>{const v=o[k];if(v&&typeof v==="object"&&!Array.isArray(v))w(v,p.concat(k));else a.push(new FP(...p.concat(k)),v)})})(d,[]);return r.update(...a)}});
+ db={doc:p=>wr(fs.doc(p)),collection:p=>({doc:id=>wr(id?fs.collection(p).doc(id):fs.collection(p).doc())})};
+ assets={upload:async f=>({url:await shrink(f)})};
+ const tm=setTimeout(()=>{if(!loaded){loaded=true;render()}},10000);
+ fs.collection("apps").orderBy("created","desc").onSnapshot(s=>{clearTimeout(tm);loaded=true;apps=s.docs.map(x=>Object.assign({},x.data(),{id:x.id}));render();if(!routed)routed=route()},()=>{clearTimeout(tm);loaded=true;apps=[];render()});
+ fs.collection("approved").onSnapshot(s=>{approved={};s.docs.forEach(x=>{approved[x.id]=(x.data()||{}).list||[]});refreshRv()},()=>{});
+ fs.collection("dl").onSnapshot(s=>{const m={};s.docs.forEach(x=>{const ap=(x.data()||{}).apps||{};Object.keys(ap).forEach(k=>{m[k]=(m[k]||0)+1;if(x.id===uid)myDl[k]=1})});dlMap=m;render()},()=>{});
+ let un=[];
+ auth.onAuthStateChanged(async u=>{
+  un.forEach(f=>f());un=[];
+  uid=u?u.uid:null;canW=!!u;isAdmin=false;
+  if(u){try{isAdmin=(await fs.doc("admins/"+u.uid).get()).exists}catch(e){}}
+  $("adminOpen").hidden=!isAdmin;$("revOpen").hidden=!isAdmin;$("authBtn").textContent=u?"Sign out":"Sign in";
+  const rd=(c,set)=>{
+   if(isAdmin)un.push(fs.collection(c).onSnapshot(s=>{set(s.docs.map(x=>({uid:x.id,items:(x.data()||{}).items||{}})));refreshRv()},()=>{}));
+   else if(u)un.push(fs.doc(c+"/"+u.uid).onSnapshot(d=>{set(d.exists?[{uid:u.uid,items:(d.data()||{}).items||{}}]:[]);refreshRv()},()=>{}));
+   else set([])};
+  rd("reviews",v=>{revDocs=v});rd("submissions",v=>{subDocs=v});
+  render();refreshRv();if(currentId)renderForm();
+ });
+ $("authBtn").onclick=async()=>{
+  if(auth.currentUser){await auth.signOut();return}
+  const p=new firebase.auth.GoogleAuthProvider();
+  try{await auth.signInWithPopup(p)}catch(e){if(e&&e.code!=="auth/popup-closed-by-user"&&e.code!=="auth/cancelled-popup-request"){try{await auth.signInWithRedirect(p)}catch(x){}}}
+ };
+})();
+
+/* opening animation + scroll reveal */
+(function(){
+ const sp=$("splash"),reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+ let done=false;
+ const go=()=>{if(done)return;done=true;sp.classList.add("out");document.body.classList.add("ready");setTimeout(()=>sp.remove(),800)};
+ if(reduce){go()}else{setTimeout(go,2000);sp.addEventListener("click",go)}
+ if(!("IntersectionObserver" in window))return;
+ const els=document.querySelectorAll(".bx,.ft,.ft2");
+ els.forEach(el=>el.classList.add("rv"));
+ const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}}),{threshold:.06});
+ els.forEach(el=>io.observe(el));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isAdmin() {
+      return signedIn() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    function isMe(uid) { return signedIn() && request.auth.uid == uid; }
+
+    // Admin list: you add yourself by hand in the console. Nobody can write from the site.
+    match /admins/{uid} {
+      allow read: if isMe(uid);
+      allow write: if false;
+    }
+
+    // Live apps: everyone reads, only admin writes.
+    match /apps/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Approved reviews: everyone reads, only admin writes.
+    match /approved/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Download taps: everyone reads the counts, each signed-in user writes only their own.
+    match /dl/{uid} {
+      allow read: if true;
+      allow write: if isMe(uid) || isAdmin();
+    }
+
+    // Pending reviews: only the author and the admin can read or write.
+    match /reviews/{uid} {
+      allow read, write: if isMe(uid) || isAdmin();
+    }
+
+    // Submitted apps: private to the author and the admin until approved.
+    match /submissions/{uid} {
+      allow read, write: if isMe(uid) || isAdmin();
+    }
+  }
+}

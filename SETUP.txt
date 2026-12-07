@@ -1,0 +1,71 @@
+AI NOVA STORE - apni website par kaise dalein (free)
+=====================================================
+
+Is folder mein:
+  index.html           -> poori website
+  firebase-config.js   -> yahan aapki Firebase settings jayengi
+  firestore.rules      -> database ki suraksha ke niyam
+  nova-logo.png, ismailgptx-logo.png -> aapke logo
+
+Sab kuchh free hai (Firebase Spark plan + free hosting).
+
+STEP 1 - Firebase project banao
+  1. console.firebase.google.com kholo, Google account se login karo.
+  2. "Create a project" -> naam: ai-nova-store -> Google Analytics band karo -> Create.
+
+STEP 2 - Database
+  1. Left menu: Build -> Firestore Database -> Create database.
+  2. Location: asia-south1 (Mumbai). Mode: Production mode. Enable.
+  3. Upar "Rules" tab kholo, wahan jo likha hai wo mita kar firestore.rules ka
+     poora text paste karo -> Publish.
+
+STEP 3 - Google se login
+  1. Build -> Authentication -> Get started.
+  2. Sign-in method -> Google -> Enable -> apna email chuno -> Save.
+
+STEP 4 - Website ki settings copy karo
+  1. Project Overview ke paas gear icon -> Project settings.
+  2. Neeche "Your apps" -> Web icon (</>) -> app ka naam do -> Register app.
+  3. Jo firebaseConfig dikhe, usme se apiKey, authDomain, projectId, appId
+     copy karke firebase-config.js mein PASTE_HERE ki jagah daalo.
+
+STEP 5 - Website online karo (koi ek tarika)
+  A) GitHub Pages (phone se bhi ho jata hai)
+     1. github.com par free account -> New repository (naam: store, Public).
+     2. "Add file" -> "Upload files" -> is folder ki saari files daalo -> Commit.
+     3. Settings -> Pages -> Branch: main, folder: /(root) -> Save.
+     4. 1-2 minute baad link milega: https://AAPKANAAM.github.io/store/
+  B) Netlify
+     1. app.netlify.com -> Add new site -> Deploy manually.
+     2. Folder ya zip upload karo. Link: https://kuchh-naam.netlify.app
+
+STEP 6 - Apni website ko login ki ijazat do (zaroori)
+  Firebase -> Authentication -> Settings -> Authorized domains -> Add domain.
+  Apni website ka address likho (jaise AAPKANAAM.github.io ya kuchh-naam.netlify.app).
+  Bina iske "Sign in" kaam nahi karega.
+
+STEP 7 - Khud ko admin banao
+  1. Apni website kholo -> "Sign in" -> Google se login.
+  2. Firebase -> Authentication -> Users -> apni line ka "User UID" copy karo.
+  3. Firestore Database -> Start collection -> Collection ID: admins
+     Document ID: wo UID paste karo. Field: ok (boolean) = true -> Save.
+  4. Website par Sign out karke dobara Sign in karo.
+     Ab header mein "+ Upload" aur "Approvals" dikhenge.
+
+STEP 8 - Apna domain (optional)
+  Domain khareedo (jaise ainova.store), hosting (GitHub/Netlify) mein "Custom domain"
+  se jodo, phir wahi domain Step 6 ki list mein bhi daalo.
+
+KAISE KAAM KARTA HAI
+  - Store sabko dikhta hai, login ke bina bhi. Login sirf app/review daalne ke liye.
+  - Koi bhi Google se login karke apna AI daal sakta hai. Wo aapke approve karne par hi
+    live hota hai. Review bhi approve hone par dikhta hai.
+  - Download count: login kiye hue har user ka ek app par ek tap gina jata hai,
+    aur aapka "Starting downloads" number usme judta hai.
+  - Apne upload kiye icon aur screenshot chhote karke database mein hi rakhe jaate hain
+    (alag storage ka kharcha nahi). Bahut saare apps ho jayein to image ke https link use karo.
+
+SUPRAKSHA
+  - Rules ki wajah se koi doosre ka app, review ya ginti nahi badal sakta.
+  - firebase-config.js ki apiKey chhupana zaroori nahi, wo public hoti hai.
+  - Admin ki list sirf aap console se badal sakte ho.
