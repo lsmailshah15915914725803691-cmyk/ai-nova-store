@@ -214,12 +214,20 @@ a.ab,a.b1,a.b2,a.b3{text-align:center;text-decoration:none;display:block}
 
 <div class="modal" id="dm"><div class="dlg"><button class="x" data-close aria-label="Close">×</button><div id="db"></div></div></div>
 <div class="modal" id="cm"><div class="dlg sm"><button class="x" data-close aria-label="Close">×</button><h2 style="margin:0 0 6px">Shopping Cart</h2><div id="cb"></div></div></div>
+<div class="modal" id="au"><div class="dlg sm"><button class="x" data-close aria-label="Close">×</button><h2 style="margin:0 0 10px">Sign in</h2>
+<button type="button" class="b2" id="auG" style="width:100%">Continue with Google</button>
+<p class="note" style="text-align:center;margin:10px 0">or use your email</p>
+<div class="field"><label for="auE">Email</label><input id="auE" type="email" autocomplete="email" inputmode="email"></div>
+<div class="field"><label for="auP">Password (6+ characters)</label><input id="auP" type="password" autocomplete="current-password"></div>
+<div class="msg" id="auM" role="status"></div>
+<div style="display:flex;gap:8px;margin-top:8px"><button type="button" class="b1" id="auS" style="flex:1">Sign in</button><button type="button" class="b3" id="auC" style="flex:1">Create account</button></div>
+<button type="button" class="l" id="auF" style="background:none;border:0;color:var(--link);padding:10px 0 0;font-size:13px">Forgot password?</button></div></div>
 <div class="modal" id="sm"><div class="dlg sm"><button class="x" data-close aria-label="Close">×</button><h2 style="margin:0 0 6px">Your AI apps</h2>
 <p class="note">Add your own AI to the store. It goes live only after the store owner approves it. Until then only you and the store owner can see it. Nobody else can edit or remove your app.</p>
 <p class="note" id="subNote" hidden style="margin-top:10px">Please sign in (top right) to submit an app.</p>
 <button class="b2" id="subNew" data-subnew style="width:100%;margin:12px 0">＋ Add your AI</button><div id="sml"></div></div></div>
 <div class="modal" id="pv"><div class="dlg sm"><button class="x" data-close aria-label="Close">×</button><h2 style="margin:0 0 8px">Privacy</h2>
-<div class="desc" style="font-size:14px">• You sign in with Google. Your email is only used for sign-in and is never shown to other users. We do not collect your phone number or location.
+<div class="desc" style="font-size:14px">• You sign in with Google or email. Your email is only used for sign-in and is never shown to other users. We do not collect your phone number or location.
 • The name you type on a review or app is public. Everything else stays hidden from other users.
 • An app you submit is private (you and the store owner only) until the owner approves it.
 • Only you can edit or ask to remove your own app. Other users cannot change it.
@@ -508,7 +516,7 @@ function shrink(file,max){max=max||480;return new Promise((res,rej)=>{const url=
   un.forEach(f=>f());un=[];
   uid=u?u.uid:null;canW=!!u;isAdmin=false;
   if(u){try{isAdmin=(await fs.doc("admins/"+u.uid).get()).exists}catch(e){}}
-  $("adminOpen").hidden=!isAdmin;$("revOpen").hidden=!isAdmin;$("authBtn").textContent=u?"Sign out":"Sign in";
+  $("adminOpen").hidden=!isAdmin;$("revOpen").hidden=!isAdmin;$("authBtn").textContent=u?"Sign out":"Sign in";if(u)$("au").classList.remove("show");
   const rd=(c,set)=>{
    if(isAdmin)un.push(fs.collection(c).onSnapshot(s=>{set(s.docs.map(x=>({uid:x.id,items:(x.data()||{}).items||{}})));refreshRv()},()=>{}));
    else if(u)un.push(fs.doc(c+"/"+u.uid).onSnapshot(d=>{set(d.exists?[{uid:u.uid,items:(d.data()||{}).items||{}}]:[]);refreshRv()},()=>{}));
@@ -516,11 +524,21 @@ function shrink(file,max){max=max||480;return new Promise((res,rej)=>{const url=
   rd("reviews",v=>{revDocs=v});rd("submissions",v=>{subDocs=v});
   render();refreshRv();if(currentId)renderForm();
  });
- $("authBtn").onclick=async()=>{
-  if(auth.currentUser){await auth.signOut();return}
-  const p=new firebase.auth.GoogleAuthProvider();
-  try{await auth.signInWithPopup(p)}catch(e){if(e&&e.code!=="auth/popup-closed-by-user"&&e.code!=="auth/cancelled-popup-request"){try{await auth.signInWithRedirect(p)}catch(x){}}}
- };
+ const em=e=>{const c=(e&&e.code)||"";return({"auth/invalid-credential":"Email or password is wrong.","auth/wrong-password":"Email or password is wrong.","auth/user-not-found":"No account with this email. Tap Create account.","auth/invalid-email":"Please type a valid email.","auth/email-already-in-use":"This email already has an account. Tap Sign in.","auth/weak-password":"Password must be at least 6 characters.","auth/missing-password":"Please type your password.","auth/operation-not-allowed":"This sign-in method is not turned on in Firebase.","auth/unauthorized-domain":"This website is not added in Firebase Authorised domains.","auth/popup-blocked":"The sign-in popup was blocked. Allow pop-ups and try again.","auth/too-many-requests":"Too many tries. Please wait a few minutes.","auth/network-request-failed":"No internet connection."})[c]||("Sign in failed ("+(c||(e&&e.message)||"unknown")+").")};
+ const say=(t,ok)=>{const m=$("auM");m.className="msg"+(ok?" ok":"");m.textContent=t};
+ auth.getRedirectResult().catch(e=>{$("au").classList.add("show");say(em(e))});
+ $("authBtn").onclick=async()=>{if(auth.currentUser){await auth.signOut();return}say("");$("au").classList.add("show")};
+ $("auG").onclick=async()=>{
+  say("Opening Google…",true);const p=new firebase.auth.GoogleAuthProvider();
+  try{await auth.signInWithPopup(p)}catch(e){
+   const c=e&&e.code;
+   if(c==="auth/popup-closed-by-user"||c==="auth/cancelled-popup-request"){say("Sign in was cancelled. You can try again, or use your email below.");return}
+   if(c==="auth/popup-blocked"||c==="auth/operation-not-supported-in-this-environment"){try{await auth.signInWithRedirect(p);return}catch(x){}}
+   say(em(e))}};
+ const cred=()=>({e:$("auE").value.trim(),p:$("auP").value});
+ $("auS").onclick=async()=>{const c=cred();if(!c.e||!c.p){say("Type your email and password.");return}say("Signing in…",true);try{await auth.signInWithEmailAndPassword(c.e,c.p)}catch(e){say(em(e))}};
+ $("auC").onclick=async()=>{const c=cred();if(!c.e||!c.p){say("Type your email and a password (6+ characters).");return}say("Creating account…",true);try{await auth.createUserWithEmailAndPassword(c.e,c.p)}catch(e){say(em(e))}};
+ $("auF").onclick=async()=>{const c=cred();if(!c.e){say("Type your email first, then tap Forgot password.");return}try{await auth.sendPasswordResetEmail(c.e);say("Password reset email sent. Check your inbox.",true)}catch(e){say(em(e))}};
 })();
 
 /* opening animation + scroll reveal */
