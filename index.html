@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#131921">
+<meta name="theme-color" content="#0A0E24">
+<meta name="color-scheme" content="dark">
 <meta name="description" content="AI NOVA STORE - discover and download AI assistants for Android, Windows, iOS and Web.">
 <script src="firebase-config.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
@@ -11,7 +12,7 @@
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
 <title>AI NOVA STORE | AI assistants for everyone</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>window.NOVA_LOGO="data:image/svg+xml,"+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#3A8DFF'/><stop offset='1' stop-color='#9472FF'/></linearGradient></defs><circle cx='50' cy='50' r='50' fill='url(#g)'/><text x='50' y='68' font-size='56' font-family='Arial,sans-serif' font-weight='700' fill='#fff' text-anchor='middle'>N</text></svg>");</script>
 <style>
 :root{--bg:#EAEDED;--card:#fff;--ink:#0F1111;--muted:#565959;--link:#007185;--line:#D5D9D9;--soft:#F0F2F2;--price:#B12704;--hd:#131921;--nav:#232F3E;--or:#FF9900;--yel:#FFD814;--yel2:#F7CA00;--buy:#FFA41C;--star:#F08804;
@@ -193,6 +194,120 @@ a.ab,a.b1,a.b2,a.b3{text-align:center;text-decoration:none;display:block}
 .rvw{border-bottom:1px solid var(--line);padding:10px 0}.mt{color:var(--muted);font-size:12px}
 .rvw .l{background:none;border:0;color:var(--link);padding:0;font-size:13px;margin-top:4px}
 .stp{display:flex;gap:2px}.stp button{background:none;border:0;font-size:32px;line-height:1;color:var(--star);padding:2px 3px}
+
+/* ===== NOVA premium theme: deep-space ink, orbit motif ===== */
+:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{
+ --bg:#0A0E24;--card:#111838;--ink:#EDF0FF;--muted:#9CA6D1;--link:#7FB0FF;--line:#242E5C;--soft:#18214A;--price:#FF8A8A;
+ --hd:#0A0E24;--nav:#0A0E24;--or:#46E0FF;--star:#FFC85A;--blue:#5B8CFF;--violet:#A06BFF;--cyan:#46E0FF;--mint:#5BE3A8;
+ --grad:linear-gradient(120deg,#5B8CFF,#A06BFF);color-scheme:dark}
+body{font-family:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+h1,h2,h3,.logo,.amt,.sp-in b,.tl{font-family:"Bricolage Grotesque",Manrope,system-ui,sans-serif}
+::placeholder{color:#7F89B8}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+
+/* header */
+.hd{background:linear-gradient(180deg,#0D1334,#0A0E24);border-bottom:1px solid var(--line)}
+body.ready .hd{animation:none}
+.logo{font-weight:800;letter-spacing:-.02em;border-color:transparent!important}
+.logo b{background:linear-gradient(90deg,#46E0FF,#A06BFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lg{box-shadow:0 0 0 1px #3A4C9A,0 0 22px #5B8CFF88}
+.sb{border-radius:16px;background:var(--soft);border:1px solid #2F3C7A;box-shadow:none}
+.sb:focus-within{border-color:var(--cyan);box-shadow:0 0 0 3px #46E0FF33}
+.sb select{background:transparent;color:var(--muted);border-right:1px solid var(--line)}
+.sb input{background:transparent;color:var(--ink)}
+.sb button{background:var(--grad);color:#fff;width:54px}.sb button:hover{filter:brightness(1.12);background:var(--grad)}
+.hb{font-weight:600;border-radius:12px;color:#DDE3FF}.hb:hover{border-color:#3A4C9A;background:#ffffff0a}
+.cnt{color:var(--cyan)}
+.fc{border:1px solid #2F3C7A;background:#ffffff08;color:#C9D1F5;font-weight:600}
+.fc:hover{border-color:#5B6FC8}
+.fc.on{background:var(--grad);border-color:transparent;color:#fff}
+.fs{background:var(--line)}
+.sub{border-top:1px solid #1A2350}
+.sub button{color:#AEB8E4;font-weight:600;border-bottom:3px solid transparent}
+.sub button:hover{background:#ffffff08;color:#fff}
+.sub button.on{color:#fff;background:linear-gradient(90deg,#46E0FF,#A06BFF) bottom/100% 3px no-repeat;border-bottom-color:transparent}
+
+/* hero: the orbit is the one memorable thing */
+.ban{background:radial-gradient(640px 380px at 86% -6%,#5B8CFF40,transparent 70%),radial-gradient(560px 360px at 0% 100%,#A06BFF2E,transparent 70%),linear-gradient(180deg,#0B1030,#0A0E24);padding:46px 0 150px}
+.ban:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.7;background-image:radial-gradient(1.3px 1.3px at 8% 24%,#fff9,transparent),radial-gradient(1px 1px at 22% 70%,#fff7,transparent),radial-gradient(1.4px 1.4px at 38% 14%,#BFEFFFcc,transparent),radial-gradient(1px 1px at 55% 58%,#fff6,transparent),radial-gradient(1.2px 1.2px at 71% 32%,#fff8,transparent),radial-gradient(1px 1px at 84% 74%,#D6C6FFaa,transparent),radial-gradient(1.2px 1.2px at 93% 12%,#fff9,transparent),radial-gradient(1px 1px at 47% 88%,#fff6,transparent)}
+.ban .w{position:relative;z-index:1}
+.ban h1{font:800 clamp(34px,8vw,64px)/1.02 "Bricolage Grotesque",Manrope,sans-serif;letter-spacing:-.03em;max-width:13ch;margin:0 0 14px;text-wrap:balance}
+.ban p{color:#B9C3EE;font-size:clamp(16px,2.6vw,19px);max-width:44ch;opacity:1;margin:0 0 24px;line-height:1.55}
+.pill{background:#46E0FF14;border:1px solid #46E0FF55;color:#BFF1FF;font-weight:600;letter-spacing:.01em}
+.cta{background:var(--grad);color:#fff;border:0;border-radius:14px;padding:13px 28px;font-weight:700;font-size:16px;box-shadow:0 10px 30px -10px #5B8CFFcc}
+.cta:hover{background:var(--grad);filter:brightness(1.1);box-shadow:0 14px 36px -10px #7A7BFFdd}
+.orb{position:absolute;right:-70px;top:34px;width:260px;height:260px;display:grid;place-items:center;pointer-events:none;opacity:.55}
+.orb img{width:44%;aspect-ratio:1;border-radius:50%;position:relative;box-shadow:0 0 50px #5B8CFF99,0 0 0 1px #5B6FC8}
+.orbit{position:absolute;inset:0;width:100%;height:100%;animation:spin 120s linear infinite}
+@media(min-width:760px){.orb{right:7%;top:18px;width:400px;height:400px;opacity:1}}
+.ban:after{height:150px}
+
+/* category panels + shelves */
+.cc{background:#111838cc;backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 50px -28px #000;animation:none}
+.cc h2{font-size:20px;letter-spacing:-.01em}
+.mi{background:var(--soft);border:1px solid var(--line);border-radius:16px}
+.mini{color:var(--ink)}
+.see{color:var(--cyan)}.see:hover{color:#fff;text-decoration:none}
+.bx{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:none;padding:20px}
+.bx h2{font-size:24px;letter-spacing:-.02em}
+.top select{background:var(--soft);border:1px solid #2F3C7A;color:var(--ink);border-radius:10px}
+.sc{border:1px solid #2F3C7A;background:transparent;color:#C9D1F5;font-weight:600}
+.sc:hover{border-color:#5B6FC8}
+.sc.on{background:var(--grad);border-color:transparent;color:#fff;box-shadow:none}
+
+/* app cards */
+.pc{background:linear-gradient(180deg,#151D45,#101636);border:1px solid var(--line);border-radius:20px;animation:none;transition:border-color .25s,box-shadow .25s}
+.pc:hover{transform:none;border-color:#4A5DB0;box-shadow:0 18px 44px -22px #5B8CFFaa}
+.pimg{background:var(--soft);border:1px solid var(--line);border-radius:14px}
+.tl{text-shadow:none;font-weight:800}
+.pt{color:var(--ink);font-weight:700;letter-spacing:-.005em}.pt:hover{color:var(--cyan)}
+.rt{color:var(--muted)}.st{color:var(--star)}
+.dc{color:var(--muted)}
+.amt{font-weight:700;letter-spacing:-.02em;font-size:22px}.cur{color:var(--muted)}
+.amt.free{color:var(--mint)}
+.mrp{color:#7F89B8}.off{color:var(--mint);font-weight:600}
+.pd2{color:var(--muted)}
+.ab{background:transparent;color:var(--ink);border:1px solid #3A4C9A;border-radius:12px;font-weight:700;padding:9px 10px}
+.ab:hover{background:var(--grad);border-color:transparent;color:#fff}
+.empty{color:var(--muted)}
+.sk{border-radius:20px}
+.rv{opacity:1;transform:none;transition:none}
+
+/* footer */
+.tt{background:#0D1334;color:var(--muted);border-top:1px solid var(--line);font-weight:600}
+.ft{background:#080B1F;color:#B7C0E8;border-top:1px solid #1A2350}.ft b{color:#fff;font-family:"Bricolage Grotesque",sans-serif}.ft a{color:#B7C0E8}.ft a:hover{color:var(--cyan)}
+.ft2{background:#060819;color:#7C86B4}
+.cr img{box-shadow:0 0 0 1px #3A4C9A,0 0 24px #5B8CFF55}
+
+/* detail, forms, dialogs */
+.modal{background:#04061Acc;backdrop-filter:blur(6px)}
+.dlg{background:linear-gradient(180deg,#141C42,#0F1534);border:1px solid #2A3669;border-radius:26px;color:var(--ink)}
+@media(max-width:759px){.dlg,.dlg.sm{border-radius:26px 26px 0 0}}
+.x{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.big{background:var(--soft);border:1px solid var(--line);border-radius:24px}
+.pd h2{font-size:28px;letter-spacing:-.02em}
+.buy{background:#5B8CFF0F;border:1px solid #2F3C7A;border-radius:20px;padding:16px}
+.buy .amt{font-size:34px}
+.b1,.b2,.b3{border-radius:14px;padding:12px 14px;font-weight:700;color:var(--ink)}
+.b2{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 10px 26px -12px #5B8CFFcc}
+.b2:hover{filter:brightness(1.1)}
+.b1{background:transparent;border-color:#4A5DB0;color:var(--ink)}.b1:hover{background:#ffffff0d}
+.b3{background:var(--soft);border-color:var(--line);color:var(--ink)}
+.shots img{border-radius:16px;border:1px solid var(--line)}
+.shr{border-top-color:var(--line)}.lnk{background:var(--soft);color:var(--ink);border-color:var(--line)}
+.rvs{border-top-color:var(--line)}.rvw{border-bottom-color:var(--line)}
+.ci{border-bottom-color:var(--line)}.ci .i{background:var(--soft);border-radius:12px}
+.field input,.field select,.field textarea{background:#0C1230;border:1px solid #2F3C7A;border-radius:12px;color:var(--ink);padding:11px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--cyan);outline:0;box-shadow:0 0 0 3px #46E0FF2E}
+.field label{color:#C9D1F5}
+.note{background:#5B8CFF14;border:1px solid var(--line);border-radius:12px;color:#B9C3EE}
+.msg{color:var(--price)}.msg.ok{color:var(--mint)}
+.dng{background:transparent;border:1px solid #FF6B6B;color:#FF8A8A;border-radius:12px}.dng.sure{background:#E5484D;color:#fff;border-color:#E5484D}
+.prev img{border:1px solid var(--line)}
+.stp button{color:var(--star)}
+.splash{background:radial-gradient(600px 420px at 50% 40%,#1B2D6E,#070A1C)}
+@media(max-width:759px){.big{aspect-ratio:16/10;font-size:84px}.mg{grid-template-columns:repeat(3,minmax(0,1fr))!important}.mini span.n{font-size:12px}}
+@media(min-width:760px){.ban{padding-bottom:196px}.orb{top:8px;width:340px;height:340px}.mg{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}}
 </style>
 </head>
 <body>
@@ -201,7 +316,7 @@ a.ab,a.b1,a.b2,a.b3{text-align:center;text-decoration:none;display:block}
 <div class="fl" id="fl" role="group" aria-label="Filters"><button class="fc" data-fp="free">Free</button><button class="fc" data-fp="paid">Paid</button><span class="fs"></span><button class="fc" data-fo="Android">Android</button><button class="fc" data-fo="Windows">Windows</button><button class="fc" data-fo="iOS">iOS</button><button class="fc" data-fo="Web">Web</button><span class="fs"></span><button class="fc" data-f4>4★ &amp; up</button><button class="fc" data-fclear hidden>✕ Clear</button></div>
 <nav class="sub" id="sub"><button data-cat="All" class="on">☰ All</button><button data-cat="__deals">Today’s Deals</button><button data-cat="AI Assistant">AI Assistants</button><button data-cat="Voice Assistant">Voice AI</button><button data-cat="Coding Assistant">Coding AI</button><button data-cat="Creative Assistant">Creative AI</button></nav></header>
 
-<section class="ban" id="top"><div class="w"><span class="pill" id="bl">✦ AI NOVA STORE</span><h1 id="bt">Find the right AI assistant</h1><p id="bp">Chat, voice, coding and creativity, all in one store.</p><button class="cta" id="bc" data-go="res">Shop now</button></div><img class="art" src="nova-logo.png" onerror="this.onerror=null;this.src=NOVA_LOGO" alt=""></section>
+<section class="ban" id="top"><div class="w"><span class="pill" id="bl">✦ AI NOVA STORE</span><h1 id="bt">Find the right AI assistant</h1><p id="bp">Chat, voice, coding and creativity, all in one store.</p><button class="cta" id="bc" data-go="res">Shop now</button></div><div class="orb" aria-hidden="true"><svg class="orbit" viewBox="0 0 400 400"><defs><linearGradient id="og" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#46E0FF"/><stop offset="1" stop-color="#A06BFF"/></linearGradient></defs><g fill="none" stroke="url(#og)"><ellipse cx="200" cy="200" rx="190" ry="78" transform="rotate(-24 200 200)" stroke-width="1.6" opacity=".75"/><ellipse cx="200" cy="200" rx="172" ry="62" transform="rotate(36 200 200)" stroke-width="1.1" opacity=".4"/><circle cx="200" cy="200" r="150" stroke-width="1" opacity=".22"/></g><circle cx="373.6" cy="122.7" r="5.5" fill="#46E0FF"/><circle cx="373.6" cy="122.7" r="12" fill="#46E0FF" opacity=".25"/><circle cx="62" cy="262" r="4" fill="#A06BFF"/></svg><img src="nova-logo.png" onerror="this.onerror=null;this.src=NOVA_LOGO" alt=""></div></section>
 
 <main class="w">
   <div class="cats" id="cats"></div>
