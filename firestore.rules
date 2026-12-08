@@ -27,9 +27,13 @@ service cloud.firestore {
     }
 
     // Live apps: everyone reads, only admin writes.
+    // Every app must be free: a price above 0 is rejected, even from the admin.
     match /apps/{id} {
       allow read: if true;
-      allow write: if isAdmin();
+      allow create, update: if isAdmin()
+        && request.resource.data.get('price', 0) == 0
+        && request.resource.data.get('mrp', 0) == 0;
+      allow delete: if isAdmin();
     }
 
     // Approved reviews: everyone reads, only admin writes.
