@@ -12,6 +12,8 @@ window.FIREBASE_CONFIG = {
 window.NOVA_CONTACT = {
   email: "",
   whatsapp: "",
-  instagram: "",
-  whatsappChannel: ""   // optional: https://whatsapp.com/channel/XXXXXXXX
+  instagram: "ismailgpt_x",
+  whatsappChannel: "https://whatsapp.com/channel/0029VbEJxWg2975JSluG9104",
+  youtube: "https://youtube.com/@ismailgptx",
+  telegram: "https://t.me/hW9dMCXwfHNmYzk1"
 };

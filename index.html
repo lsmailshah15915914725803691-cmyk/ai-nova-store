@@ -350,12 +350,66 @@ body.ready .hd{animation:none}
 .splash{background:radial-gradient(600px 420px at 50% 40%,#1B2D6E,#070A1C)}
 @media(max-width:759px){.big{aspect-ratio:16/10;font-size:84px}.mg{grid-template-columns:repeat(3,minmax(0,1fr))!important}.mini span.n{font-size:12px}}
 @media(min-width:760px){.ban{padding-bottom:196px}.orb{top:8px;width:340px;height:340px}.mg{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}}
+
+/* ===== v8 Play Store look ===== */
+:root{--g1:#01875F;--g2:#0A9F73}
+.pc.ps{background:transparent;border:0;border-radius:0;box-shadow:none;padding:6px 4px;text-align:left}
+.pc.ps:hover{box-shadow:none;border:0;transform:none}
+.pc.ps .pimg{margin:0 0 10px;border-radius:22%;border:0;width:100%;max-width:120px;aspect-ratio:1;box-shadow:0 2px 10px #0006}
+.pc.ps .pimg img,.pc.ps .pimg .tl{border-radius:22%}
+.pc.ps .pb{padding:0;gap:2px}
+.pc.ps .pt{font-size:15px;font-weight:600;text-align:left;line-height:1.25;color:var(--ink)}
+.pc.ps .pcat{font-size:12.5px;color:var(--g2);font-weight:500}
+.pc.ps .pmeta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;color:var(--muted)}
+.pc.ps .pact{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+.pc.ps .ppr{font-size:13px;font-weight:600;color:var(--ink)}.pc.ps .ppr.fr{color:var(--g2)}
+.pc.ps .ab{border-radius:999px;background:var(--g1);color:#fff;border:0;padding:7px 18px;font-weight:600;font-size:13px;width:auto;margin:0;text-decoration:none}
+.pc.ps .ab:hover{background:var(--g2)}
+.hs .pc.ps{width:132px}
+.pstats{display:flex;margin:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;overflow-x:auto}
+.pstats div{flex:1;min-width:84px;text-align:center;border-right:1px solid var(--line);padding:0 8px}
+.pstats div:last-child{border-right:0}
+.pstats b{display:block;font-size:15px}.pstats span{font-size:11.5px;color:var(--muted)}
+.buy .b2{background:var(--g1)!important;color:#fff!important;border:0!important;border-radius:999px!important;font-weight:700}
+.buy .b2:hover{background:var(--g2)!important}
+.buy .b1{border-radius:999px!important}
+.big{border-radius:22%!important;overflow:hidden}.big img{border-radius:22%}
+#pbRows .bx h2::after{content:" ›";color:var(--g2)}
+
+/* ===== v9 ===== */
+.desc.rm{max-height:6.2em;overflow:hidden;position:relative}.desc.rm.open{max-height:none}
+.wn{margin-top:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px}.wn p{margin:4px 0 0}
+#toTop{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:44px;height:44px;border-radius:50%;border:0;background:var(--g1);color:#fff;font-size:20px;box-shadow:0 6px 18px #0006;z-index:50;cursor:pointer}
+
+/* ===== v10 ===== */
+#dynRow{display:flex;gap:8px;overflow-x:auto;padding:6px 0 2px}#dynRow[hidden]{display:none}
+.tgs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#cmpBar{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:50;border:0;border-radius:999px;padding:12px 18px;background:#5B8CFF;color:#fff;font-weight:700;box-shadow:0 6px 18px #0006;cursor:pointer}
+#cmpBar[hidden]{display:none}
+.cmpT{border-collapse:collapse;width:100%;min-width:420px}.cmpT th,.cmpT td{border:1px solid var(--line);padding:8px 10px;text-align:left;font-size:13.5px;vertical-align:top}
+.cmpT td:first-child{color:var(--muted);white-space:nowrap}
+.l.on{font-weight:700;color:var(--g2)}
+#watchBar h2{margin:0 0 8px}
+
+/* ===== v11 ===== */
+#annBar{display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 14px;background:linear-gradient(90deg,#5B8CFF,#8B5CF6);color:#fff;font-size:14px;font-weight:600;text-align:center}
+#annBar[hidden]{display:none}#annBar a{color:#fff;text-decoration:underline}#annBar button{border:0;background:transparent;color:#fff;font-size:20px;cursor:pointer;line-height:1}
+.dch{display:flex;align-items:flex-end;gap:4px;height:120px;padding-top:8px}.dch>div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px}
+.dch i{display:block;width:100%;background:var(--g1);border-radius:4px 4px 0 0}.dch span{font-size:10px;color:var(--muted)}
+.cpn{display:flex;gap:8px;margin-top:12px}.cpn input{flex:1}
+#admTools:not(:empty){margin-top:8px}
+/* ===== v12 ===== */
+.rst{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:600;background:var(--soft)}
+.rst.ok{background:#12372A;color:#5FE3A1}.rst.wait{background:#3A3115;color:#F5C451}.rst.no{background:var(--soft);color:var(--muted)}
+.saf .fc{cursor:default;padding:3px 10px;font-size:12.5px;display:inline-block;margin:2px}
 </style>
 </head>
 <body>
 <div class="splash" id="splash" aria-hidden="true"><div class="sp-in"><div class="ring"></div><img src="nova-logo.png" onerror="this.onerror=null;this.src=NOVA_LOGO" alt=""><b>AI NOVA STORE</b><span>Discover the future of AI apps</span></div></div>
+<div id="annBar" hidden><span id="annT"></span><button id="annX" aria-label="Close">×</button></div>
 <header class="hd"><div class="in"><div class="r1"><a class="logo" href="#top"><img class="lg" src="nova-logo.png" onerror="this.onerror=null;this.src=NOVA_LOGO" alt="">ai nova<b>.store</b></a><div class="acts"><button class="hb" id="adminOpen" hidden aria-label="Upload app">+<span class="hide-s"> Upload</span></button><button class="hb" id="langBtn" aria-label="Language">हिं</button><button class="hb" id="authBtn">Sign in</button><button class="hb" id="subOpen" hidden aria-label="Submit your AI">＋<span class="hide-s"> Submit your AI</span></button><button class="hb" id="dashOpen" hidden aria-label="Dashboard">📊</button><button class="hb" id="revOpen" hidden>📝<span class="hide-s"> Reviews</span> <span class="cnt" id="rvn">0</span></button><button class="hb" id="cartBtn" aria-label="Cart">🛒<span class="hide-s"> Cart</span> <span class="cnt" id="cn">0</span></button></div></div><form class="sb" id="sf" role="search"><select id="sCat" aria-label="Category"><option value="All">All</option><option value="AI Assistant">AI</option><option value="Voice Assistant">Voice</option><option value="Coding Assistant">Coding</option><option value="Creative Assistant">Creative</option></select><input id="q" type="search" placeholder="Search AI assistants" aria-label="Search"><button type="submit" aria-label="Search">⌕</button></form></div>
 <div class="fl" id="fl" role="group" aria-label="Filters"><button class="fc" data-fp="free">Free</button><button class="fc" data-fp="paid">Paid</button><span class="fs"></span><button class="fc" data-fo="Android">Android</button><button class="fc" data-fo="Windows">Windows</button><button class="fc" data-fo="iOS">iOS</button><button class="fc" data-fo="Web">Web</button><span class="fs"></span><button class="fc" data-fw>♡ Wishlist</button><button class="fc" data-fv>✓ Verified</button><button class="fc" data-f4>4★ &amp; up</button><button class="fc" data-fclear hidden>✕ Clear</button></div>
+<div class="fl" id="dynRow" hidden aria-label="Tags and languages"></div>
 <nav class="sub" id="sub"><button data-cat="All" class="on">☰ All</button><button data-cat="__deals">Today’s Deals</button><button data-cat="AI Assistant">AI Assistants</button><button data-cat="Voice Assistant">Voice AI</button><button data-cat="Coding Assistant">Coding AI</button><button data-cat="Creative Assistant">Creative AI</button></nav></header>
 
 <section class="ban" id="top"><div class="w"><span class="pill" id="bl">✦ AI NOVA STORE</span><h1 id="bt">Find the right AI assistant</h1><p id="bp">Chat, voice, coding and creativity, all in one store.</p><button class="cta" id="bc" data-go="res">Shop now</button><div class="hdots" id="hdots"></div></div><div class="orb" aria-hidden="true"><svg class="orbit" viewBox="0 0 400 400"><defs><linearGradient id="og" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#46E0FF"/><stop offset="1" stop-color="#A06BFF"/></linearGradient></defs><g fill="none" stroke="url(#og)"><ellipse cx="200" cy="200" rx="190" ry="78" transform="rotate(-24 200 200)" stroke-width="1.6" opacity=".75"/><ellipse cx="200" cy="200" rx="172" ry="62" transform="rotate(36 200 200)" stroke-width="1.1" opacity=".4"/><circle cx="200" cy="200" r="150" stroke-width="1" opacity=".22"/></g><circle cx="373.6" cy="122.7" r="5.5" fill="#46E0FF"/><circle cx="373.6" cy="122.7" r="12" fill="#46E0FF" opacity=".25"/><circle cx="62" cy="262" r="4" fill="#A06BFF"/></svg><img src="nova-logo.png" onerror="this.onerror=null;this.src=NOVA_LOGO" alt=""></div></section>
@@ -363,13 +417,15 @@ body.ready .hd{animation:none}
 <main class="w">
   <div class="cats" id="cats"></div>
   <div class="nb" id="newBar" hidden><span id="nbt"></span><button class="fc on" data-newsince>View</button></div>
+  <div class="bx" id="watchBar" hidden></div>
+  <div id="pbRows"></div>
   <div class="bx" id="trBox" hidden><h2>Trending now</h2><div class="hs" id="trRow"></div></div>
   <div class="bx" id="newBox" hidden><h2>New arrivals</h2><div class="hs" id="newRow"></div></div>
   <div class="bx" id="res"><div class="top"><h2 style="margin:0" id="rh">All apps</h2><div class="sorts" id="sorts" role="group" aria-label="Sort by"><button class="sc on" data-sort="new">Newest</button><button class="sc" data-sort="lo">Price: Low to high</button><button class="sc" data-sort="hi">Price: High to low</button><button class="sc" data-sort="rate">Top rated</button><button class="sc" data-sort="dl">Most downloaded</button></div></div><div class="res" id="grid"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div></div>
 </main>
 
 <button class="tt" id="tt">Back to top</button>
-<div class="ft"><div class="g"><div class="cr"><img src="ismailgptx-logo.png" onerror="this.style.display='none'" alt="IsmailGPT X logo"><div><b>AI NOVA STORE</b>An independent store for AI assistants, created by Ismail Shah (IsmailGPT X).</div></div><div><b>Shop</b><a href="#res" data-cat="AI Assistant">AI Assistants</a><a href="#res" data-cat="Voice Assistant">Voice AI</a><a href="#res" data-cat="Coding Assistant">Coding AI</a></div><div><b>Good to know</b>Check the developer and link before installing any app.<a href="#top" data-info="privacy">Privacy</a><a href="#top" id="signOutLink" hidden>Sign out</a><a href="#top" data-info="terms">Terms</a><a href="#top" data-info="about">About</a><a href="#top" data-info="contact">Contact</a><a href="#top" data-install>Install app</a></div></div></div>
+<div class="ft"><div class="g"><div class="cr"><img src="ismailgptx-logo.png" onerror="this.style.display='none'" alt="IsmailGPT X logo"><div><b>AI NOVA STORE</b>An independent store for AI assistants, created by Ismail Shah (IsmailGPT X).</div></div><div><b>Shop</b><a href="#res" data-cat="AI Assistant">AI Assistants</a><a href="#res" data-cat="Voice Assistant">Voice AI</a><a href="#res" data-cat="Coding Assistant">Coding AI</a></div><div><b>Good to know</b>Check the developer and link before installing any app.<a href="#top" data-info="privacy">Privacy</a><a href="#top" id="myRepLink" hidden>My reports</a><a href="#top" id="signOutLink" hidden>Sign out</a><a href="#top" data-info="terms">Terms</a><a href="#top" data-info="about">About</a><a href="#top" data-info="contact">Contact</a><a href="#top" data-install>Install app</a></div></div></div>
 <div class="ft2">© <span id="yr"></span> AI NOVA STORE · Discover · Explore · Innovate</div>
 
 <div class="modal" id="dm"><div class="dlg"><button class="x" data-close aria-label="Close">×</button><div id="db"></div></div></div>
@@ -399,7 +455,14 @@ body.ready .hd{animation:none}
 • Reviews are shown only after approval. Download counts show a number only, never who downloaded.
 • The store owner can remove any content that is unsafe or misleading.</div></div></div>
 <div class="lb" id="lb" hidden role="dialog" aria-label="Screenshot viewer"><button class="lbx" data-lbclose aria-label="Close">×</button><button class="lbn lbp" data-lbprev aria-label="Previous">‹</button><img id="lbi" alt=""><button class="lbn lbnx" data-lbnext aria-label="Next">›</button><div class="lbc" id="lbc"></div></div>
-<div class="modal" id="ds"><div class="dlg sm"><button class="x" data-close aria-label="Close">×</button><h2 style="margin:0 0 6px">Dashboard</h2><div id="dsb"></div></div></div>
+<div class="modal" id="ds"><div class="dlg sm"><button class="x" data-close aria-label="Close">×</button><h2 style="margin:0 0 6px">Dashboard</h2><div id="dsb"></div>
+<div id="admTools"><h3 class="dsec">Announcement banner</h3>
+<input id="anT" maxlength="140" placeholder="Naya app aa gaya! 🎉" style="width:100%"><input id="anL" maxlength="300" placeholder="Link (optional, https://…)" style="width:100%;margin-top:6px">
+<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button class="b3" id="anSave" type="button">Show banner</button><button class="b3" id="anOff" type="button">Hide banner</button></div>
+<h3 class="dsec">Coupon codes</h3><textarea id="cpT" rows="4" maxlength="600" placeholder="NOVA20 20%&#10;FLAT50 ₹50" style="width:100%"></textarea>
+<p class="note" style="margin:4px 0">Har line mein: CODE aur 20% (percent) ya ₹50 (flat). Codes site ke data mein public padhne layak hote hain, isliye bade/secret discount ke liye mat use karo.</p>
+<button class="b3" id="cpSave" type="button">Save coupons</button><span id="admMsg" class="note" style="margin-left:8px"></span>
+<h3 class="dsec">Backup</h3><button class="b3" id="bkBtn" type="button">⬇ Download backup (JSON)</button></div></div></div>
 <div class="modal" id="rm"><div class="dlg sm"><button class="x" data-close aria-label="Close">×</button><h2 style="margin:0 0 6px">Approvals</h2><div id="rq"></div></div></div>
 <div class="modal" id="am"><div class="dlg sm"><button class="x" data-close aria-label="Close">×</button>
 <h2 id="ft" style="margin:0 0 8px">Upload an app</h2>
@@ -410,6 +473,10 @@ body.ready .hd{animation:none}
 <div class="two"><div class="field"><label for="fC">Category *</label><select id="fC"><option>AI Assistant</option><option>Voice Assistant</option><option>Coding Assistant</option><option>Creative Assistant</option></select></div><div class="field"><label for="fP">Platform</label><select id="fP"><option>Android</option><option>Windows</option><option>iOS</option><option>Web</option></select></div></div>
 <div class="two"><div class="field"><label for="fPr">Price in ₹ (0 = free)</label><input id="fPr" type="number" min="0" step="1" value="0"></div><div class="field"><label for="fM">Old price ₹ (optional)</label><input id="fM" type="number" min="0" step="1"></div></div>
 <div class="two" id="rowR"><div class="field"><label for="fR">Rating 0–5 (optional)</label><input id="fR" type="number" min="0" max="5" step="0.1"></div><div class="field"><label for="fRc">Number of ratings (optional)</label><input id="fRc" type="number" min="0" step="1"></div></div>
+<div class="two"><div class="field"><label for="fNw">What’s new (optional)</label><input id="fNw" maxlength="200" placeholder="Bug fixes, new voice…"></div><div class="field"><label for="fSz">App size (optional)</label><input id="fSz" maxlength="12" placeholder="25 MB"></div></div>
+<div class="field"><label for="fPa">Go live on (optional — blank = abhi)</label><input id="fPa" type="datetime-local"></div>
+<div class="two"><div class="field"><label for="fPm">Permissions the app needs (comma separated)</label><input id="fPm" maxlength="120" placeholder="Microphone, Contacts, Internet"></div><div class="field"><label for="fAg">Age rating</label><select id="fAg"><option value="">Not specified</option><option>Everyone</option><option>12+</option><option>16+</option><option>18+</option></select></div></div>
+<div class="two"><div class="field"><label for="fTg">Tags (comma separated)</label><input id="fTg" maxlength="120" placeholder="Voice, Offline, Kids safe"></div><div class="field"><label for="fLg">Languages (comma separated)</label><input id="fLg" maxlength="120" placeholder="Hindi, English"></div></div>
 <div class="two"><div class="field"><label for="fV">Version</label><input id="fV" maxlength="20" placeholder="1.0.0"></div><div class="field" id="fldDl"><label for="fDl">Starting downloads (optional)</label><input id="fDl" type="number" min="0" step="1"></div></div>
 <div class="field"><label for="fDv">Developer name (shown publicly, optional)</label><input id="fDv" maxlength="40"></div>
 <div class="field"><label for="fS">Short description *</label><input id="fS" required maxlength="110"></div>
@@ -437,21 +504,23 @@ let fPrice="",fPlat=new Set(),f4=false,uid=null,canW=null,approved={},revDocs=[]
 let dlMap={},myDl={},userMode=false,subEditing=null,subDocs=[];
 const cs=(v,n)=>String(v==null?"":v).slice(0,n);
 const mySubs=()=>{const r=subDocs.find(x=>x.uid===uid);return r&&r.items?r.items:{}};
-const cleanSub=it=>({name:cs(it.name,45).trim()||"Untitled",category:CATS.includes(it.category)?it.category:"AI Assistant",platform:["Android","Windows","iOS","Web"].includes(it.platform)?it.platform:"Android",price:Math.min(num(it.price),1000000),mrp:Math.min(num(it.mrp),1000000),version:cs(it.version,20),short:cs(it.short,110),desc:cs(it.desc,1500),link:okLink(it.link)?cs(it.link,500):"",icon:typeof it.icon==="string"&&it.icon.startsWith("https://")?cs(it.icon,500):"",shots:(Array.isArray(it.shots)?it.shots:[]).filter(x=>typeof x==="string"&&x.startsWith("https://")).slice(0,5).map(x=>cs(x,500)),dev:cs(it.dev,40)});
+const cleanSub=it=>({name:cs(it.name,45).trim()||"Untitled",category:CATS.includes(it.category)?it.category:"AI Assistant",platform:["Android","Windows","iOS","Web"].includes(it.platform)?it.platform:"Android",price:Math.min(num(it.price),1000000),mrp:Math.min(num(it.mrp),1000000),version:cs(it.version,20),short:cs(it.short,110),desc:cs(it.desc,1500),link:okLink(it.link)?cs(it.link,500):"",icon:typeof it.icon==="string"&&it.icon.startsWith("https://")?cs(it.icon,500):"",shots:(Array.isArray(it.shots)?it.shots:[]).filter(x=>typeof x==="string"&&x.startsWith("https://")).slice(0,5).map(x=>cs(x,500)),dev:cs(it.dev,40),news:cs(it.news,200),size:cs(it.size,12),tags:lst(it.tags),langs:lst(it.langs),perms:lst(it.perms),age:["Everyone","12+","16+","18+"].includes(it.age)?it.age:""});
 function pendingSubs(){if(!isAdmin)return[];const o=[];subDocs.forEach(r=>Object.keys(r.items||{}).forEach(k=>{const it=r.items[k];if(it&&it.status==="pending")o.push(Object.assign({},it,{uid:r.uid,id:k}))}));return o.sort((a,b)=>num(b.ts)-num(a.ts))}
 const dlTotal=a=>Math.round(num(a.downloads))+(dlMap[a.id]||0);
 const fmtN=n=>{const f=(v,u)=>(Math.round(v*10)/10).toString().replace(/\.0$/,"")+u;return n<1000?String(n):n<999950?f(n/1000,"K"):f(n/1000000,"M")};
 const dcl=a=>{const n=dlTotal(a);return n>0?`<div class="dc">⬇ ${fmtN(n)} downloads</div>`:""};
-async function track(id){novaLog("download_click",{item_id:id});if(!db||!uid||canW===false||meBlocked||myDl[id])return;myDl[id]=1;try{const ref=db.doc("dl/"+uid),s=await ref.get();if(s.exists)await ref.update({apps:{[id]:Date.now()}});else await ref.set({apps:{[id]:Date.now()}})}catch(e){delete myDl[id]}}
+async function track(id){novaLog("download_click",{item_id:id});if(!db||!uid||canW===false||meBlocked||myDl[id])return;myDl[id]=1;try{const ref=db.doc("dl/"+uid),s=await ref.get();if(s.exists)await ref.update({["apps."+id]:Date.now()});else await ref.set({apps:{[id]:Date.now()}})}catch(e){delete myDl[id]}}
 let prevVisit=0,fNew=false,blockDocs=[],meBlocked=false,lbList=[],lbI=0,heroI=0,heroT=null,heroList=[],dlUsers=0,fVer=false,fSaved=false,wish=[],lang="en",repDocs=[],deferredPrompt=null;
 try{wish=JSON.parse(localStorage.getItem("nova_wish")||"[]");if(!Array.isArray(wish))wish=[]}catch(e){wish=[]}
 try{lang=localStorage.getItem("nova_lang")==="hi"?"hi":"en"}catch(e){}
 try{prevVisit=+localStorage.getItem("nova_seen")||0;localStorage.setItem("nova_seen",String(Date.now()))}catch(e){}
 window.novaLog=window.novaLog||function(){};
-const fActive=()=>!!fPrice||fPlat.size>0||f4||fVer||fSaved||fNew;
-const clearF=()=>{fPrice="";fPlat.clear();f4=false;fVer=false;fSaved=false;fNew=false};
+const fTag=new Set(),fLang=new Set();
+const lst=v=>(Array.isArray(v)?v:String(v||"").split(",")).map(x=>String(x).replace(/[<>]/g,"").trim().slice(0,20)).filter(Boolean).slice(0,6);
+const fActive=()=>fTag.size>0||fLang.size>0||!!fPrice||fPlat.size>0||f4||fVer||fSaved||fNew;
+const clearF=()=>{fTag.clear();fLang.clear();fPrice="";fPlat.clear();f4=false;fVer=false;fSaved=false;fNew=false};
 const inCart=()=>cart.map(id=>apps.find(a=>a.id===id)).filter(a=>a&&num(a.price));
-const passF=a=>{const p=num(a.price);if(fPrice==="free"&&p)return false;if(fPrice==="paid"&&!p)return false;if(fPlat.size&&!fPlat.has(String(a.platform||"")))return false;if(f4&&num(a.rating)<4)return false;if(fVer&&!a.verified)return false;if(fSaved&&!wish.includes(a.id))return false;if(fNew&&!(num(a.created)>prevVisit))return false;return true};
+const passF=a=>{const p=num(a.price);if(fPrice==="free"&&p)return false;if(fPrice==="paid"&&!p)return false;if(fPlat.size&&!fPlat.has(String(a.platform||"")))return false;if(f4&&num(a.rating)<4)return false;if(fVer&&!a.verified)return false;if(fSaved&&!wish.includes(a.id))return false;if(fNew&&!(num(a.created)>prevVisit))return false;if(fTag.size&&![...fTag].every(t=>(a.tags||[]).includes(t)))return false;if(fLang.size&&![...fLang].some(t=>(a.langs||[]).includes(t)))return false;return true};
 function syncChips(){const fl=$("fl");fl.querySelectorAll("[data-fp]").forEach(b=>{const on=b.dataset.fp===fPrice;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
  fl.querySelectorAll("[data-fo]").forEach(b=>{const on=fPlat.has(b.dataset.fo);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
  const bw=fl.querySelector("[data-fw]");bw.classList.toggle("on",fSaved);bw.setAttribute("aria-pressed",fSaved);const bv=fl.querySelector("[data-fv]");bv.classList.toggle("on",fVer);bv.setAttribute("aria-pressed",fVer);const b4=fl.querySelector("[data-f4]");b4.classList.toggle("on",f4);b4.setAttribute("aria-pressed",f4);fl.querySelector("[data-fclear]").hidden=!fActive()}
@@ -497,8 +566,54 @@ function heroGo(i){const w=document.querySelector(".ban .w");if(!w){heroI=i;pain
 function setHero(){const nl=apps.filter(a=>a.featured).slice(0,5);const same=nl.length===heroList.length&&nl.every((a,i)=>a.id===heroList[i].id);heroList=nl;if(heroI>=nl.length)heroI=0;paintHero();if(!same||!heroT)startHeroTimer()}
 function hrt(a){const on=wish.includes(a.id);return `<button class="hrt${on?" on":""}" data-wish="${safe(a.id)}" aria-label="Save for later" aria-pressed="${on}">${on?"♥":"♡"}</button>`}
 function paintWish(b){const on=wish.includes(b.dataset.wish);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);b.textContent=b.classList.contains("hrt")?(on?"♥":"♡"):(on?"♥ Saved":"♡ Save for later")}
-const card=a=>`<article class="pc">${hrt(a)}<button class="pimg" data-d="${safe(a.id)}" aria-label="${safe(a.name)}">${ico(a)}</button><div class="pb"><button class="pt" data-d="${safe(a.id)}">${safe(a.name)}${a.verified?'<span class="vf" title="Verified by AI NOVA" aria-label="Verified">✓</span>':""}</button>${rate(a)}${dcl(a)}<div class="pp">${priceHtml(a)}</div><div class="pd2">Instant download · ${safe(a.platform||a.category)}</div>${getBtn(a)}</div></article>`;
+const dcShort=a=>{const n=dlTotal(a);return n>0?fmtN(n)+"+ downloads":""};
+const card=a=>{const p=num(a.price),r=num(a.rating);return `<article class="pc ps">${hrt(a)}<button class="pimg" data-d="${safe(a.id)}" aria-label="${safe(a.name)}">${ico(a)}</button><div class="pb"><button class="pt" data-d="${safe(a.id)}">${safe(a.name)}${a.verified?'<span class="vf" title="Verified by AI NOVA" aria-label="Verified">✓</span>':""}</button><div class="pcat">${safe(a.dev||a.category)}</div>${num(a.publishAt)>Date.now()?`<div class="pmeta"><span>⏰ Goes live ${safe(fdate(a.publishAt))}</span></div>`:""}<div class="pmeta">${r?`<span>${r.toFixed(1)} ★</span>`:""}<span>${safe(a.platform||a.category)}</span>${dcShort(a)?`<span>${safe(dcShort(a))}</span>`:""}</div><div class="pact">${p?`<span class="ppr">₹${p.toLocaleString("en-IN")}</span>`:`<span class="ppr fr">Free</span>`}${getBtn(a)}</div></div></article>`};
 
+
+let myRep={};
+function paintMyRep(){const l=$("mrpL");if(!l)return;const ids=Object.keys(myRep).sort((a,b)=>num(myRep[b].ts)-num(myRep[a].ts));
+ const st=x=>x.status==="actioned"?["✔ App removed by the store","ok"]:x.status==="dismissed"?["No action needed","no"]:["⏳ Under review","wait"];
+ l.innerHTML=ids.length?ids.map(id=>{const x=myRep[id],t=st(x);return `<div class="rvw"><b>${safe(x.app||"App")}</b> <span class="mt">${safe(fdate(x.ts))}</span><div class="note">Reason: ${safe(x.reason||"—")}</div><div><span class="rst ${t[1]}">${t[0]}</span>${x.done?` <span class="mt">${safe(fdate(x.done))}</span>`:""}</div></div>`}).join(""):'<p class="empty">You have not reported any app.</p>'}
+let rawApps=[],dlDays={},annDoc=null,cpText="",cpApplied=null;
+const toLoc=t=>{t=num(t);if(!t)return"";const d=new Date(t-new Date(t).getTimezoneOffset()*60000);return d.toISOString().slice(0,16)};
+const isLive=a=>isAdmin||!(num(a.publishAt)>Date.now());
+function applySched(){apps=rawApps.filter(isLive)}
+setInterval(()=>{if(!rawApps.length)return;const n=rawApps.filter(isLive).length;if(n!==apps.length){applySched();render()}},60000);
+function paintAnn(){const b=$("annBar");let ok=annDoc&&annDoc.on&&annDoc.text;
+ if(ok){try{if(localStorage.getItem("nova_ann")===String(annDoc.ts))ok=false}catch(e){}}
+ b.hidden=!ok;if(!ok)return;const t=$("annT");t.textContent="";const l=String(annDoc.link||"");
+ if(/^https:\/\//.test(l)){const a=document.createElement("a");a.href=l;a.target="_blank";a.rel="noopener noreferrer";a.textContent=annDoc.text;t.appendChild(a)}else t.textContent=annDoc.text}
+let watch={},cmp=[],helpMap={},myHelp={},qHist=[];
+try{watch=JSON.parse(localStorage.getItem("nova_watch")||"{}")||{}}catch(e){watch={}}
+try{qHist=JSON.parse(localStorage.getItem("nova_q")||"[]");if(!Array.isArray(qHist))qHist=[]}catch(e){qHist=[]}
+const sigOf=a=>(a.version||"")+"|"+(a.news||"");
+const saveWatch=()=>{try{localStorage.setItem("nova_watch",JSON.stringify(watch))}catch(e){}};
+function paintDyn(){const tg=new Set(),lg=new Set();apps.forEach(a=>{(a.tags||[]).forEach(x=>tg.add(x));(a.langs||[]).forEach(x=>lg.add(x))});
+ const r=$("dynRow");r.hidden=!(tg.size||lg.size);
+ r.innerHTML=[...tg].sort().map(x=>`<button class="fc${fTag.has(x)?" on":""}" data-ftag="${safe(x)}" aria-pressed="${fTag.has(x)}">#${safe(x)}</button>`).join("")+((tg.size&&lg.size)?'<span class="fs"></span>':"")+[...lg].sort().map(x=>`<button class="fc${fLang.has(x)?" on":""}" data-flang="${safe(x)}" aria-pressed="${fLang.has(x)}">🌐 ${safe(x)}</button>`).join("")}
+function paintWatch(){const b=$("watchBar"),l=Object.keys(watch).map(id=>apps.find(a=>a.id===id)).filter(a=>a&&watch[a.id]!==sigOf(a));
+ b.hidden=!l.length;b.innerHTML=l.length?`<h2>🔔 Updated apps you follow</h2><div class="hs">${l.map(card).join("")}</div>`:""}
+function paintSug(){const d=$("qs");const n=apps.map(a=>a.name);d.innerHTML=[...new Set(qHist.concat(n))].slice(0,40).map(x=>`<option value="${safe(x)}"></option>`).join("")}
+function saveQ(v){if(!v||v.length<2)return;qHist=[v].concat(qHist.filter(x=>x!==v)).slice(0,8);try{localStorage.setItem("nova_q",JSON.stringify(qHist))}catch(e){}paintSug()}
+function paintCmpBar(){const b=$("cmpBar");b.hidden=!cmp.length;b.textContent="⇄ Compare ("+cmp.length+")"}
+function openCmp(){const l=cmp.map(id=>apps.find(a=>a.id===id)).filter(Boolean);
+ if(l.length<2){alert("Pick at least 2 apps: open an app and tap Compare.");return}
+ const rows=[["Rating",a=>num(a.rating)?num(a.rating).toFixed(1)+" ★":"—"],["Price",a=>num(a.price)?"₹"+num(a.price).toLocaleString("en-IN"):"Free"],["Platform",a=>a.platform||"—"],["Size",a=>a.size||"—"],["Version",a=>a.version||"—"],["Downloads",a=>dlTotal(a)>0?fmtN(dlTotal(a))+"+":"—"],["Languages",a=>(a.langs||[]).join(", ")||"—"],["Tags",a=>(a.tags||[]).join(", ")||"—"],["Developer",a=>a.dev||"—"]];
+ $("cmpB").innerHTML=`<div style="overflow-x:auto"><table class="cmpT"><tr><th></th>${l.map(a=>`<th><button class="l" data-d="${safe(a.id)}">${safe(a.name)}</button><br><button class="l" data-cmpx="${safe(a.id)}">Remove</button></th>`).join("")}</tr>${rows.map(r=>`<tr><td>${r[0]}</td>${l.map(a=>`<td>${safe(String(r[1](a)))}</td>`).join("")}</tr>`).join("")}</table></div>`;
+ closeDm();$("cmp").classList.add("show")}
+async function markHelpful(key){if(!db||!uid||canW===false||meBlocked){alert("Please sign in to mark a review as helpful.");return}
+ if(myHelp[key])return;myHelp[key]=1;helpMap[key]=(helpMap[key]||0)+1;paintRv();
+ try{const ref=db.doc("helpful/"+uid),sn=await ref.get();if(sn.exists)await ref.update({["votes."+key]:Date.now()});else await ref.set({votes:{[key]:Date.now()}})}catch(e){delete myHelp[key];helpMap[key]=Math.max(0,(helpMap[key]||1)-1);paintRv()}}
+let recent=[];try{recent=JSON.parse(localStorage.getItem("nova_recent")||"[]");if(!Array.isArray(recent))recent=[]}catch(e){recent=[]}
+function pushRecent(id){recent=[id].concat(recent.filter(x=>x!==id)).slice(0,10);try{localStorage.setItem("nova_recent",JSON.stringify(recent))}catch(e){}}
+function paintRows(filtering){const box=$("pbRows");if(filtering||apps.length<3){box.innerHTML="";return}
+ const by=(f,n)=>apps.filter(f).slice(0,n);
+ const R=[["Top free",[...apps].filter(a=>!num(a.price)).sort((a,b)=>dlTotal(b)-dlTotal(a)||num(b.rating)-num(a.rating)).slice(0,10)],
+  ["Top paid",[...apps].filter(a=>num(a.price)).sort((a,b)=>dlTotal(b)-dlTotal(a)||num(b.rating)-num(a.rating)).slice(0,10)],
+  ["Top rated",[...apps].filter(a=>num(a.rating)>=4).sort((a,b)=>num(b.rating)-num(a.rating)).slice(0,10)],
+  ["Editors’ choice",by(a=>a.verified||a.featured,10)],
+  ["Recently viewed",recent.map(id=>apps.find(a=>a.id===id)).filter(Boolean)]];
+ box.innerHTML=R.filter(r=>r[1].length>=2).map(r=>`<div class="bx"><h2>${r[0]}</h2><div class="hs">${r[1].map(card).join("")}</div></div>`).join("")}
 function render(){
  syncChips();
  if(!loaded)return;
@@ -511,8 +626,9 @@ function render(){
  const trend=apps.filter(a=>dlTotal(a)>0).sort((a,b)=>dlTotal(b)-dlTotal(a)).slice(0,8);$("trBox").hidden=filtering||trend.length<3;$("trRow").innerHTML=trend.map(card).join("");
  {const nn=prevVisit?apps.filter(a=>num(a.created)>prevVisit).length:0;$("newBar").hidden=filtering||nn===0;$("nbt").textContent=nn+" new "+(nn===1?"app":"apps")+" since your last visit"}
  $("newBox").hidden=filtering||apps.length<6;$("newRow").innerHTML=apps.slice(0,8).map(card).join("");
+ paintRows(filtering);paintDyn();paintWatch();paintSug();paintCmpBar();
  const q=query.toLowerCase();
- let l=apps.filter(a=>(cat==="All"||(cat==="__deals"?(a.featured||num(a.mrp)>num(a.price)):a.category===cat))&&[a.name,a.category,a.short,a.desc].join(" ").toLowerCase().includes(q)&&passF(a));
+ let l=apps.filter(a=>(cat==="All"||(cat==="__deals"?(a.featured||num(a.mrp)>num(a.price)):a.category===cat))&&[a.name,a.category,a.short,a.desc,a.dev,(a.tags||[]).join(" "),(a.langs||[]).join(" ")].join(" ").toLowerCase().includes(q)&&passF(a));
  if(sort==="lo")l.sort((a,b)=>num(a.price)-num(b.price));else if(sort==="hi")l.sort((a,b)=>num(b.price)-num(a.price));else if(sort==="rate")l.sort((a,b)=>num(b.rating)-num(a.rating));else if(sort==="dl")l.sort((a,b)=>dlTotal(b)-dlTotal(a));
  $("rh").textContent=(cat==="All"?"All apps":cat==="__deals"?"Today’s Deals":CN[cat])+" · "+l.length+(l.length===1?" result":" results");
  $("grid").innerHTML=l.length?l.map(card).join(""):`<div class="empty">${apps.length?'No results. Try another search or category.<br><button class="ab" data-clear style="max-width:180px;margin:12px auto 0;display:block">Clear filters</button>':(isAdmin?"No apps yet. Tap “+ Upload app” at the top to add your first one.":"No apps have been added yet. Check back soon.")}</div>`;
@@ -524,16 +640,16 @@ function openD(id){
  const sh=(a.shots||[]).filter(okImg).map((u,i)=>`<img src="${safe(u)}" data-shot="${i}" tabindex="0" role="button" alt="Screenshot ${i+1} of ${safe(a.name)}">`).join("");
  const date=a.created?new Date(a.created).toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"}):"—";
  const pdHead=`<div class="pd"><div><div class="big">${ico(a)}</div></div>
- <div><h2>${safe(a.name)}</h2>${a.verified?'<div class="vf2">✓ Verified by AI NOVA</div>':""}<div>${rate(a)||'<span class="note" style="padding:2px 8px">No ratings yet</span>'}</div><hr><div class="pp">${priceHtml(a)}</div><dl class="info"><dt>Category</dt><dd>${safe(a.category)}</dd><dt>Platform</dt><dd>${safe(a.platform||"—")}</dd>${dlTotal(a)>0?`<dt>Downloads</dt><dd>${fmtN(dlTotal(a))}</dd>`:""}${a.dev?`<dt>Developer</dt><dd>${safe(a.dev)}</dd>`:""}<dt>Version</dt><dd>${safe(a.version||"Not specified")}</dd><dt>Added</dt><dd>${safe(date)}</dd></dl><hr><b>About this app</b><p class="desc">${safe(a.desc||a.short)}</p>${sh?`<div class="shots">${sh}</div>`:""}</div>`;
+ <div><h2>${safe(a.name)}</h2>${a.verified?'<div class="vf2">✓ Verified by AI NOVA</div>':""}<div>${rate(a)||'<span class="note" style="padding:2px 8px">No ratings yet</span>'}</div><div class="pstats"><div><b>${num(a.rating)?num(a.rating).toFixed(1)+" ★":"New"}</b><span>${num(a.ratings)?fmtN(num(a.ratings))+" ratings":"No ratings"}</span></div><div><b>${dlTotal(a)>0?fmtN(dlTotal(a))+"+":"—"}</b><span>Downloads</span></div><div><b>${safe(a.platform||"—")}</b><span>Platform</span></div><div><b>${safe(a.size||a.version||"—")}</b><span>${a.size?"Size":"Version"}</span></div></div>${((a.tags||[]).length||(a.langs||[]).length)?`<div class="tgs">${(a.tags||[]).map(x=>`<button class="fc" data-ftag="${safe(x)}">#${safe(x)}</button>`).join("")}${(a.langs||[]).map(x=>`<button class="fc" data-flang="${safe(x)}">🌐 ${safe(x)}</button>`).join("")}</div>`:""}<hr><div class="pp">${priceHtml(a)}</div><dl class="info"><dt>Category</dt><dd>${safe(a.category)}</dd><dt>Platform</dt><dd>${safe(a.platform||"—")}</dd>${dlTotal(a)>0?`<dt>Downloads</dt><dd>${fmtN(dlTotal(a))}</dd>`:""}${a.dev?`<dt>Developer</dt><dd><button class="l" data-dev="${safe(a.dev)}">${safe(a.dev)}</button></dd>`:""}<dt>Version</dt><dd>${safe(a.version||"Not specified")}</dd><dt>Added</dt><dd>${safe(date)}</dd></dl><hr><b>About this app</b><p class="desc rm" id="dsc">${safe(a.desc||a.short)}</p>${(a.desc||"").length>260?'<button class="l" data-more="dsc">Read more</button>':""}${(a.perms||[]).length||a.age?`<div class="wn saf"><b>App safety</b><p class="desc">${a.age?`Age rating: <b>${safe(a.age)}</b><br>`:""}${(a.perms||[]).length?`Permissions it asks for: ${(a.perms||[]).map(x=>`<span class="fc">${safe(x)}</span>`).join(" ")}`:"Permissions: not listed by the developer."}</p><p class="note">Check these before you install. The store owner cannot guarantee that this list is complete.</p></div>`:""}${a.news?`<div class="wn"><b>What’s new</b><p class="desc">${safe(a.news)}</p></div>`:""}${sh?`<div class="shots">${sh}</div>`:""}</div>`;
  const paid=num(a.price)>0,tk=toks[a.id]||"",wa="https://wa.me/?text="+encodeURIComponent(a.name+" – "+location.href.split("#")[0]+"#"+tk);
  const main=paid?(okLink(a.link)?`<a class="b2" data-track="${safe(a.id)}" href="${safe(a.link)}" target="_blank" rel="noopener noreferrer">Buy now</a>`:`<button class="b2" disabled>Link coming soon</button>`)+`<button class="b1" data-add="${safe(a.id)}">Add to cart</button>`:(okLink(a.link)?`<a class="b2" data-track="${safe(a.id)}" href="${safe(a.link)}" target="_blank" rel="noopener noreferrer">Download</a>`:`<button class="b2" disabled>Link coming soon</button>`);
  $("db").innerHTML=pdHead+` <div class="buy"><div class="pp">${priceHtml(a)}</div><div style="color:#067D62">Instant download</div>
  ${main}
- <div class="shr"><button class="b3 wb${wish.includes(a.id)?" on":""}" data-wish="${safe(a.id)}">${wish.includes(a.id)?"♥ Saved":"♡ Save for later"}</button><button class="b3" data-copy="${safe(a.id)}">Copy link</button><a class="b3" href="${safe(wa)}" target="_blank" rel="noopener noreferrer">Share on WhatsApp</a><input class="lnk" id="lnk" readonly hidden aria-label="Link to this app"><button class="rep" data-rep="${safe(a.id)}">Report this app</button></div>
+ <div class="shr"><button class="b3 wb${wish.includes(a.id)?" on":""}" data-wish="${safe(a.id)}">${wish.includes(a.id)?"♥ Saved":"♡ Save for later"}</button><button class="b3" data-copy="${safe(a.id)}">Copy link</button><button class="b3" data-nshare="${safe(a.id)}" id="nsh" hidden>Share…</button><button class="b3" data-watch="${safe(a.id)}">${watch[a.id]!==undefined?"🔔 Following":"🔕 Notify me"}</button><button class="b3" data-cmp="${safe(a.id)}">${cmp.includes(a.id)?"✓ In compare":"⇄ Compare"}</button><a class="b3" href="${safe(wa)}" target="_blank" rel="noopener noreferrer">Share on WhatsApp</a><input class="lnk" id="lnk" readonly hidden aria-label="Link to this app"><button class="rep" data-rep="${safe(a.id)}">Report this app</button></div>
  ${isAdmin?`<button class="b3" data-edit="${safe(a.id)}">Edit listing</button><button class="dng" data-del="${safe(a.id)}">Delete</button>`:""}</div></div>
  <div class="rvs"><h3>Customer reviews</h3><div id="rvSum"></div><div id="rvList"></div><div id="rvMine"></div><div id="rvForm"></div></div>${simHtml(a)}`;
  $("dm").classList.add("show");
- novaLog("view_item",{item_id:a.id,item_name:a.name});currentId=a.id;{const dg=$("dm").querySelector(".dlg");if(dg)dg.scrollTop=0}paintRv();renderForm();if(tk&&location.hash!=="#"+tk)location.hash=tk;
+ novaLog("view_item",{item_id:a.id,item_name:a.name});pushRecent(a.id);if(watch[a.id]!==undefined){watch[a.id]=sigOf(a);saveWatch()}{const n=document.getElementById("nsh");if(n&&navigator.share)n.hidden=false}currentId=a.id;{const dg=$("dm").querySelector(".dlg");if(dg)dg.scrollTop=0}paintRv();renderForm();if(tk&&location.hash!=="#"+tk)location.hash=tk;
 }
 
 
@@ -547,7 +663,7 @@ function openSubForm(id){
  setMode(true);subEditing=id||null;editing=null;const a=id?(mySubs()[id]||{}):{};
  $("ft").textContent=id?"Edit your AI":"Submit your AI";
  $("fN").value=a.name||"";$("fC").value=a.category||"AI Assistant";$("fP").value=a.platform||"Android";$("fPr").value=num(a.price);$("fM").value=num(a.mrp)||"";
- $("fV").value=a.version||"";$("fDv").value=a.dev||"";$("fS").value=a.short||"";$("fD").value=a.desc||"";$("fL").value=a.link||"";
+ $("fV").value=a.version||"";$("fNw").value=a.news||"";$("fSz").value=a.size||"";$("fTg").value=(a.tags||[]).join(", ");$("fLg").value=(a.langs||[]).join(", ");$("fPm").value=(a.perms||[]).join(", ");$("fAg").value=a.age||"";$("fDv").value=a.dev||"";$("fS").value=a.short||"";$("fD").value=a.desc||"";$("fL").value=a.link||"";
  $("fIu").value=a.icon||"";$("fSu").value=(a.shots||[]).join("\n");
  $("fm").textContent="";$("fm").className="msg";$("sv").disabled=false;$("sm").classList.remove("show");$("am").classList.add("show")}
 async function saveSub(m,b){
@@ -560,7 +676,7 @@ async function saveSub(m,b){
   const mine=mySubs(),id=subEditing||("u"+Date.now().toString(36)+Math.random().toString(36).slice(2,6));
   if(!mine[id]&&Object.keys(mine).length>=10)throw new Error("You can add up to 10 apps.");
   const prev=mine[id]||{};
-  const item=Object.assign(cleanSub({name:$("fN").value,category:$("fC").value,platform:$("fP").value,price:$("fPr").value,mrp:$("fM").value,version:$("fV").value,short:$("fS").value,desc:$("fD").value,link,icon,shots,dev:$("fDv").value}),{status:"pending",live:!!prev.live,ts:Date.now()});
+  const item=Object.assign(cleanSub({name:$("fN").value,category:$("fC").value,platform:$("fP").value,price:$("fPr").value,mrp:$("fM").value,version:$("fV").value,news:$("fNw").value,tags:$("fTg").value,langs:$("fLg").value,perms:$("fPm").value,age:$("fAg").value,size:$("fSz").value,short:$("fS").value,desc:$("fD").value,link,icon,shots,dev:$("fDv").value}),{status:"pending",live:!!prev.live,ts:Date.now()});
   await db.doc("submissions/"+uid).set({items:Object.assign({},mine,{[id]:item})});
   m.className="msg ok";m.textContent="Submitted. It goes live after approval.";setTimeout(()=>{$("am").classList.remove("show");openMine()},700);
  }catch(err){m.textContent=(err&&err.message)||"Could not submit. Please try again.";b.disabled=false}
@@ -588,12 +704,12 @@ function simHtml(a){
  return (more.length?`<div class="sim"><h3>More from this developer</h3><div class="hs">${more.map(card).join("")}</div></div>`:"")+(sim.length?`<div class="sim"><h3>Similar apps</h3><div class="hs">${sim.map(card).join("")}</div></div>`:"")}
 function paintRv(){
  if(!currentId||!$("rvSum"))return;const id=currentId;
- const l=(approved[id]||[]).slice().sort((a,b)=>num(b.ts)-num(a.ts));
+ const hk=x=>id+"_"+x.uid;const l=(approved[id]||[]).slice().sort((a,b)=>(helpMap[hk(b)]||0)-(helpMap[hk(a)]||0)||num(b.ts)-num(a.ts));
  const avg=l.length?l.reduce((t,x)=>t+num(x.stars),0)/l.length:0;
  const cnt=[0,0,0,0,0,0];l.forEach(x=>{cnt[Math.min(5,Math.max(1,Math.round(num(x.stars))))]++});
  const bars=l.length?`<div class="rbars">${[5,4,3,2,1].map(k=>`<div class="rbr"><span>${k}★</span><i><b style="width:${Math.round(cnt[k]/l.length*100)}%"></b></i><span>${cnt[k]}</span></div>`).join("")}</div>`:"";
  $("rvSum").innerHTML=l.length?`<div class="rt"><span class="st">${stars(avg)}</span> <b>${avg.toFixed(1)}</b> · ${l.length} ${l.length===1?"review":"reviews"}</div>${bars}`:'<div class="note">No reviews yet. Be the first to review this app.</div>';
- $("rvList").innerHTML=l.map(x=>`<div class="rvw"><div><span class="st">${stars(x.stars)}</span> <b>${safe(x.name||"Anonymous")}</b> <span class="mt">${safe(fdate(x.ts))}</span></div>${x.text?`<p class="desc" style="margin:4px 0 0">${safe(x.text)}</p>`:""}${isAdmin?`<button class="l" data-rrm="${safe(x.uid)}" data-ra="${safe(id)}">Remove</button>`:""}</div>`).join("");
+ $("rvList").innerHTML=l.map(x=>`<div class="rvw"><div><span class="st">${stars(x.stars)}</span> <b>${safe(x.name||"Anonymous")}</b> <span class="mt">${safe(fdate(x.ts))}</span></div>${x.text?`<p class="desc" style="margin:4px 0 0">${safe(x.text)}</p>`:""}<div><button class="l${myHelp[hk(x)]?" on":""}" data-help="${safe(hk(x))}">👍 Helpful${helpMap[hk(x)]?" ("+helpMap[hk(x)]+")":""}</button></div>${isAdmin?`<button class="l" data-rrm="${safe(x.uid)}" data-ra="${safe(id)}">Remove</button>`:""}</div>`).join("");
  const m=mineItem(),el=$("rvMine");
  el.innerHTML=m?`<p class="note" style="margin-top:10px">${m.status==="approved"?"Your review is live.":m.status==="rejected"?"Your last review was not approved.":"Your review is waiting for approval."}</p>`:"";
 }
@@ -632,15 +748,18 @@ async function sendReport(){
  const item={reason:$("rpR").value,note:$("rpN").value.trim().slice(0,200),app:cs(a.name,45),status:"open",ts:Date.now()};
  b.disabled=true;
  try{const ref=db.doc("reports/"+uid),s=await ref.get();
-  if(s.exists)await ref.update({items:{[a.id]:item}});else await ref.set({items:{[a.id]:item}});
+  if(s.exists)await ref.update({["items."+a.id]:item});else await ref.set({items:{[a.id]:item}});
   m.className="msg ok";m.textContent="Thank you. The store owner will review this app.";setTimeout(()=>$("rp").classList.remove("show"),1200)}
  catch(e){m.textContent="Could not send the report. Please try again.";b.disabled=false}
 }
 async function decideReport(u,id,remove){
  if(remove)await db.collection("apps").doc(id).delete();
- await db.doc("reports/"+u).update({items:{[id]:{status:remove?"actioned":"dismissed"}}});
+ await db.doc("reports/"+u).update({["items."+id+".status"]:remove?"actioned":"dismissed",["items."+id+".done"]:Date.now()});
 }
 
+function dayChart(){const out=[];for(let i=13;i>=0;i--){const d=new Date(Date.now()-i*86400000).toISOString().slice(0,10);out.push([d,dlDays[d]||0])}
+ const mx=Math.max(1,...out.map(x=>x[1]));if(!out.some(x=>x[1]))return '<p class="note">No taps in the last 14 days (or taps are older than the day log).</p>';
+ return `<div class="dch">${out.map(x=>`<div title="${x[0]}: ${x[1]}"><i style="height:${Math.max(3,Math.round(x[1]/mx*90))}px"></i><span>${x[0].slice(8)}</span></div>`).join("")}</div>`}
 function paintDash(){
  const tot=apps.reduce((t,a)=>t+dlTotal(a),0),real=Object.keys(dlMap).reduce((t,k)=>t+(dlMap[k]||0),0);
  const rv=Object.keys(approved).reduce((t,k)=>t+((approved[k]||[]).length),0);
@@ -654,6 +773,7 @@ function paintDash(){
  const newest=apps.slice().sort((a,b)=>num(b.created)-num(a.created)).slice(0,5).map(a=>`<div class="drow" style="grid-template-columns:1fr auto"><span class="nm">${safe(a.name)}</span><span>${safe(fdate(a.created))}</span></div>`).join("");
  $("dsb").innerHTML=`<div class="kpis">${tile(apps.length,"Apps live")}${tile(tot,"Total downloads")}${tile(dlUsers,"People who tapped Download")}${tile(rv,"Approved reviews")}${tile(pendingList().length+pendingSubs().length,"Waiting for approval")}${tile(pendingReports().length,"Open reports")}</div>
  <p class="note">Total downloads = your starting numbers + real taps (${fmtN(real)} real taps so far). Free apps: ${apps.length-paidN}. Paid apps: ${paidN}.</p>
+ <h3 class="dsec">Downloads — last 14 days</h3>${dayChart()}
  <h3 class="dsec">Most downloaded</h3>${rows(topD)}
  <h3 class="dsec">Top rated</h3>${rows(topR,v=>v.toFixed(1)+"★")}
  <h3 class="dsec">By category</h3>${rows(cats)}
@@ -670,10 +790,16 @@ function paintQueue(){
  $("rq").innerHTML=(subHtml||revHtml||repHtml)?sec("Reports",repHtml)+sec("New AI apps",subHtml)+sec("Reviews",revHtml):'<p class="empty">Nothing is waiting for approval.</p>';
 }
 function refreshRv(){$("rvn").textContent=pendingList().length+pendingSubs().length+pendingReports().length;if($("sm").classList.contains("show"))paintMine();if(currentId&&$("dm").classList.contains("show"))paintRv();if($("rm").classList.contains("show"))paintQueue();if($("ds").classList.contains("show"))paintDash()}
+function parseCp(){const m={};cpText.split(/\r?\n/).forEach(x=>{let r=x.trim().match(/^(\S+)\s+(\d{1,3})\s*%$/);if(r){m[r[1].toUpperCase()]={t:"pct",v:Math.min(100,+r[2])};return}r=x.trim().match(/^(\S+)\s+₹?\s*(\d+)$/);if(r)m[r[1].toUpperCase()]={t:"flat",v:+r[2]}});return m}
+function cpHtml(sum){const m=parseCp();if(!Object.keys(m).length)return"";const c=cpApplied&&m[cpApplied];
+ let h=`<div class="cpn"><input id="cpIn" placeholder="Coupon code" maxlength="20" value="${safe(cpApplied||"")}"><button class="b3" data-cpapply type="button">Apply</button></div>`;
+ if(cpApplied&&!c)h+='<p class="note">This code is not valid.</p>';
+ if(c){const off=c.t==="pct"?Math.round(sum*c.v/100):Math.min(sum,c.v);h+=`<p style="text-align:right;margin:8px 0 0">Code <b>${safe(cpApplied)}</b> saves <b>₹${off.toLocaleString("en-IN")}</b> → <b>₹${Math.max(0,sum-off).toLocaleString("en-IN")}</b></p><p class="note">Use this code on the developer’s page when you pay. The store does not take payments.</p>`}
+ return h}
 function openCart(){
  const l=inCart();
  const sum=l.reduce((s,a)=>s+num(a.price),0);
- $("cb").innerHTML=l.length?l.map(a=>`<div class="ci"><div class="i">${ico(a)}</div><div class="m"><b>${safe(a.name)}</b><div class="pp">${priceHtml(a)}</div>${okLink(a.link)?`<a class="l" data-track="${safe(a.id)}" href="${safe(a.link)}" target="_blank" rel="noopener noreferrer">Get app</a>`:""}<button class="l" data-rm="${safe(a.id)}">Delete</button></div></div>`).join("")+`<p style="text-align:right;font-size:18px;margin:14px 0 0">Subtotal (${l.length} ${l.length===1?"item":"items"}): <b>${sum?"₹"+sum.toLocaleString("en-IN"):"Free"}</b></p>`:'<p class="empty">Your cart is empty.</p>';
+ $("cb").innerHTML=l.length?l.map(a=>`<div class="ci"><div class="i">${ico(a)}</div><div class="m"><b>${safe(a.name)}</b><div class="pp">${priceHtml(a)}</div>${okLink(a.link)?`<a class="l" data-track="${safe(a.id)}" href="${safe(a.link)}" target="_blank" rel="noopener noreferrer">Get app</a>`:""}<button class="l" data-rm="${safe(a.id)}">Delete</button></div></div>`).join("")+`<p style="text-align:right;font-size:18px;margin:14px 0 0">Subtotal (${l.length} ${l.length===1?"item":"items"}): <b>${sum?"₹"+sum.toLocaleString("en-IN"):"Free"}</b></p>${sum?cpHtml(sum):""}`:'<p class="empty">Your cart is empty.</p>';
  $("cm").classList.add("show");
 }
 document.addEventListener("click",async e=>{
@@ -706,6 +832,19 @@ document.addEventListener("click",async e=>{
  if(t.closest("[data-fv]")){fVer=!fVer;return render()}
  if(t.closest("[data-f4]")){f4=!f4;return render()}
  if(t.closest("[data-fclear]")){clearF();return render()}
+ const hp=t.closest("[data-help]");if(hp){markHelpful(hp.dataset.help);return}
+ const dv=t.closest("[data-dev]");if(dv){closeAll();clearF();query=dv.dataset.dev;$("q").value=query;setCat("All");$("res").scrollIntoView({behavior:"smooth"});return}
+ const ft=t.closest("[data-ftag]");if(ft){const v=ft.dataset.ftag;if(fTag.has(v))fTag.delete(v);else fTag.add(v);if($("dm").classList.contains("show")){closeAll();fTag.clear();fTag.add(v);$("res").scrollIntoView({behavior:"smooth"})}render();return}
+ const fg=t.closest("[data-flang]");if(fg){const v=fg.dataset.flang;if(fLang.has(v))fLang.delete(v);else fLang.add(v);if($("dm").classList.contains("show")){closeAll();fLang.clear();fLang.add(v);$("res").scrollIntoView({behavior:"smooth"})}render();return}
+ const wt=t.closest("[data-watch]");if(wt){const a=apps.find(x=>x.id===wt.dataset.watch);if(a){if(watch[a.id]!==undefined){delete watch[a.id];wt.textContent="🔕 Notify me"}else{watch[a.id]=sigOf(a);wt.textContent="🔔 Following"}saveWatch()}return}
+ const cm=t.closest("[data-cmp]");if(cm){const id=cm.dataset.cmp;if(cmp.includes(id)){cmp=cmp.filter(x=>x!==id);cm.textContent="⇄ Compare"}else if(cmp.length>=3){alert("You can compare up to 3 apps.")}else{cmp.push(id);cm.textContent="✓ In compare"}paintCmpBar();return}
+ const cx=t.closest("[data-cmpx]");if(cx){cmp=cmp.filter(x=>x!==cx.dataset.cmpx);paintCmpBar();if(cmp.length<2)$("cmp").classList.remove("show");else openCmp();return}
+ if(t.closest("#cmpBar")){openCmp();return}
+ if(t.closest("[data-cpapply]")){cpApplied=($("cpIn").value||"").trim().toUpperCase()||null;openCart();return}
+ if(t.closest("#annX")){try{localStorage.setItem("nova_ann",String(annDoc&&annDoc.ts))}catch(e){}$("annBar").hidden=true;return}
+ if(t.closest("#myRepLink")){e.preventDefault();paintMyRep();$("mrp").classList.add("show");return}
+ const mo=t.closest("[data-more]");if(mo){const d=document.getElementById(mo.dataset.more);if(d){const o=d.classList.toggle("open");mo.textContent=o?"Show less":"Read more"}return}
+ const ns=t.closest("[data-nshare]");if(ns&&navigator.share){const a=apps.find(x=>x.id===ns.dataset.nshare);if(a){navigator.share({title:a.name,text:a.short||a.name,url:location.href.split("#")[0]+"#"+(toks[a.id]||"")}).catch(()=>{})}return}
  const cp=t.closest("[data-copy]");if(cp){const u=location.href.split("#")[0]+"#"+(toks[cp.dataset.copy]||"");
   try{await navigator.clipboard.writeText(u);cp.textContent="Link copied ✓";setTimeout(()=>{cp.textContent="Copy link"},1600)}
   catch(err){const i=$("lnk");if(i){i.value=u;i.hidden=false;i.focus();i.select()}}return}
@@ -729,9 +868,16 @@ document.addEventListener("keydown",e=>{
  if(e.key==="Escape")closeAll();
  if((e.key==="Enter"||e.key===" ")&&e.target&&e.target.dataset&&e.target.dataset.shot!==undefined){e.preventDefault();openLb(+e.target.dataset.shot)}});
 window.addEventListener("hashchange",route);
-$("subOpen").onclick=openMine;$("dashOpen").onclick=()=>{paintDash();$("ds").classList.add("show")};$("revOpen").onclick=()=>{paintQueue();$("rm").classList.add("show")};
+(function(){const say=(t)=>{const m=$("admMsg");if(m)m.textContent=t};
+ $("anSave").onclick=async()=>{if(!isAdmin||!db)return;const t=$("anT").value.trim().slice(0,140),l=$("anL").value.trim();if(!t){say("Write the banner text first.");return}if(l&&!/^https:\/\//.test(l)){say("Link must start with https://");return}
+  try{await db.doc("site/banner").set({text:t,link:l,on:true,ts:Date.now()});say("Banner is live.")}catch(e){say("Could not save.")}};
+ $("anOff").onclick=async()=>{if(!isAdmin||!db)return;try{await db.doc("site/banner").set({text:(annDoc&&annDoc.text)||"",link:(annDoc&&annDoc.link)||"",on:false,ts:Date.now()});say("Banner hidden.")}catch(e){say("Could not save.")}};
+ $("cpSave").onclick=async()=>{if(!isAdmin||!db)return;try{await db.doc("site/coupons").set({text:$("cpT").value.slice(0,600)});say("Coupons saved.")}catch(e){say("Could not save.")}};
+ $("bkBtn").onclick=()=>{if(!isAdmin)return;const o={exportedAt:new Date().toISOString(),apps:rawApps,approvedReviews:approved,downloadTaps:dlMap,banner:annDoc,coupons:cpText};
+  const b=new Blob([JSON.stringify(o,null,1)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="ainova-backup-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);say("Backup downloaded.")}})();
+$("subOpen").onclick=openMine;$("dashOpen").onclick=()=>{$("anT").value=(annDoc&&annDoc.text)||"";$("anL").value=(annDoc&&annDoc.link)||"";$("cpT").value=cpText;paintDash();$("ds").classList.add("show")};$("revOpen").onclick=()=>{paintQueue();$("rm").classList.add("show")};
 $("cartBtn").onclick=openCart;$("tt").onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
-$("sf").addEventListener("submit",e=>{e.preventDefault();query=$("q").value.trim();setCat($("sCat").value);$("res").scrollIntoView({behavior:"smooth"})});
+$("sf").addEventListener("submit",e=>{e.preventDefault();query=$("q").value.trim();saveQ(query);setCat($("sCat").value);$("res").scrollIntoView({behavior:"smooth"})});
 $("q").addEventListener("input",()=>{query=$("q").value.trim();render()});
 $("sCat").addEventListener("change",()=>setCat($("sCat").value));
 $("sorts").addEventListener("click",e=>{const b=e.target.closest("[data-sort]");if(!b)return;sort=b.dataset.sort;document.querySelectorAll(".sc").forEach(x=>x.classList.toggle("on",x===b));render()});
@@ -743,7 +889,7 @@ function openForm(id){
  setMode(false);subEditing=null;editing=id?apps.find(x=>x.id===id):null;const a=editing||{};
  $("ft").textContent=editing?"Edit listing":"Upload an app";
  $("fN").value=a.name||"";$("fC").value=a.category||"AI Assistant";$("fP").value=a.platform||"Android";$("fPr").value=num(a.price);$("fM").value=num(a.mrp)||"";
- $("fR").value=num(a.rating)||"";$("fRc").value=num(a.ratings)||"";$("fV").value=a.version||"";$("fDl").value=num(a.downloads)||"";$("fDv").value=a.dev||"";$("fS").value=a.short||"";$("fD").value=a.desc||"";$("fL").value=a.link||"";
+ $("fR").value=num(a.rating)||"";$("fRc").value=num(a.ratings)||"";$("fV").value=a.version||"";$("fNw").value=a.news||"";$("fSz").value=a.size||"";$("fTg").value=(a.tags||[]).join(", ");$("fLg").value=(a.langs||[]).join(", ");$("fPa").value=toLoc(a.publishAt);$("fPm").value=(a.perms||[]).join(", ");$("fAg").value=a.age||"";$("fDl").value=num(a.downloads)||"";$("fDv").value=a.dev||"";$("fS").value=a.short||"";$("fD").value=a.desc||"";$("fL").value=a.link||"";
  $("fF").checked=!!a.featured;$("fVf").checked=!!a.verified;$("fI").value="";$("fSh").value="";pv($("ip"),a.icon?[a.icon]:[]);pv($("sp"),a.shots);
  $("fm").textContent="";$("fm").className="msg";$("sv").disabled=false;$("am").classList.add("show");
 }
@@ -759,7 +905,7 @@ $("af").addEventListener("submit",async e=>{
   if(iF)ic=await up(iF);if(sF.length){sh=[];for(const f of sF)sh.push(await up(f))}
   const link=$("fL").value.trim();if(link&&!okLink(link))throw new Error("The link must start with https://");
   const r=Math.min(5,num($("fR").value));
-  const data={name:$("fN").value.trim(),category:$("fC").value,platform:$("fP").value,price:num($("fPr").value),mrp:num($("fM").value),rating:r,ratings:Math.round(num($("fRc").value)),downloads:Math.round(num($("fDl").value)),dev:$("fDv").value.trim(),ownerUid:o.ownerUid||"",version:$("fV").value.trim(),short:$("fS").value.trim(),desc:$("fD").value.trim(),link,icon:ic,emoji:o.emoji||"✦",shots:sh,featured:$("fF").checked,verified:$("fVf").checked,created:o.created||Date.now()};
+  const data={name:$("fN").value.trim(),category:$("fC").value,platform:$("fP").value,price:num($("fPr").value),mrp:num($("fM").value),rating:r,ratings:Math.round(num($("fRc").value)),downloads:Math.round(num($("fDl").value)),dev:$("fDv").value.trim(),ownerUid:o.ownerUid||"",version:$("fV").value.trim(),news:$("fNw").value.trim().slice(0,200),publishAt:$("fPa").value?(new Date($("fPa").value).getTime()||0):0,tags:lst($("fTg").value),langs:lst($("fLg").value),perms:lst($("fPm").value),age:$("fAg").value,size:$("fSz").value.trim().slice(0,12),short:$("fS").value.trim(),desc:$("fD").value.trim(),link,icon:ic,emoji:o.emoji||"✦",shots:sh,featured:$("fF").checked,verified:$("fVf").checked,created:o.created||Date.now()};
   await(editing?db.collection("apps").doc(editing.id):db.collection("apps").doc()).set(data);
   m.className="msg ok";m.textContent="Saved.";setTimeout(()=>$("am").classList.remove("show"),500);
  }catch(err){m.textContent=(err&&err.message)||"Could not save. Please try again.";b.disabled=false}
@@ -834,15 +980,20 @@ function shrink(file,max){max=max||480;return new Promise((res,rej)=>{const url=
  db={doc:p=>wr(fs.doc(p)),collection:p=>({doc:id=>wr(id?fs.collection(p).doc(id):fs.collection(p).doc())})};
  assets={upload:async f=>({url:await shrink(f)})};
  const tm=setTimeout(()=>{if(!loaded){loaded=true;render()}},10000);
- fs.collection("apps").orderBy("created","desc").onSnapshot(s=>{clearTimeout(tm);loaded=true;apps=s.docs.map(x=>Object.assign({},x.data(),{id:x.id}));render();if(!routed)routed=route()},()=>{clearTimeout(tm);loaded=true;apps=[];render()});
+ fs.collection("apps").orderBy("created","desc").onSnapshot(s=>{clearTimeout(tm);loaded=true;rawApps=s.docs.map(x=>Object.assign({},x.data(),{id:x.id}));applySched();render();if(!routed)routed=route()},()=>{clearTimeout(tm);loaded=true;rawApps=[];apps=[];render()});
  fs.collection("approved").onSnapshot(s=>{approved={};s.docs.forEach(x=>{approved[x.id]=(x.data()||{}).list||[]});refreshRv()},()=>{});
- fs.collection("dl").onSnapshot(s=>{const m={};s.docs.forEach(x=>{const ap=(x.data()||{}).apps||{};Object.keys(ap).forEach(k=>{m[k]=(m[k]||0)+1;if(x.id===uid)myDl[k]=1})});dlMap=m;dlUsers=s.size;render();if($("ds").classList.contains("show"))paintDash()},()=>{});
+ fs.collection("dl").onSnapshot(s=>{const m={};s.docs.forEach(x=>{const ap=(x.data()||{}).apps||{};Object.keys(ap).forEach(k=>{m[k]=(m[k]||0)+1;if(x.id===uid)myDl[k]=1})});dlMap=m;dlUsers=s.size;{const dd={};s.docs.forEach(x=>{const ap=(x.data()||{}).apps||{};Object.keys(ap).forEach(k=>{const t=num(ap[k]);if(t){const d=new Date(t).toISOString().slice(0,10);dd[d]=(dd[d]||0)+1}})});dlDays=dd}render();if($("ds").classList.contains("show"))paintDash()},()=>{});
+ fs.doc("site/banner").onSnapshot(sn=>{annDoc=sn.exists?sn.data():null;paintAnn()},()=>{});
+ fs.doc("site/coupons").onSnapshot(sn=>{cpText=sn.exists?String((sn.data()||{}).text||""):"";if($("cm").classList.contains("show"))openCart()},()=>{});
+ fs.collection("helpful").onSnapshot(s=>{const m={};s.docs.forEach(x=>{const v=(x.data()||{}).votes||{};Object.keys(v).forEach(k=>{m[k]=(m[k]||0)+1;if(x.id===uid)myHelp[k]=1})});helpMap=m;refreshRv()},()=>{});
  let un=[];
  auth.onAuthStateChanged(async u=>{
   un.forEach(f=>f());un=[];
-  uid=u?u.uid:null;canW=!!u;isAdmin=false;
+  uid=u?u.uid:null;canW=!!u;isAdmin=false;myRep={};paintMyRep();
   if(u){try{isAdmin=(await fs.doc("admins/"+u.uid).get()).exists}catch(e){}}
-  $("adminOpen").hidden=!isAdmin;$("revOpen").hidden=!isAdmin;$("dashOpen").hidden=!isAdmin;$("authBtn").textContent="Sign in";$("authBtn").hidden=!!u;{const so=document.getElementById("signOutLink");if(so)so.hidden=!u}if(u)$("au").classList.remove("show");
+  applySched();render();
+  $("adminOpen").hidden=!isAdmin;$("revOpen").hidden=!isAdmin;$("dashOpen").hidden=!isAdmin;$("authBtn").textContent="Sign in";$("authBtn").hidden=!!u;{const so=document.getElementById("signOutLink");if(so)so.hidden=!u;const mr=document.getElementById("myRepLink");if(mr)mr.hidden=!u}if(u)$("au").classList.remove("show");
+  if(u)un.push(fs.doc("reports/"+u.uid).onSnapshot(d=>{myRep=d.exists?((d.data()||{}).items||{}):{};paintMyRep()},()=>{}));
   const rd=(c,set)=>{
    if(isAdmin)un.push(fs.collection(c).onSnapshot(s=>{set(s.docs.map(x=>({uid:x.id,items:(x.data()||{}).items||{}})));refreshRv()},()=>{}));
    else if(u)un.push(fs.doc(c+"/"+u.uid).onSnapshot(d=>{set(d.exists?[{uid:u.uid,items:(d.data()||{}).items||{}}]:[]);refreshRv()},()=>{}));
@@ -887,6 +1038,18 @@ function shrink(file,max){max=max||480;return new Promise((res,rej)=>{const url=
 setLang(lang);
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e});
 if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+</script>
+<datalist id="qs"></datalist>
+<button id="cmpBar" hidden>⇄ Compare</button>
+<div class="modal" id="mrp"><div class="dlg sm"><button class="x" data-close aria-label="Close">×</button><h2 style="margin:0 0 6px">My reports</h2><p class="note">Apps you reported and what the store owner decided.</p><div id="mrpL"></div></div></div>
+<div class="modal" id="cmp"><div class="dlg"><button class="x" data-close aria-label="Close">×</button><h2 style="margin:0 0 10px">Compare apps</h2><div id="cmpB"></div></div></div>
+<button id="toTop" aria-label="Back to top" hidden>↑</button>
+<script>
+(function(){var b=document.getElementById("toTop");if(!b)return;
+window.addEventListener("scroll",function(){b.hidden=window.scrollY<700},{passive:true});
+b.onclick=function(){window.scrollTo({top:0,behavior:"smooth"})};
+document.addEventListener("keydown",function(e){if(e.key==="/"&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||"")){var q=document.getElementById("q");if(q){e.preventDefault();q.focus()}}});
+})();
 </script>
 </body>
 </html>

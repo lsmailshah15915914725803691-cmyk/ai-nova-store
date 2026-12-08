@@ -39,6 +39,14 @@ service cloud.firestore {
     }
 
     // Download taps: everyone reads the counts, each signed-in (not blocked) user writes only their own.
+    match /site/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /helpful/{uid} {
+      allow read: if true;
+      allow write: if canWriteOwn(uid);
+    }
     match /dl/{uid} {
       allow read: if true;
       allow write: if canWriteOwn(uid);
