@@ -7,12 +7,23 @@ service cloud.firestore {
       return signedIn() &&
         exists(/databases/$(database)/documents/admins/$(request.auth.uid));
     }
+    function isBlocked() {
+      return signedIn() &&
+        exists(/databases/$(database)/documents/blocked/$(request.auth.uid));
+    }
     function isMe(uid) { return signedIn() && request.auth.uid == uid; }
+    function canWriteOwn(uid) { return isAdmin() || (isMe(uid) && !isBlocked()); }
 
     // Admin list: you add yourself by hand in the console. Nobody can write from the site.
     match /admins/{uid} {
       allow read: if isMe(uid);
       allow write: if false;
+    }
+
+    // Blocked users: only the admin can block or unblock. A user can see if they are blocked.
+    match /blocked/{uid} {
+      allow read: if isMe(uid) || isAdmin();
+      allow write: if isAdmin();
     }
 
     // Live apps: everyone reads, only admin writes.
@@ -27,20 +38,28 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
-    // Download taps: everyone reads the counts, each signed-in user writes only their own.
+    // Download taps: everyone reads the counts, each signed-in (not blocked) user writes only their own.
     match /dl/{uid} {
       allow read: if true;
-      allow write: if isMe(uid) || isAdmin();
+      allow write: if canWriteOwn(uid);
     }
 
-    // Pending reviews: only the author and the admin can read or write.
+    // Pending reviews: only the author and the admin can read. Blocked users cannot write.
     match /reviews/{uid} {
-      allow read, write: if isMe(uid) || isAdmin();
+      allow read: if isMe(uid) || isAdmin();
+      allow write: if canWriteOwn(uid);
     }
 
-    // Submitted apps: private to the author and the admin until approved.
+    // App reports: only the reporter and the admin can read. Blocked users cannot write.
+    match /reports/{uid} {
+      allow read: if isMe(uid) || isAdmin();
+      allow write: if canWriteOwn(uid);
+    }
+
+    // Submitted apps: private to the author and the admin until approved. Blocked users cannot write.
     match /submissions/{uid} {
-      allow read, write: if isMe(uid) || isAdmin();
+      allow read: if isMe(uid) || isAdmin();
+      allow write: if canWriteOwn(uid);
     }
   }
 }

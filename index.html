@@ -20,6 +20,7 @@
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-analytics-compat.js"></script>
 <title>AI NOVA STORE | AI assistants for everyone</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Manrope:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
@@ -213,6 +214,29 @@ a.ab,a.b1,a.b2,a.b3{text-align:center;text-decoration:none;display:block}
 .hrt.on{color:#FF6B8B;border-color:#FF6B8B88}.b3.wb.on{color:#FF8FA8}
 .info-s{margin:0 0 20px}.info-s h3{margin:0 0 6px;font-size:19px}.info-s p,.info-s li{color:#C3CBF0;font-size:14px;line-height:1.6}.info-s ul{padding-left:18px;margin:6px 0}.info-s a{color:var(--cyan)}
 #langBtn{border:1px solid #2F3C7A;min-width:44px;text-align:center}
+.ban .w{transition:opacity .18s}.ban .w.sw{opacity:0}
+.hdots{display:flex;gap:8px;margin-top:18px}.hdots:empty{display:none}
+.hd-dot{position:relative;width:26px;height:6px;border-radius:4px;background:#ffffff33;border:0;padding:0}.hd-dot:after{content:"";position:absolute;inset:-12px -4px}
+.hd-dot.on{background:linear-gradient(90deg,#46E0FF,#A06BFF)}
+.sim{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}.sim h3{margin:0 0 10px;font-size:19px}
+.rbars{margin:10px 0 4px;display:grid;gap:6px;max-width:380px}
+.rbr{display:grid;grid-template-columns:30px 1fr 34px;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+.rbr i{height:8px;border-radius:6px;background:var(--soft);overflow:hidden}.rbr i b{display:block;height:100%;background:var(--star);border-radius:6px}
+.rbr span:last-child{text-align:right}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 14px}
+.kpi{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:12px}.kpi b{display:block;font:700 26px "Bricolage Grotesque",Manrope,sans-serif;letter-spacing:-.02em}.kpi span{color:var(--muted);font-size:12px}
+.drow{display:grid;grid-template-columns:minmax(0,1.2fr) 1fr 46px;gap:8px;align-items:center;font-size:13px;margin:6px 0}
+.drow .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.drow i{height:8px;border-radius:6px;background:var(--soft);overflow:hidden}.drow i b{display:block;height:100%;background:var(--grad);border-radius:6px}.drow span:last-child{text-align:right;color:var(--muted)}
+.dsec{margin:16px 0 4px;font-size:16px}
+.shots img{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:120;background:#02040Efa;display:grid;place-items:center;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+.lb[hidden]{display:none}.lb img{max-width:100vw;max-height:84vh;object-fit:contain;border-radius:10px;touch-action:pan-y}
+.lbx,.lbn{position:absolute;background:#ffffff1c;color:#fff;border:1px solid #ffffff33;border-radius:50%;width:46px;height:46px;font-size:26px;line-height:1;display:grid;place-items:center;padding:0}
+.lbx{top:calc(14px + env(safe-area-inset-top,0px));right:14px}.lbp{left:10px;top:50%;transform:translateY(-50%)}.lbnx{right:10px;top:50%;transform:translateY(-50%)}
+.lbc{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom,0px));left:0;right:0;text-align:center;color:#C3CBF0;font-size:13px}
+.nb{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:12px 16px;border:1px solid #46E0FF55;background:#46E0FF12;border-radius:16px;font-weight:600;color:#DFF8FF}
+.nb[hidden]{display:none}
+.blk{background:none;border:0;color:#FF8A8A;font-size:12px;padding:6px 0 0;text-decoration:underline}
 /* ===== NOVA premium theme: deep-space ink, orbit motif ===== */
 :root,:root:not([data-theme="light"]),:root[data-theme="dark"]{
  --bg:#0A0E24;--card:#111838;--ink:#EDF0FF;--muted:#9CA6D1;--link:#7FB0FF;--line:#242E5C;--soft:#18214A;--price:#FF8A8A;
@@ -330,14 +354,15 @@ body.ready .hd{animation:none}
 </head>
 <body>
 <div class="splash" id="splash" aria-hidden="true"><div class="sp-in"><div class="ring"></div><img src="nova-logo.png" onerror="this.onerror=null;this.src=NOVA_LOGO" alt=""><b>AI NOVA STORE</b><span>Discover the future of AI apps</span></div></div>
-<header class="hd"><div class="in"><div class="r1"><a class="logo" href="#top"><img class="lg" src="nova-logo.png" onerror="this.onerror=null;this.src=NOVA_LOGO" alt="">ai nova<b>.store</b></a><div class="acts"><button class="hb" id="adminOpen" hidden aria-label="Upload app">+<span class="hide-s"> Upload</span></button><button class="hb" id="langBtn" aria-label="Language">हिं</button><button class="hb" id="authBtn">Sign in</button><button class="hb" id="subOpen" hidden aria-label="Submit your AI">＋<span class="hide-s"> Submit your AI</span></button><button class="hb" id="revOpen" hidden>📝<span class="hide-s"> Reviews</span> <span class="cnt" id="rvn">0</span></button><button class="hb" id="cartBtn" aria-label="Cart">🛒<span class="hide-s"> Cart</span> <span class="cnt" id="cn">0</span></button></div></div><form class="sb" id="sf" role="search"><select id="sCat" aria-label="Category"><option value="All">All</option><option value="AI Assistant">AI</option><option value="Voice Assistant">Voice</option><option value="Coding Assistant">Coding</option><option value="Creative Assistant">Creative</option></select><input id="q" type="search" placeholder="Search AI assistants" aria-label="Search"><button type="submit" aria-label="Search">⌕</button></form></div>
+<header class="hd"><div class="in"><div class="r1"><a class="logo" href="#top"><img class="lg" src="nova-logo.png" onerror="this.onerror=null;this.src=NOVA_LOGO" alt="">ai nova<b>.store</b></a><div class="acts"><button class="hb" id="adminOpen" hidden aria-label="Upload app">+<span class="hide-s"> Upload</span></button><button class="hb" id="langBtn" aria-label="Language">हिं</button><button class="hb" id="authBtn">Sign in</button><button class="hb" id="subOpen" hidden aria-label="Submit your AI">＋<span class="hide-s"> Submit your AI</span></button><button class="hb" id="dashOpen" hidden aria-label="Dashboard">📊</button><button class="hb" id="revOpen" hidden>📝<span class="hide-s"> Reviews</span> <span class="cnt" id="rvn">0</span></button><button class="hb" id="cartBtn" aria-label="Cart">🛒<span class="hide-s"> Cart</span> <span class="cnt" id="cn">0</span></button></div></div><form class="sb" id="sf" role="search"><select id="sCat" aria-label="Category"><option value="All">All</option><option value="AI Assistant">AI</option><option value="Voice Assistant">Voice</option><option value="Coding Assistant">Coding</option><option value="Creative Assistant">Creative</option></select><input id="q" type="search" placeholder="Search AI assistants" aria-label="Search"><button type="submit" aria-label="Search">⌕</button></form></div>
 <div class="fl" id="fl" role="group" aria-label="Filters"><button class="fc" data-fp="free">Free</button><button class="fc" data-fp="paid">Paid</button><span class="fs"></span><button class="fc" data-fo="Android">Android</button><button class="fc" data-fo="Windows">Windows</button><button class="fc" data-fo="iOS">iOS</button><button class="fc" data-fo="Web">Web</button><span class="fs"></span><button class="fc" data-fw>♡ Wishlist</button><button class="fc" data-fv>✓ Verified</button><button class="fc" data-f4>4★ &amp; up</button><button class="fc" data-fclear hidden>✕ Clear</button></div>
 <nav class="sub" id="sub"><button data-cat="All" class="on">☰ All</button><button data-cat="__deals">Today’s Deals</button><button data-cat="AI Assistant">AI Assistants</button><button data-cat="Voice Assistant">Voice AI</button><button data-cat="Coding Assistant">Coding AI</button><button data-cat="Creative Assistant">Creative AI</button></nav></header>
 
-<section class="ban" id="top"><div class="w"><span class="pill" id="bl">✦ AI NOVA STORE</span><h1 id="bt">Find the right AI assistant</h1><p id="bp">Chat, voice, coding and creativity, all in one store.</p><button class="cta" id="bc" data-go="res">Shop now</button></div><div class="orb" aria-hidden="true"><svg class="orbit" viewBox="0 0 400 400"><defs><linearGradient id="og" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#46E0FF"/><stop offset="1" stop-color="#A06BFF"/></linearGradient></defs><g fill="none" stroke="url(#og)"><ellipse cx="200" cy="200" rx="190" ry="78" transform="rotate(-24 200 200)" stroke-width="1.6" opacity=".75"/><ellipse cx="200" cy="200" rx="172" ry="62" transform="rotate(36 200 200)" stroke-width="1.1" opacity=".4"/><circle cx="200" cy="200" r="150" stroke-width="1" opacity=".22"/></g><circle cx="373.6" cy="122.7" r="5.5" fill="#46E0FF"/><circle cx="373.6" cy="122.7" r="12" fill="#46E0FF" opacity=".25"/><circle cx="62" cy="262" r="4" fill="#A06BFF"/></svg><img src="nova-logo.png" onerror="this.onerror=null;this.src=NOVA_LOGO" alt=""></div></section>
+<section class="ban" id="top"><div class="w"><span class="pill" id="bl">✦ AI NOVA STORE</span><h1 id="bt">Find the right AI assistant</h1><p id="bp">Chat, voice, coding and creativity, all in one store.</p><button class="cta" id="bc" data-go="res">Shop now</button><div class="hdots" id="hdots"></div></div><div class="orb" aria-hidden="true"><svg class="orbit" viewBox="0 0 400 400"><defs><linearGradient id="og" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#46E0FF"/><stop offset="1" stop-color="#A06BFF"/></linearGradient></defs><g fill="none" stroke="url(#og)"><ellipse cx="200" cy="200" rx="190" ry="78" transform="rotate(-24 200 200)" stroke-width="1.6" opacity=".75"/><ellipse cx="200" cy="200" rx="172" ry="62" transform="rotate(36 200 200)" stroke-width="1.1" opacity=".4"/><circle cx="200" cy="200" r="150" stroke-width="1" opacity=".22"/></g><circle cx="373.6" cy="122.7" r="5.5" fill="#46E0FF"/><circle cx="373.6" cy="122.7" r="12" fill="#46E0FF" opacity=".25"/><circle cx="62" cy="262" r="4" fill="#A06BFF"/></svg><img src="nova-logo.png" onerror="this.onerror=null;this.src=NOVA_LOGO" alt=""></div></section>
 
 <main class="w">
   <div class="cats" id="cats"></div>
+  <div class="nb" id="newBar" hidden><span id="nbt"></span><button class="fc on" data-newsince>View</button></div>
   <div class="bx" id="trBox" hidden><h2>Trending now</h2><div class="hs" id="trRow"></div></div>
   <div class="bx" id="newBox" hidden><h2>New arrivals</h2><div class="hs" id="newRow"></div></div>
   <div class="bx" id="res"><div class="top"><h2 style="margin:0" id="rh">All apps</h2><div class="sorts" id="sorts" role="group" aria-label="Sort by"><button class="sc on" data-sort="new">Newest</button><button class="sc" data-sort="lo">Price: Low to high</button><button class="sc" data-sort="hi">Price: High to low</button><button class="sc" data-sort="rate">Top rated</button><button class="sc" data-sort="dl">Most downloaded</button></div></div><div class="res" id="grid"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div></div>
@@ -373,6 +398,8 @@ body.ready .hd{animation:none}
 • Only you can edit or ask to remove your own app. Other users cannot change it.
 • Reviews are shown only after approval. Download counts show a number only, never who downloaded.
 • The store owner can remove any content that is unsafe or misleading.</div></div></div>
+<div class="lb" id="lb" hidden role="dialog" aria-label="Screenshot viewer"><button class="lbx" data-lbclose aria-label="Close">×</button><button class="lbn lbp" data-lbprev aria-label="Previous">‹</button><img id="lbi" alt=""><button class="lbn lbnx" data-lbnext aria-label="Next">›</button><div class="lbc" id="lbc"></div></div>
+<div class="modal" id="ds"><div class="dlg sm"><button class="x" data-close aria-label="Close">×</button><h2 style="margin:0 0 6px">Dashboard</h2><div id="dsb"></div></div></div>
 <div class="modal" id="rm"><div class="dlg sm"><button class="x" data-close aria-label="Close">×</button><h2 style="margin:0 0 6px">Approvals</h2><div id="rq"></div></div></div>
 <div class="modal" id="am"><div class="dlg sm"><button class="x" data-close aria-label="Close">×</button>
 <h2 id="ft" style="margin:0 0 8px">Upload an app</h2>
@@ -415,21 +442,23 @@ function pendingSubs(){if(!isAdmin)return[];const o=[];subDocs.forEach(r=>Object
 const dlTotal=a=>Math.round(num(a.downloads))+(dlMap[a.id]||0);
 const fmtN=n=>{const f=(v,u)=>(Math.round(v*10)/10).toString().replace(/\.0$/,"")+u;return n<1000?String(n):n<999950?f(n/1000,"K"):f(n/1000000,"M")};
 const dcl=a=>{const n=dlTotal(a);return n>0?`<div class="dc">⬇ ${fmtN(n)} downloads</div>`:""};
-async function track(id){if(!db||!uid||canW===false||myDl[id])return;myDl[id]=1;try{const ref=db.doc("dl/"+uid),s=await ref.get();if(s.exists)await ref.update({apps:{[id]:Date.now()}});else await ref.set({apps:{[id]:Date.now()}})}catch(e){delete myDl[id]}}
-let fVer=false,fSaved=false,wish=[],lang="en",repDocs=[],deferredPrompt=null;
+async function track(id){novaLog("download_click",{item_id:id});if(!db||!uid||canW===false||meBlocked||myDl[id])return;myDl[id]=1;try{const ref=db.doc("dl/"+uid),s=await ref.get();if(s.exists)await ref.update({apps:{[id]:Date.now()}});else await ref.set({apps:{[id]:Date.now()}})}catch(e){delete myDl[id]}}
+let prevVisit=0,fNew=false,blockDocs=[],meBlocked=false,lbList=[],lbI=0,heroI=0,heroT=null,heroList=[],dlUsers=0,fVer=false,fSaved=false,wish=[],lang="en",repDocs=[],deferredPrompt=null;
 try{wish=JSON.parse(localStorage.getItem("nova_wish")||"[]");if(!Array.isArray(wish))wish=[]}catch(e){wish=[]}
 try{lang=localStorage.getItem("nova_lang")==="hi"?"hi":"en"}catch(e){}
-const fActive=()=>!!fPrice||fPlat.size>0||f4||fVer||fSaved;
-const clearF=()=>{fPrice="";fPlat.clear();f4=false;fVer=false;fSaved=false};
+try{prevVisit=+localStorage.getItem("nova_seen")||0;localStorage.setItem("nova_seen",String(Date.now()))}catch(e){}
+window.novaLog=window.novaLog||function(){};
+const fActive=()=>!!fPrice||fPlat.size>0||f4||fVer||fSaved||fNew;
+const clearF=()=>{fPrice="";fPlat.clear();f4=false;fVer=false;fSaved=false;fNew=false};
 const inCart=()=>cart.map(id=>apps.find(a=>a.id===id)).filter(a=>a&&num(a.price));
-const passF=a=>{const p=num(a.price);if(fPrice==="free"&&p)return false;if(fPrice==="paid"&&!p)return false;if(fPlat.size&&!fPlat.has(String(a.platform||"")))return false;if(f4&&num(a.rating)<4)return false;if(fVer&&!a.verified)return false;if(fSaved&&!wish.includes(a.id))return false;return true};
+const passF=a=>{const p=num(a.price);if(fPrice==="free"&&p)return false;if(fPrice==="paid"&&!p)return false;if(fPlat.size&&!fPlat.has(String(a.platform||"")))return false;if(f4&&num(a.rating)<4)return false;if(fVer&&!a.verified)return false;if(fSaved&&!wish.includes(a.id))return false;if(fNew&&!(num(a.created)>prevVisit))return false;return true};
 function syncChips(){const fl=$("fl");fl.querySelectorAll("[data-fp]").forEach(b=>{const on=b.dataset.fp===fPrice;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
  fl.querySelectorAll("[data-fo]").forEach(b=>{const on=fPlat.has(b.dataset.fo);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
  const bw=fl.querySelector("[data-fw]");bw.classList.toggle("on",fSaved);bw.setAttribute("aria-pressed",fSaved);const bv=fl.querySelector("[data-fv]");bv.classList.toggle("on",fVer);bv.setAttribute("aria-pressed",fVer);const b4=fl.querySelector("[data-f4]");b4.classList.toggle("on",f4);b4.setAttribute("aria-pressed",f4);fl.querySelector("[data-fclear]").hidden=!fActive()}
 function tokMap(){const used={},m={};[...apps].sort((x,y)=>(num(x.created)-num(y.created))).forEach(a=>{const b="app-"+(String(a.name||"").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")||"x");let t=b;if(used[t])t=b+"-"+String(a.id).replace(/[^a-zA-Z0-9]/g,"").slice(0,5).toLowerCase();used[t]=1;m[a.id]=t});return m}
 const clearHash=()=>{if(location.hash.startsWith("#app-")){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){location.hash=""}}};
 const closeDm=()=>{$("dm").classList.remove("show");currentId=null;clearHash()};
-const closeAll=()=>{document.querySelectorAll(".modal.show").forEach(m=>m.classList.remove("show"));currentId=null;clearHash()};
+const closeAll=()=>{{const l=document.getElementById("lb");if(l)l.hidden=true}document.querySelectorAll(".modal.show").forEach(m=>m.classList.remove("show"));currentId=null;clearHash()};
 function route(){const h=decodeURIComponent(location.hash.slice(1));
  if(!h.startsWith("app-")){if(currentId&&$("dm").classList.contains("show")){$("dm").classList.remove("show");currentId=null}return true}
  const id=Object.keys(toks).find(k=>toks[k]===h);if(!id)return false;if(currentId!==id)openD(id);return true}
@@ -446,6 +475,26 @@ function priceHtml(a){const p=num(a.price),m=num(a.mrp);
  if(m>p&&m)h+=`<span class="mrp">₹${m.toLocaleString("en-IN")}</span>`+(p?`<span class="off">(${Math.round((m-p)*100/m)}% off)</span>`:"");return h}
 const rate=a=>num(a.rating)?`<div class="rt"><span class="st" aria-label="${num(a.rating)} out of 5">${stars(a.rating)}</span> ${num(a.ratings)?"("+num(a.ratings).toLocaleString("en-IN")+")":""}</div>`:"";
 const getBtn=a=>num(a.price)?`<button class="ab" data-add="${safe(a.id)}">Add to cart</button>`:(okLink(a.link)?`<a class="ab" data-track="${safe(a.id)}" href="${safe(a.link)}" target="_blank" rel="noopener noreferrer">Download</a>`:`<button class="ab" data-d="${safe(a.id)}">Download</button>`);
+
+
+function lbShow(){const n=lbList.length;$("lbi").src=lbList[lbI];$("lbc").textContent=n>1?(lbI+1)+" / "+n:"";$("lb").querySelectorAll(".lbn").forEach(b=>b.hidden=n<2)}
+function openLb(i){const a=apps.find(x=>x.id===currentId);if(!a)return;lbList=(a.shots||[]).filter(okImg);if(!lbList.length)return;lbI=Math.max(0,Math.min(i,lbList.length-1));lbShow();$("lb").hidden=false}
+function closeLb(){$("lb").hidden=true;$("lbi").removeAttribute("src")}
+function lbStep(d){if(lbList.length<2)return;lbI=(lbI+d+lbList.length)%lbList.length;lbShow()}
+(function(){let x0=null;const el=$("lb");
+ el.addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});
+ el.addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50)lbStep(dx<0?1:-1)},{passive:true});
+ el.addEventListener("click",e=>{if(e.target===el)closeLb()})})();
+function paintHero(){
+ const f=heroList[heroI];
+ $("bt").textContent=f?f.name:"Find the right AI assistant";$("bp").textContent=f?f.short:"Chat, voice, coding and creativity, all in one store.";
+ $("bc").dataset.go=f?"":"res";$("bc").dataset.d=f?f.id:"";$("bc").textContent=f?"See details":"Shop now";
+ $("bl").textContent=f?"★ Featured app":"✦ AI NOVA STORE";
+ $("hdots").innerHTML=heroList.length>1?heroList.map((x,i)=>`<button type="button" class="hd-dot${i===heroI?" on":""}" data-hero="${i}" aria-label="Featured app ${i+1}"></button>`).join(""):""}
+function startHeroTimer(){clearInterval(heroT);heroT=null;
+ if(heroList.length>1&&!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))heroT=setInterval(()=>{if(!document.hidden)heroGo((heroI+1)%heroList.length)},6500)}
+function heroGo(i){const w=document.querySelector(".ban .w");if(!w){heroI=i;paintHero();return}w.classList.add("sw");setTimeout(()=>{heroI=i;paintHero();w.classList.remove("sw")},180)}
+function setHero(){const nl=apps.filter(a=>a.featured).slice(0,5);const same=nl.length===heroList.length&&nl.every((a,i)=>a.id===heroList[i].id);heroList=nl;if(heroI>=nl.length)heroI=0;paintHero();if(!same||!heroT)startHeroTimer()}
 function hrt(a){const on=wish.includes(a.id);return `<button class="hrt${on?" on":""}" data-wish="${safe(a.id)}" aria-label="Save for later" aria-pressed="${on}">${on?"♥":"♡"}</button>`}
 function paintWish(b){const on=wish.includes(b.dataset.wish);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);b.textContent=b.classList.contains("hrt")?(on?"♥":"♡"):(on?"♥ Saved":"♡ Save for later")}
 const card=a=>`<article class="pc">${hrt(a)}<button class="pimg" data-d="${safe(a.id)}" aria-label="${safe(a.name)}">${ico(a)}</button><div class="pb"><button class="pt" data-d="${safe(a.id)}">${safe(a.name)}${a.verified?'<span class="vf" title="Verified by AI NOVA" aria-label="Verified">✓</span>':""}</button>${rate(a)}${dcl(a)}<div class="pp">${priceHtml(a)}</div><div class="pd2">Instant download · ${safe(a.platform||a.category)}</div>${getBtn(a)}</div></article>`;
@@ -455,14 +504,12 @@ function render(){
  if(!loaded)return;
  if(!db){$("grid").innerHTML='<div class="empty">The store is not connected to its database yet. Add your Firebase settings in firebase-config.js (see SETUP.txt).</div>';return}
  $("subOpen").hidden=!(db&&!isAdmin);
- toks=tokMap();const f=apps.find(a=>a.featured);
- $("bt").textContent=f?f.name:"Find the right AI assistant";$("bp").textContent=f?f.short:"Chat, voice, coding and creativity, all in one store.";
- $("bc").dataset.go=f?"":"res";$("bc").dataset.d=f?f.id:"";$("bc").textContent=f?"See details":"Shop now";
- $("bl").textContent=f?"★ Featured app":"✦ AI NOVA STORE";
+ toks=tokMap();setHero();
  const filtering=cat!=="All"||!!query||fActive();const withApps=CATS.filter(c=>apps.some(a=>a.category===c));const showCats=!filtering&&apps.length>=4&&withApps.length>=2;$("cats").hidden=!showCats;$("top").classList.toggle("solo",!showCats);
  $("cats").innerHTML=withApps.map(c=>{const l=apps.filter(a=>a.category===c).slice(0,4);
   return `<div class="cc"><h2>${CN[c]}</h2><div class="mg">${l.length?l.map(a=>`<button class="mini" data-d="${safe(a.id)}"><div class="mi">${ico(a)}</div><span class="n">${safe(a.name)}</span></button>`).join(""):'<div class="ph">Nothing here yet.</div>'}</div><button class="see" data-cat="${c}">See all</button></div>`}).join("");
  const trend=apps.filter(a=>dlTotal(a)>0).sort((a,b)=>dlTotal(b)-dlTotal(a)).slice(0,8);$("trBox").hidden=filtering||trend.length<3;$("trRow").innerHTML=trend.map(card).join("");
+ {const nn=prevVisit?apps.filter(a=>num(a.created)>prevVisit).length:0;$("newBar").hidden=filtering||nn===0;$("nbt").textContent=nn+" new "+(nn===1?"app":"apps")+" since your last visit"}
  $("newBox").hidden=filtering||apps.length<6;$("newRow").innerHTML=apps.slice(0,8).map(card).join("");
  const q=query.toLowerCase();
  let l=apps.filter(a=>(cat==="All"||(cat==="__deals"?(a.featured||num(a.mrp)>num(a.price)):a.category===cat))&&[a.name,a.category,a.short,a.desc].join(" ").toLowerCase().includes(q)&&passF(a));
@@ -474,7 +521,7 @@ function render(){
 function setCat(c){cat=c;$("sCat").value=CATS.includes(c)?c:"All";document.querySelectorAll("#sub button").forEach(b=>b.classList.toggle("on",b.dataset.cat===c));render()}
 function openD(id){
  const a=apps.find(x=>x.id===id);if(!a)return;
- const sh=(a.shots||[]).filter(okImg).map(u=>`<img src="${safe(u)}" alt="Screenshot of ${safe(a.name)}">`).join("");
+ const sh=(a.shots||[]).filter(okImg).map((u,i)=>`<img src="${safe(u)}" data-shot="${i}" tabindex="0" role="button" alt="Screenshot ${i+1} of ${safe(a.name)}">`).join("");
  const date=a.created?new Date(a.created).toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"}):"—";
  const pdHead=`<div class="pd"><div><div class="big">${ico(a)}</div></div>
  <div><h2>${safe(a.name)}</h2>${a.verified?'<div class="vf2">✓ Verified by AI NOVA</div>':""}<div>${rate(a)||'<span class="note" style="padding:2px 8px">No ratings yet</span>'}</div><hr><div class="pp">${priceHtml(a)}</div><dl class="info"><dt>Category</dt><dd>${safe(a.category)}</dd><dt>Platform</dt><dd>${safe(a.platform||"—")}</dd>${dlTotal(a)>0?`<dt>Downloads</dt><dd>${fmtN(dlTotal(a))}</dd>`:""}${a.dev?`<dt>Developer</dt><dd>${safe(a.dev)}</dd>`:""}<dt>Version</dt><dd>${safe(a.version||"Not specified")}</dd><dt>Added</dt><dd>${safe(date)}</dd></dl><hr><b>About this app</b><p class="desc">${safe(a.desc||a.short)}</p>${sh?`<div class="shots">${sh}</div>`:""}</div>`;
@@ -484,14 +531,14 @@ function openD(id){
  ${main}
  <div class="shr"><button class="b3 wb${wish.includes(a.id)?" on":""}" data-wish="${safe(a.id)}">${wish.includes(a.id)?"♥ Saved":"♡ Save for later"}</button><button class="b3" data-copy="${safe(a.id)}">Copy link</button><a class="b3" href="${safe(wa)}" target="_blank" rel="noopener noreferrer">Share on WhatsApp</a><input class="lnk" id="lnk" readonly hidden aria-label="Link to this app"><button class="rep" data-rep="${safe(a.id)}">Report this app</button></div>
  ${isAdmin?`<button class="b3" data-edit="${safe(a.id)}">Edit listing</button><button class="dng" data-del="${safe(a.id)}">Delete</button>`:""}</div></div>
- <div class="rvs"><h3>Customer reviews</h3><div id="rvSum"></div><div id="rvList"></div><div id="rvMine"></div><div id="rvForm"></div></div>`;
+ <div class="rvs"><h3>Customer reviews</h3><div id="rvSum"></div><div id="rvList"></div><div id="rvMine"></div><div id="rvForm"></div></div>${simHtml(a)}`;
  $("dm").classList.add("show");
- currentId=a.id;paintRv();renderForm();if(tk&&location.hash!=="#"+tk)location.hash=tk;
+ novaLog("view_item",{item_id:a.id,item_name:a.name});currentId=a.id;{const dg=$("dm").querySelector(".dlg");if(dg)dg.scrollTop=0}paintRv();renderForm();if(tk&&location.hash!=="#"+tk)location.hash=tk;
 }
 
 
 function setMode(u){userMode=u;["rowR","fldDl","fldI","fldSh","fldF","fldV","noteA"].forEach(i=>$(i).hidden=u);["fldIu","fldSu","noteU"].forEach(i=>$(i).hidden=!u);$("sv").textContent=u?"Submit for approval":"Save app"}
-function openMine(){const ok=!!db&&!!uid&&canW!==false;$("subNew").hidden=!ok;$("subNote").hidden=ok;paintMine();$("sm").classList.add("show")}
+function openMine(){const ok=!!db&&!!uid&&canW!==false&&!meBlocked;$("subNew").hidden=!ok;$("subNote").hidden=ok;$("subNote").textContent=meBlocked?"Your account has been blocked from submitting apps.":"Please sign in (top right) to submit an app.";paintMine();$("sm").classList.add("show")}
 function paintMine(){const it=mySubs(),ids=Object.keys(it).sort((a,b)=>num(it[b].ts)-num(it[a].ts));
  $("sml").innerHTML=ids.length?ids.map(id=>{const x=it[id],live=x.live&&apps.some(a=>a.id===id);
   const st=x.del?"Removal requested":x.status==="rejected"?"Not approved":x.status==="pending"?"Waiting for approval":live?"Live":"Removed by the store";
@@ -505,6 +552,7 @@ function openSubForm(id){
  $("fm").textContent="";$("fm").className="msg";$("sv").disabled=false;$("sm").classList.remove("show");$("am").classList.add("show")}
 async function saveSub(m,b){
  try{
+  if(meBlocked)throw new Error("Your account has been blocked from submitting apps.");
   if(!db||!uid||canW===false)throw new Error("Please sign in first.");
   const link=$("fL").value.trim();if(link&&!okLink(link))throw new Error("The link must start with https://");
   const icon=$("fIu").value.trim();if(icon&&!icon.startsWith("https://"))throw new Error("The icon link must start with https://");
@@ -525,26 +573,40 @@ async function decideSub(u,id,ok){
  await ref.set(Object.assign(cleanSub(it),{emoji:"✦",featured:!!o.featured,verified:!!o.verified,rating:num(o.rating),ratings:Math.round(num(o.ratings)),downloads:Math.round(num(o.downloads)),ownerUid:u,created:o.created||Date.now()}));
  await db.doc("submissions/"+u).update({items:{[id]:{status:"approved",live:true}}});
 }
+async function blockUser(u,note){await db.doc("blocked/"+u).set({ts:Date.now(),note:cs(note||"",60)})}
+async function unblockUser(u){await db.doc("blocked/"+u).delete()}
 const mineItem=()=>{const r=revDocs.find(x=>x.uid===uid);return r&&r.items?r.items[currentId]:null};
 function pendingList(){if(!isAdmin)return[];const o=[];revDocs.forEach(r=>Object.keys(r.items||{}).forEach(k=>{const it=r.items[k];if(it&&it.status==="pending")o.push(Object.assign({},it,{uid:r.uid,appId:k}))}));return o.sort((a,b)=>num(b.ts)-num(a.ts))}
+
+function simHtml(a){
+ const key=x=>String(x.dev||"").trim().toLowerCase();
+ const more=apps.filter(x=>x.id!==a.id&&((a.ownerUid&&x.ownerUid===a.ownerUid)||(key(a)&&key(x)===key(a)))).sort((x,y)=>dlTotal(y)-dlTotal(x)).slice(0,8);
+ const taken=new Set(more.map(x=>x.id).concat(a.id));
+ let sim=apps.filter(x=>!taken.has(x.id)&&x.category===a.category);
+ if(sim.length<3)sim=sim.concat(apps.filter(x=>!taken.has(x.id)&&x.category!==a.category&&x.platform===a.platform));
+ sim=sim.sort((x,y)=>dlTotal(y)-dlTotal(x)||num(y.rating)-num(x.rating)).slice(0,8);
+ return (more.length?`<div class="sim"><h3>More from this developer</h3><div class="hs">${more.map(card).join("")}</div></div>`:"")+(sim.length?`<div class="sim"><h3>Similar apps</h3><div class="hs">${sim.map(card).join("")}</div></div>`:"")}
 function paintRv(){
  if(!currentId||!$("rvSum"))return;const id=currentId;
  const l=(approved[id]||[]).slice().sort((a,b)=>num(b.ts)-num(a.ts));
  const avg=l.length?l.reduce((t,x)=>t+num(x.stars),0)/l.length:0;
- $("rvSum").innerHTML=l.length?`<div class="rt"><span class="st">${stars(avg)}</span> <b>${avg.toFixed(1)}</b> · ${l.length} ${l.length===1?"review":"reviews"}</div>`:'<div class="note">No reviews yet. Be the first to review this app.</div>';
+ const cnt=[0,0,0,0,0,0];l.forEach(x=>{cnt[Math.min(5,Math.max(1,Math.round(num(x.stars))))]++});
+ const bars=l.length?`<div class="rbars">${[5,4,3,2,1].map(k=>`<div class="rbr"><span>${k}★</span><i><b style="width:${Math.round(cnt[k]/l.length*100)}%"></b></i><span>${cnt[k]}</span></div>`).join("")}</div>`:"";
+ $("rvSum").innerHTML=l.length?`<div class="rt"><span class="st">${stars(avg)}</span> <b>${avg.toFixed(1)}</b> · ${l.length} ${l.length===1?"review":"reviews"}</div>${bars}`:'<div class="note">No reviews yet. Be the first to review this app.</div>';
  $("rvList").innerHTML=l.map(x=>`<div class="rvw"><div><span class="st">${stars(x.stars)}</span> <b>${safe(x.name||"Anonymous")}</b> <span class="mt">${safe(fdate(x.ts))}</span></div>${x.text?`<p class="desc" style="margin:4px 0 0">${safe(x.text)}</p>`:""}${isAdmin?`<button class="l" data-rrm="${safe(x.uid)}" data-ra="${safe(id)}">Remove</button>`:""}</div>`).join("");
  const m=mineItem(),el=$("rvMine");
  el.innerHTML=m?`<p class="note" style="margin-top:10px">${m.status==="approved"?"Your review is live.":m.status==="rejected"?"Your last review was not approved.":"Your review is waiting for approval."}</p>`:"";
 }
 function renderForm(){
  const f=$("rvForm");if(!f)return;
+ if(meBlocked){f.innerHTML='<p class="note" style="margin-top:12px">Your account has been blocked from posting.</p>';return}
  if(!db||!uid||canW===false){f.innerHTML='<p class="note" style="margin-top:12px">Sign in (top right) to write a review.</p>';return}
  const m=mineItem();rvStars=m?num(m.stars):0;
  f.innerHTML=`<h4>Write a review</h4><div class="stp" role="group" aria-label="Your rating">${[1,2,3,4,5].map(i=>`<button type="button" data-star="${i}" aria-label="${i} star${i>1?"s":""}">${i<=rvStars?"★":"☆"}</button>`).join("")}</div><div class="field"><label for="rvName">Your name</label><input id="rvName" maxlength="30"></div><div class="field"><label for="rvText">Your review (optional)</label><textarea id="rvText" maxlength="400"></textarea></div><div class="msg" id="rvMsg" role="status"></div><button type="button" class="b1" data-rsubmit style="width:100%">Submit review</button><p class="note" style="margin-top:8px">Your review appears after the store owner approves it.</p>`;
  $("rvName").value=m?m.name||"":"";$("rvText").value=m?m.text||"":"";
 }
 async function submitReview(){
- const m=$("rvMsg");m.className="msg";
+ const m=$("rvMsg");m.className="msg";if(meBlocked){m.textContent="Your account has been blocked from posting.";return}
  if(!rvStars){m.textContent="Please choose a star rating first.";return}
  const item={stars:rvStars,text:$("rvText").value.trim().slice(0,400),name:$("rvName").value.trim().slice(0,30)||"Anonymous",status:"pending",ts:Date.now()};
  try{const ref=db.doc("reviews/"+uid),s=await ref.get();
@@ -562,7 +624,7 @@ async function moderate(u,appId,ok){
 }
 
 function pendingReports(){if(!isAdmin)return[];const o=[],cnt={};repDocs.forEach(r=>Object.keys(r.items||{}).forEach(k=>{const it=r.items[k];if(it&&it.status==="open"&&apps.some(a=>a.id===k)){cnt[k]=(cnt[k]||0)+1;o.push(Object.assign({},it,{uid:r.uid,id:k}))}}));o.forEach(r=>r.n=cnt[r.id]);return o.sort((a,b)=>num(b.ts)-num(a.ts))}
-function openReport(){
+function openReport(){if(meBlocked){$("rpT").textContent="";$("rpM").className="msg";$("rpM").textContent="Your account has been blocked from reporting.";$("rpS").disabled=true;$("rp").classList.add("show");return}
  if(!db||!uid){$("auM").className="msg";$("auM").textContent="Sign in to report an app.";$("au").classList.add("show");return}
  $("rpT").textContent=(apps.find(a=>a.id===currentId)||{}).name||"";$("rpN").value="";$("rpM").className="msg";$("rpM").textContent="";$("rpS").disabled=false;$("rp").classList.add("show")}
 async function sendReport(){
@@ -578,15 +640,36 @@ async function decideReport(u,id,remove){
  if(remove)await db.collection("apps").doc(id).delete();
  await db.doc("reports/"+u).update({items:{[id]:{status:remove?"actioned":"dismissed"}}});
 }
+
+function paintDash(){
+ const tot=apps.reduce((t,a)=>t+dlTotal(a),0),real=Object.keys(dlMap).reduce((t,k)=>t+(dlMap[k]||0),0);
+ const rv=Object.keys(approved).reduce((t,k)=>t+((approved[k]||[]).length),0);
+ const tile=(n,l)=>`<div class="kpi"><b>${typeof n==="number"?fmtN(n):n}</b><span>${l}</span></div>`;
+ const rows=(items,fmt)=>{const mx=Math.max(1,...items.map(x=>x[1]));return items.length?items.map(x=>`<div class="drow"><span class="nm">${safe(x[0])}</span><i><b style="width:${Math.round(x[1]/mx*100)}%"></b></i><span>${fmt?fmt(x[1]):fmtN(x[1])}</span></div>`).join(""):'<p class="note">Nothing yet.</p>'};
+ const topD=apps.slice().sort((a,b)=>dlTotal(b)-dlTotal(a)).slice(0,5).map(a=>[a.name,dlTotal(a)]);
+ const topR=apps.filter(a=>num(a.rating)>0).sort((a,b)=>num(b.rating)-num(a.rating)).slice(0,5).map(a=>[a.name,num(a.rating)]);
+ const cats=CATS.map(c=>[c,apps.filter(a=>a.category===c).length]).filter(x=>x[1]>0);
+ const plats=["Android","Windows","iOS","Web"].map(c=>[c,apps.filter(a=>a.platform===c).length]).filter(x=>x[1]>0);
+ const paidN=apps.filter(a=>num(a.price)>0).length;
+ const newest=apps.slice().sort((a,b)=>num(b.created)-num(a.created)).slice(0,5).map(a=>`<div class="drow" style="grid-template-columns:1fr auto"><span class="nm">${safe(a.name)}</span><span>${safe(fdate(a.created))}</span></div>`).join("");
+ $("dsb").innerHTML=`<div class="kpis">${tile(apps.length,"Apps live")}${tile(tot,"Total downloads")}${tile(dlUsers,"People who tapped Download")}${tile(rv,"Approved reviews")}${tile(pendingList().length+pendingSubs().length,"Waiting for approval")}${tile(pendingReports().length,"Open reports")}</div>
+ <p class="note">Total downloads = your starting numbers + real taps (${fmtN(real)} real taps so far). Free apps: ${apps.length-paidN}. Paid apps: ${paidN}.</p>
+ <h3 class="dsec">Most downloaded</h3>${rows(topD)}
+ <h3 class="dsec">Top rated</h3>${rows(topR,v=>v.toFixed(1)+"★")}
+ <h3 class="dsec">By category</h3>${rows(cats)}
+ <h3 class="dsec">By platform</h3>${rows(plats)}
+ <h3 class="dsec">Newest apps</h3>${newest||'<p class="note">Nothing yet.</p>'}
+ <h3 class="dsec">Blocked users</h3>${blockDocs.length?blockDocs.map(b=>`<div class="drow" style="grid-template-columns:1fr auto"><span class="nm">${safe(b.note||"User")} <span class="mt">${safe(String(b.uid).slice(0,6))}…</span></span><button class="b3" style="padding:6px 12px" data-unblk="${safe(b.uid)}">Unblock</button></div>`).join(""):'<p class="note">Nobody is blocked.</p>'}
+ <h3 class="dsec">Visitors</h3><p class="note">Daily visitors, countries and devices are in Firebase Analytics. Numbers can take up to a day to appear; the Realtime view is faster.</p><a class="b2" style="margin-top:8px;display:block;text-align:center" href="https://console.firebase.google.com/project/ai-nova-store/analytics" target="_blank" rel="noopener noreferrer">Open visitor statistics</a>`}
 function paintQueue(){
  const l=pendingList(),sl=pendingSubs(),rl=pendingReports();
- const subHtml=sl.map(r=>`<div class="rvw"><b>${safe(r.name)}</b> <span class="mt">${safe(r.category)} · ${safe(r.platform)} · ${num(r.price)?"₹"+num(r.price):"Free"}</span>${r.del?'<div class="note" style="margin-top:6px">The developer asked to remove this app.</div>':`<p class="desc" style="margin:4px 0 0">${safe(r.short)}</p>${r.link?`<div class="mt" style="word-break:break-all">${safe(r.link)}</div>`:""}`}<div style="display:flex;gap:8px;margin-top:8px"><button class="b1" style="flex:1" data-sa="${safe(r.id)}" data-su="${safe(r.uid)}" data-ok="1">${r.del?"Remove app":"Approve"}</button><button class="b3" style="flex:1" data-sa="${safe(r.id)}" data-su="${safe(r.uid)}" data-ok="0">${r.del?"Keep":"Reject"}</button></div></div>`).join("");
- const revHtml=l.map(r=>{const a=apps.find(x=>x.id===r.appId);return `<div class="rvw"><b>${safe(a?a.name:"Deleted app")}</b><div><span class="st">${stars(r.stars)}</span> ${safe(r.name)}</div>${r.text?`<p class="desc" style="margin:4px 0 0">${safe(r.text)}</p>`:""}<div style="display:flex;gap:8px;margin-top:8px"><button class="b1" style="flex:1" data-ru="${safe(r.uid)}" data-ra="${safe(r.appId)}" data-ok="1">Approve</button><button class="b3" style="flex:1" data-ru="${safe(r.uid)}" data-ra="${safe(r.appId)}" data-ok="0">Reject</button></div></div>`}).join("");
+ const subHtml=sl.map(r=>`<div class="rvw"><b>${safe(r.name)}</b> <span class="mt">${safe(r.category)} · ${safe(r.platform)} · ${num(r.price)?"₹"+num(r.price):"Free"}</span>${r.del?'<div class="note" style="margin-top:6px">The developer asked to remove this app.</div>':`<p class="desc" style="margin:4px 0 0">${safe(r.short)}</p>${r.link?`<div class="mt" style="word-break:break-all">${safe(r.link)}</div>`:""}`}<div style="display:flex;gap:8px;margin-top:8px"><button class="b1" style="flex:1" data-sa="${safe(r.id)}" data-su="${safe(r.uid)}" data-ok="1">${r.del?"Remove app":"Approve"}</button><button class="b3" style="flex:1" data-sa="${safe(r.id)}" data-su="${safe(r.uid)}" data-ok="0">${r.del?"Keep":"Reject"}</button></div><button class="blk" data-blk="${safe(r.uid)}" data-bn="${safe(r.dev||r.name)}">Block this user</button></div>`).join("");
+ const revHtml=l.map(r=>{const a=apps.find(x=>x.id===r.appId);return `<div class="rvw"><b>${safe(a?a.name:"Deleted app")}</b><div><span class="st">${stars(r.stars)}</span> ${safe(r.name)}</div>${r.text?`<p class="desc" style="margin:4px 0 0">${safe(r.text)}</p>`:""}<div style="display:flex;gap:8px;margin-top:8px"><button class="b1" style="flex:1" data-ru="${safe(r.uid)}" data-ra="${safe(r.appId)}" data-ok="1">Approve</button><button class="b3" style="flex:1" data-ru="${safe(r.uid)}" data-ra="${safe(r.appId)}" data-ok="0">Reject</button></div><button class="blk" data-blk="${safe(r.uid)}" data-bn="${safe(r.name)}">Block this user</button></div>`}).join("");
  const repHtml=rl.map(r=>`<div class="rvw"><b>${safe(r.app||"App")}</b> <span class="mt">${r.n>1?r.n+" reports":"1 report"}</span><div>${safe(r.reason)}</div>${r.note?`<p class="desc" style="margin:4px 0 0">${safe(r.note)}</p>`:""}<div style="display:flex;gap:8px;margin-top:8px"><button class="b3" style="flex:1" data-rpu="${safe(r.uid)}" data-rpa="${safe(r.id)}" data-rpok="1">Remove app</button><button class="b1" style="flex:1" data-rpu="${safe(r.uid)}" data-rpa="${safe(r.id)}" data-rpok="0">Dismiss</button></div></div>`).join("");
  const sec=(h,x)=>x?`<h3 style="margin:14px 0 0;font-size:17px">${h}</h3>${x}`:"";
  $("rq").innerHTML=(subHtml||revHtml||repHtml)?sec("Reports",repHtml)+sec("New AI apps",subHtml)+sec("Reviews",revHtml):'<p class="empty">Nothing is waiting for approval.</p>';
 }
-function refreshRv(){$("rvn").textContent=pendingList().length+pendingSubs().length+pendingReports().length;if($("sm").classList.contains("show"))paintMine();if(currentId&&$("dm").classList.contains("show"))paintRv();if($("rm").classList.contains("show"))paintQueue()}
+function refreshRv(){$("rvn").textContent=pendingList().length+pendingSubs().length+pendingReports().length;if($("sm").classList.contains("show"))paintMine();if(currentId&&$("dm").classList.contains("show"))paintRv();if($("rm").classList.contains("show"))paintQueue();if($("ds").classList.contains("show"))paintDash()}
 function openCart(){
  const l=inCart();
  const sum=l.reduce((s,a)=>s+num(a.price),0);
@@ -595,6 +678,15 @@ function openCart(){
 }
 document.addEventListener("click",async e=>{
  const t=e.target;
+ if(t.closest("[data-newsince]")){fNew=true;render();$("res").scrollIntoView({behavior:"smooth",block:"start"});return}
+ const bk=t.closest("[data-blk]");if(bk){if(!bk.dataset.sure){bk.dataset.sure="1";bk.textContent="Tap again to block";return}try{await blockUser(bk.dataset.blk,bk.dataset.bn);bk.textContent="Blocked ✓";bk.disabled=true}catch(err){bk.textContent="Failed. Retry"}return}
+ const ub=t.closest("[data-unblk]");if(ub){ub.disabled=true;try{await unblockUser(ub.dataset.unblk)}catch(err){ub.disabled=false;ub.textContent="Failed. Retry"}return}
+ const gat=t.closest("[data-ga]");if(gat){const off=localStorage.getItem("nova_noga")==="1";try{if(off)localStorage.removeItem("nova_noga");else localStorage.setItem("nova_noga","1")}catch(err){}if(off&&!window.novaGa){location.reload();return}if(window.novaGa)try{window.novaGa.setAnalyticsCollectionEnabled(off)}catch(err){}gat.textContent=lang==="hi"?(off?"एनालिटिक्स बंद करें":"एनालिटिक्स चालू करें"):(off?"Turn analytics off":"Turn analytics on");return}
+ const shot=t.closest("[data-shot]");if(shot){openLb(+shot.dataset.shot);return}
+ if(t.closest("[data-lbclose]")){closeLb();return}
+ if(t.closest("[data-lbprev]")){lbStep(-1);return}
+ if(t.closest("[data-lbnext]")){lbStep(1);return}
+ const hdt=t.closest("[data-hero]");if(hdt){heroGo(+hdt.dataset.hero);startHeroTimer();return}
  if(t.closest("[data-fw]")){fSaved=!fSaved;return render()}
  const wb=t.closest("[data-wish]");if(wb){const id=wb.dataset.wish;wish=wish.includes(id)?wish.filter(x=>x!==id):wish.concat(id);try{localStorage.setItem("nova_wish",JSON.stringify(wish))}catch(err){}render();document.querySelectorAll("[data-wish]").forEach(paintWish);return}
  const inf=t.closest("[data-info]");if(inf){e.preventDefault();openInfo(inf.dataset.info);return}
@@ -632,9 +724,12 @@ document.addEventListener("click",async e=>{
   try{await db.collection("apps").doc(dl.dataset.del).delete();closeDm()}catch(err){dl.textContent="Could not delete. Try again."}return}
  if(t.closest("[data-close]")||t.classList.contains("modal"))closeAll();
 });
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll()});
+document.addEventListener("keydown",e=>{
+ if(!$("lb").hidden){if(e.key==="Escape")closeLb();else if(e.key==="ArrowRight")lbStep(1);else if(e.key==="ArrowLeft")lbStep(-1);return}
+ if(e.key==="Escape")closeAll();
+ if((e.key==="Enter"||e.key===" ")&&e.target&&e.target.dataset&&e.target.dataset.shot!==undefined){e.preventDefault();openLb(+e.target.dataset.shot)}});
 window.addEventListener("hashchange",route);
-$("subOpen").onclick=openMine;$("revOpen").onclick=()=>{paintQueue();$("rm").classList.add("show")};
+$("subOpen").onclick=openMine;$("dashOpen").onclick=()=>{paintDash();$("ds").classList.add("show")};$("revOpen").onclick=()=>{paintQueue();$("rm").classList.add("show")};
 $("cartBtn").onclick=openCart;$("tt").onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
 $("sf").addEventListener("submit",e=>{e.preventDefault();query=$("q").value.trim();setCat($("sCat").value);$("res").scrollIntoView({behavior:"smooth"})});
 $("q").addEventListener("input",()=>{query=$("q").value.trim();render()});
@@ -674,20 +769,21 @@ $("fSh").addEventListener("change",e=>pv($("sp"),[...e.target.files].slice(0,5).
 
 
 /* ===== language + info pages ===== */
-const HI=new Map(Object.entries({"Sign in": "साइन इन", "Sign out": "साइन आउट", "Cart": "कार्ट", "Search AI assistants": "AI असिस्टेंट खोजें", "Free": "फ्री", "Paid": "पेड", "✓ Verified": "✓ वेरिफाइड", "♡ Wishlist": "♡ विशलिस्ट", "4★ & up": "4★ और ऊपर", "✕ Clear": "✕ हटाएँ", "☰ All": "☰ सभी", "Today’s Deals": "आज के ऑफर", "AI Assistants": "AI असिस्टेंट", "Voice AI": "वॉइस AI", "Coding AI": "कोडिंग AI", "Creative AI": "क्रिएटिव AI", "Find the right AI assistant": "सही AI असिस्टेंट खोजें", "Chat, voice, coding and creativity, all in one store.": "चैट, वॉइस, कोडिंग और क्रिएटिविटी, सब एक ही स्टोर में।", "Shop now": "अभी देखें", "See details": "जानकारी देखें", "★ Featured app": "★ खास ऐप", "Trending now": "अभी ट्रेंडिंग", "New arrivals": "नए ऐप", "See all": "सब देखें", "All apps": "सभी ऐप", "Newest": "नए पहले", "Price: Low to high": "कीमत: कम से ज़्यादा", "Price: High to low": "कीमत: ज़्यादा से कम", "Top rated": "टॉप रेटेड", "Most downloaded": "सबसे ज़्यादा डाउनलोड", "Download": "डाउनलोड", "Add to cart": "कार्ट में डालें", "Buy now": "अभी खरीदें", "Link coming soon": "लिंक जल्द आएगा", "Copy link": "लिंक कॉपी करें", "Link copied ✓": "लिंक कॉपी हो गया ✓", "Share on WhatsApp": "WhatsApp पर भेजें", "Report this app": "इस ऐप की रिपोर्ट करें", "♡ Save for later": "♡ बाद के लिए सेव करें", "♥ Saved": "♥ सेव हो गया", "Instant download": "तुरंत डाउनलोड", "Edit listing": "लिस्टिंग बदलें", "Delete": "हटाएँ", "No ratings yet": "अभी कोई रेटिंग नहीं", "Category": "श्रेणी", "Platform": "प्लेटफ़ॉर्म", "Downloads": "डाउनलोड", "Developer": "डेवलपर", "Version": "वर्ज़न", "Added": "जोड़ा गया", "Not specified": "नहीं बताया", "About this app": "इस ऐप के बारे में", "AI Assistant": "AI असिस्टेंट", "Voice Assistant": "वॉइस असिस्टेंट", "Coding Assistant": "कोडिंग असिस्टेंट", "Creative Assistant": "क्रिएटिव असिस्टेंट", "Customer reviews": "ग्राहकों के रिव्यू", "No reviews yet. Be the first to review this app.": "अभी कोई रिव्यू नहीं। पहला रिव्यू आप लिखें।", "Write a review": "रिव्यू लिखें", "Your name": "आपका नाम", "Your review (optional)": "आपका रिव्यू (ज़रूरी नहीं)", "Submit review": "रिव्यू भेजें", "Your review appears after the store owner approves it.": "आपका रिव्यू स्टोर मालिक के मंज़ूर करने के बाद दिखेगा।", "Sign in (top right) to write a review.": "रिव्यू लिखने के लिए ऊपर साइन इन करें।", "Your review is live.": "आपका रिव्यू लाइव है।", "Your review is waiting for approval.": "आपका रिव्यू मंज़ूरी का इंतज़ार कर रहा है।", "Your last review was not approved.": "आपका पिछला रिव्यू मंज़ूर नहीं हुआ।", "Thank you! Your review will appear after approval.": "धन्यवाद! मंज़ूरी के बाद आपका रिव्यू दिखेगा।", "Please choose a star rating first.": "पहले स्टार रेटिंग चुनें।", "No results. Try another search or category.": "कोई नतीजा नहीं। दूसरा सर्च या श्रेणी आज़माएँ।", "Clear filters": "फ़िल्टर हटाएँ", "Nothing here yet.": "यहाँ अभी कुछ नहीं।", "No apps have been added yet. Check back soon.": "अभी कोई ऐप नहीं जुड़ा है। जल्दी वापस देखें।", "Shopping Cart": "शॉपिंग कार्ट", "Your cart is empty.": "आपका कार्ट खाली है।", "Get app": "ऐप पाएँ", "Shop": "खरीदारी", "Good to know": "ज़रूरी बातें", "Check the developer and link before installing any app.": "कोई भी ऐप इंस्टॉल करने से पहले डेवलपर और लिंक जाँच लें।", "Privacy": "प्राइवेसी", "Install app": "ऐप इंस्टॉल करें", "About": "हमारे बारे में", "Contact": "संपर्क", "Terms": "शर्तें", "Back to top": "ऊपर जाएँ", "An independent store for AI assistants, created by Ismail Shah (IsmailGPT X).": "AI असिस्टेंट का स्वतंत्र स्टोर, जिसे इस्माइल शाह (IsmailGPT X) ने बनाया है।", "AI NOVA STORE · Discover · Explore · Innovate": "AI NOVA STORE · खोजें · जानें · नया करें", "Continue with Google": "Google से जारी रखें", "or use your email": "या अपने ईमेल से", "Email": "ईमेल", "Password (6+ characters)": "पासवर्ड (6+ अक्षर)", "Create account": "खाता बनाएँ", "Forgot password?": "पासवर्ड भूल गए?", "What is wrong?": "क्या गड़बड़ है?", "Details (optional)": "विवरण (ज़रूरी नहीं)", "Send report": "रिपोर्ट भेजें", "Thank you. The store owner will review this app.": "धन्यवाद। स्टोर मालिक इस ऐप को जाँचेंगे।", "Your AI apps": "आपके AI ऐप", "＋ Add your AI": "＋ अपना AI जोड़ें", "Submit your AI": "अपना AI जोड़ें", "Please sign in (top right) to submit an app.": "ऐप भेजने के लिए ऊपर साइन इन करें।", "You have not added any AI yet.": "आपने अभी कोई AI नहीं जोड़ा।", "Edit": "बदलें", "Waiting for approval": "मंज़ूरी का इंतज़ार", "Live": "लाइव", "Not approved": "मंज़ूर नहीं हुआ", "Removal requested": "हटाने का अनुरोध", "Removed by the store": "स्टोर ने हटाया", "Add your own AI to the store. It goes live only after the store owner approves it. Until then only you and the store owner can see it. Nobody else can edit or remove your app.": "अपना AI स्टोर में जोड़ें। स्टोर मालिक के मंज़ूर करने के बाद ही यह लाइव होगा। तब तक इसे सिर्फ़ आप और स्टोर मालिक देख सकते हैं। आपका ऐप कोई और न बदल सकता है, न हटा सकता है।", "✓ Verified by AI NOVA": "✓ AI NOVA से वेरिफाइड", "Installed": "इंस्टॉल हो गया", "Opening Google…": "Google खुल रहा है…", "Signing in…": "साइन इन हो रहा है…"}));
+const HI=new Map(Object.entries({"Sign in": "साइन इन", "Sign out": "साइन आउट", "Cart": "कार्ट", "Search AI assistants": "AI असिस्टेंट खोजें", "Free": "फ्री", "Paid": "पेड", "✓ Verified": "✓ वेरिफाइड", "♡ Wishlist": "♡ विशलिस्ट", "4★ & up": "4★ और ऊपर", "✕ Clear": "✕ हटाएँ", "☰ All": "☰ सभी", "Today’s Deals": "आज के ऑफर", "AI Assistants": "AI असिस्टेंट", "Voice AI": "वॉइस AI", "Coding AI": "कोडिंग AI", "Creative AI": "क्रिएटिव AI", "Find the right AI assistant": "सही AI असिस्टेंट खोजें", "Chat, voice, coding and creativity, all in one store.": "चैट, वॉइस, कोडिंग और क्रिएटिविटी, सब एक ही स्टोर में।", "Shop now": "अभी देखें", "See details": "जानकारी देखें", "★ Featured app": "★ खास ऐप", "Trending now": "अभी ट्रेंडिंग", "New arrivals": "नए ऐप", "See all": "सब देखें", "All apps": "सभी ऐप", "Newest": "नए पहले", "Price: Low to high": "कीमत: कम से ज़्यादा", "Price: High to low": "कीमत: ज़्यादा से कम", "Top rated": "टॉप रेटेड", "Most downloaded": "सबसे ज़्यादा डाउनलोड", "Download": "डाउनलोड", "Add to cart": "कार्ट में डालें", "Buy now": "अभी खरीदें", "Link coming soon": "लिंक जल्द आएगा", "Copy link": "लिंक कॉपी करें", "Link copied ✓": "लिंक कॉपी हो गया ✓", "Share on WhatsApp": "WhatsApp पर भेजें", "Report this app": "इस ऐप की रिपोर्ट करें", "♡ Save for later": "♡ बाद के लिए सेव करें", "♥ Saved": "♥ सेव हो गया", "Instant download": "तुरंत डाउनलोड", "Edit listing": "लिस्टिंग बदलें", "Delete": "हटाएँ", "No ratings yet": "अभी कोई रेटिंग नहीं", "Category": "श्रेणी", "Platform": "प्लेटफ़ॉर्म", "Downloads": "डाउनलोड", "Developer": "डेवलपर", "Version": "वर्ज़न", "Added": "जोड़ा गया", "Not specified": "नहीं बताया", "About this app": "इस ऐप के बारे में", "AI Assistant": "AI असिस्टेंट", "Voice Assistant": "वॉइस असिस्टेंट", "Coding Assistant": "कोडिंग असिस्टेंट", "Creative Assistant": "क्रिएटिव असिस्टेंट", "Customer reviews": "ग्राहकों के रिव्यू", "No reviews yet. Be the first to review this app.": "अभी कोई रिव्यू नहीं। पहला रिव्यू आप लिखें।", "Write a review": "रिव्यू लिखें", "Your name": "आपका नाम", "Your review (optional)": "आपका रिव्यू (ज़रूरी नहीं)", "Submit review": "रिव्यू भेजें", "Your review appears after the store owner approves it.": "आपका रिव्यू स्टोर मालिक के मंज़ूर करने के बाद दिखेगा।", "Sign in (top right) to write a review.": "रिव्यू लिखने के लिए ऊपर साइन इन करें।", "Your review is live.": "आपका रिव्यू लाइव है।", "Your review is waiting for approval.": "आपका रिव्यू मंज़ूरी का इंतज़ार कर रहा है।", "Your last review was not approved.": "आपका पिछला रिव्यू मंज़ूर नहीं हुआ।", "Thank you! Your review will appear after approval.": "धन्यवाद! मंज़ूरी के बाद आपका रिव्यू दिखेगा।", "Please choose a star rating first.": "पहले स्टार रेटिंग चुनें।", "No results. Try another search or category.": "कोई नतीजा नहीं। दूसरा सर्च या श्रेणी आज़माएँ।", "Clear filters": "फ़िल्टर हटाएँ", "Nothing here yet.": "यहाँ अभी कुछ नहीं।", "No apps have been added yet. Check back soon.": "अभी कोई ऐप नहीं जुड़ा है। जल्दी वापस देखें।", "Shopping Cart": "शॉपिंग कार्ट", "Your cart is empty.": "आपका कार्ट खाली है।", "Get app": "ऐप पाएँ", "Shop": "खरीदारी", "Good to know": "ज़रूरी बातें", "Check the developer and link before installing any app.": "कोई भी ऐप इंस्टॉल करने से पहले डेवलपर और लिंक जाँच लें।", "Privacy": "प्राइवेसी", "Install app": "ऐप इंस्टॉल करें", "About": "हमारे बारे में", "Contact": "संपर्क", "Terms": "शर्तें", "Back to top": "ऊपर जाएँ", "An independent store for AI assistants, created by Ismail Shah (IsmailGPT X).": "AI असिस्टेंट का स्वतंत्र स्टोर, जिसे इस्माइल शाह (IsmailGPT X) ने बनाया है।", "AI NOVA STORE · Discover · Explore · Innovate": "AI NOVA STORE · खोजें · जानें · नया करें", "Continue with Google": "Google से जारी रखें", "or use your email": "या अपने ईमेल से", "Email": "ईमेल", "Password (6+ characters)": "पासवर्ड (6+ अक्षर)", "Create account": "खाता बनाएँ", "Forgot password?": "पासवर्ड भूल गए?", "What is wrong?": "क्या गड़बड़ है?", "Details (optional)": "विवरण (ज़रूरी नहीं)", "Send report": "रिपोर्ट भेजें", "Thank you. The store owner will review this app.": "धन्यवाद। स्टोर मालिक इस ऐप को जाँचेंगे।", "Your AI apps": "आपके AI ऐप", "＋ Add your AI": "＋ अपना AI जोड़ें", "Submit your AI": "अपना AI जोड़ें", "Please sign in (top right) to submit an app.": "ऐप भेजने के लिए ऊपर साइन इन करें।", "You have not added any AI yet.": "आपने अभी कोई AI नहीं जोड़ा।", "Edit": "बदलें", "Waiting for approval": "मंज़ूरी का इंतज़ार", "Live": "लाइव", "Not approved": "मंज़ूर नहीं हुआ", "Removal requested": "हटाने का अनुरोध", "Removed by the store": "स्टोर ने हटाया", "Add your own AI to the store. It goes live only after the store owner approves it. Until then only you and the store owner can see it. Nobody else can edit or remove your app.": "अपना AI स्टोर में जोड़ें। स्टोर मालिक के मंज़ूर करने के बाद ही यह लाइव होगा। तब तक इसे सिर्फ़ आप और स्टोर मालिक देख सकते हैं। आपका ऐप कोई और न बदल सकता है, न हटा सकता है।", "✓ Verified by AI NOVA": "✓ AI NOVA से वेरिफाइड", "Similar apps": "मिलते-जुलते ऐप", "More from this developer": "इसी डेवलपर के और ऐप", "View": "देखें", "Installed": "इंस्टॉल हो गया", "Opening Google…": "Google खुल रहा है…", "Signing in…": "साइन इन हो रहा है…"}));
 const HP=[
  [/^Instant download · (.+)$/,(m,a)=>"तुरंत डाउनलोड · "+a],
  [/^\((\d+)% off\)$/,(m,a)=>"("+a+"% छूट)"],
  [/^(.+) · (\d+) results?$/,(m,a,n)=>(HI.get(a)||a)+" · "+n+" नतीजे"],
  [/^⬇ (.+) downloads$/,(m,a)=>"⬇ "+a+" डाउनलोड"],
  [/^· (\d+) reviews?$/,(m,a)=>"· "+a+" रिव्यू"],
+ [/^(\d+) new apps? since your last visit$/,(m,a)=>"आपकी पिछली विज़िट के बाद "+a+" नए ऐप"],
  [/^Subtotal \((\d+) items?\):$/,(m,a)=>"कुल ("+a+" आइटम):"]
 ];
 function trText(str){const t=str.trim();if(!t)return null;if(HI.has(t))return str.replace(t,HI.get(t));for(const x of HP){if(x[0].test(t))return str.replace(t,t.replace(x[0],x[1]))}return null}
 const NOTR=["SCRIPT","STYLE","TEXTAREA","SELECT","OPTION"];
 function trNode(n){
  if(n.nodeType===3){if(n.__o!==undefined)return;const r=trText(n.nodeValue);if(r!==null){n.__o=n.nodeValue;n.nodeValue=r}return}
- if(n.nodeType!==1||NOTR.indexOf(n.tagName)>-1||n.id==="am"||n.id==="rm")return;
+ if(n.nodeType!==1||NOTR.indexOf(n.tagName)>-1||n.id==="am"||n.id==="rm"||n.id==="ds")return;
  if(n.placeholder&&n.dataset.po===undefined&&HI.has(n.placeholder)){n.dataset.po=n.placeholder;n.placeholder=HI.get(n.placeholder)}
  n.childNodes.forEach(trNode)}
 function untrNode(n){
@@ -706,17 +802,18 @@ function openInfo(k){
  const hi=lang==="hi",C=window.NOVA_CONTACT||{},cl=[];
  if(C.email&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(C.email))cl.push(`<li>${hi?"ईमेल":"Email"}: <a href="mailto:${safe(C.email)}">${safe(C.email)}</a></li>`);
  const wa=String(C.whatsapp||"").replace(/\D/g,"");if(wa.length>=8)cl.push(`<li>WhatsApp: <a href="https://wa.me/${wa}" target="_blank" rel="noopener noreferrer">+${wa}</a></li>`);
+ const ch=String(C.whatsappChannel||"");if(/^https:\/\/(whatsapp\.com\/channel\/|chat\.whatsapp\.com\/)[A-Za-z0-9_-]+$/.test(ch))cl.push(`<li>${hi?"WhatsApp चैनल":"WhatsApp channel"}: <a href="${safe(ch)}" target="_blank" rel="noopener noreferrer">${hi?"जुड़ें":"Join"}</a></li>`);
  const ig=String(C.instagram||"").replace(/^@/,"").replace(/[^A-Za-z0-9._]/g,"");if(ig)cl.push(`<li>Instagram: <a href="https://instagram.com/${ig}" target="_blank" rel="noopener noreferrer">@${ig}</a></li>`);
  const T=hi?{
   about:["हमारे बारे में",`<p>AI NOVA STORE एक स्वतंत्र स्टोर है जहाँ आप Android, Windows, iOS और वेब के लिए AI असिस्टेंट खोज और डाउनलोड कर सकते हैं। हर ऐप स्टोर मालिक या किसी डेवलपर ने जोड़ा है, और लाइव होने से पहले स्टोर मालिक उसे मंज़ूर करता है।</p><p>इस्माइल शाह (IsmailGPT X) द्वारा बनाया गया।</p>`],
   contact:["संपर्क",(cl.length?`<ul>${cl.join("")}</ul>`:`<p>संपर्क की जानकारी जल्द जोड़ी जाएगी।</p>`)+`<p>किसी ऐप में गड़बड़ दिखे तो ऐप खोलकर “इस ऐप की रिपोर्ट करें” दबाएँ।</p>`],
   terms:["शर्तें",`<ul><li>AI NOVA STORE स्वतंत्र डेवलपरों के बनाए ऐप दिखाता है। हम Google, Apple या Microsoft नहीं हैं और उनसे जुड़े नहीं हैं।</li><li>ऐप डेवलपर के अपने लिंक से डाउनलोड या खरीदे जाते हैं। इंस्टॉल करने या पैसे देने से पहले डेवलपर, अनुमतियाँ और कीमत जाँच लें। भुगतान आपके और डेवलपर के बीच होता है; स्टोर आपका पैसा नहीं रखता।</li><li>स्टोर मालिक ऐप और रिव्यू दिखने से पहले जाँचता है, लेकिन यह गारंटी नहीं दे सकता कि हर ऐप सुरक्षित है या बताए अनुसार चलेगा। कुछ भी शक हो तो “इस ऐप की रिपोर्ट करें” दबाएँ।</li><li>डेवलपर सिर्फ़ वही ऐप और तस्वीरें डालें जिन्हें साझा करने का उन्हें हक़ है। कॉपी किए हुए, हानिकारक या गुमराह करने वाले ऐप हटा दिए जाएँगे।</li><li>रिव्यू ईमानदार और सम्मानजनक होने चाहिए। नियम तोड़ने पर स्टोर मालिक रिव्यू या ऐप हटा सकता है और खाता रोक सकता है।</li><li>ये शर्तें बदल सकती हैं। स्टोर इस्तेमाल करने का मतलब है आप मौजूदा शर्तें मानते हैं।</li></ul>`],
-  privacy:["प्राइवेसी",`<ul><li>आप Google या ईमेल से साइन इन करते हैं। आपका ईमेल सिर्फ़ साइन-इन के लिए है और किसी और यूज़र को नहीं दिखता। हम आपका फ़ोन नंबर या लोकेशन नहीं लेते।</li><li>रिव्यू या ऐप पर आप जो नाम लिखते हैं वह सबको दिखता है। बाकी सब दूसरों से छिपा रहता है।</li><li>आपका भेजा ऐप मंज़ूरी तक निजी रहता है (सिर्फ़ आप और स्टोर मालिक)।</li><li>अपना ऐप सिर्फ़ आप बदल या हटवा सकते हैं। दूसरे यूज़र नहीं।</li><li>रिव्यू मंज़ूरी के बाद दिखते हैं। डाउनलोड गिनती सिर्फ़ संख्या है, कौन-कौन यह नहीं।</li><li>विशलिस्ट (सेव किए ऐप) सिर्फ़ आपके फ़ोन में रहती है।</li><li>असुरक्षित या गुमराह करने वाली चीज़ें स्टोर मालिक हटा सकता है।</li></ul>`]
+  privacy:["प्राइवेसी",`<ul><li>आप Google या ईमेल से साइन इन करते हैं। आपका ईमेल सिर्फ़ साइन-इन के लिए है और किसी और यूज़र को नहीं दिखता। हम आपका फ़ोन नंबर या लोकेशन नहीं लेते।</li><li>रिव्यू या ऐप पर आप जो नाम लिखते हैं वह सबको दिखता है। बाकी सब दूसरों से छिपा रहता है।</li><li>आपका भेजा ऐप मंज़ूरी तक निजी रहता है (सिर्फ़ आप और स्टोर मालिक)।</li><li>अपना ऐप सिर्फ़ आप बदल या हटवा सकते हैं। दूसरे यूज़र नहीं।</li><li>रिव्यू मंज़ूरी के बाद दिखते हैं। डाउनलोड गिनती सिर्फ़ संख्या है, कौन-कौन यह नहीं।</li><li>विशलिस्ट (सेव किए ऐप) सिर्फ़ आपके फ़ोन में रहती है।</li><li>हम Google Analytics (Firebase के ज़रिये) से गिनते हैं कि कितने लोग आए और कौन-से ऐप खुले। इसमें आपका नाम या ईमेल नहीं होता। आप इसे नीचे बंद कर सकते हैं।</li><li>असुरक्षित या गुमराह करने वाली चीज़ें स्टोर मालिक हटा सकता है।</li></ul><p><button class="b3" data-ga style="width:auto;padding:8px 14px">${localStorage.getItem("nova_noga")==='1'?"एनालिटिक्स चालू करें":"एनालिटिक्स बंद करें"}</button></p>`]
  }:{
   about:["About",`<p>AI NOVA STORE is an independent store where you can discover and download AI assistants for Android, Windows, iOS and the web. Every app is added by the store owner or by a developer, and the store owner approves it before it goes live.</p><p>Created by Ismail Shah (IsmailGPT X).</p>`],
   contact:["Contact",(cl.length?`<ul>${cl.join("")}</ul>`:`<p>Contact details will be added soon.</p>`)+`<p>If an app looks wrong, open it and tap “Report this app”.</p>`],
   terms:["Terms",`<ul><li>AI NOVA STORE lists apps made by independent developers. We are not Google, Apple or Microsoft, and we are not connected to them.</li><li>Apps are downloaded or bought from the developer’s own link. Check the developer, permissions and price before you install or pay. Payments are between you and the developer; the store does not hold your money.</li><li>The store owner reviews apps and reviews before they appear, but cannot guarantee that every app is safe or works as described. If something looks suspicious, tap “Report this app”.</li><li>Developers must only upload apps and images they have the right to share. Copied, harmful or misleading apps are removed.</li><li>Reviews must be honest and respectful. The store owner may remove reviews or apps and block accounts that break these rules.</li><li>These terms may change. By using the store you agree to the current terms.</li></ul>`],
-  privacy:["Privacy",`<ul><li>You sign in with Google or email. Your email is only used for sign-in and is never shown to other users. We do not collect your phone number or location.</li><li>The name you type on a review or app is public. Everything else stays hidden from other users.</li><li>An app you submit is private (you and the store owner only) until the owner approves it.</li><li>Only you can edit or ask to remove your own app. Other users cannot change it.</li><li>Reviews are shown only after approval. Download counts show a number only, never who downloaded.</li><li>Your wishlist (saved apps) stays on your own phone.</li><li>The store owner can remove anything unsafe or misleading.</li></ul>`]
+  privacy:["Privacy",`<ul><li>You sign in with Google or email. Your email is only used for sign-in and is never shown to other users. We do not collect your phone number or location.</li><li>The name you type on a review or app is public. Everything else stays hidden from other users.</li><li>An app you submit is private (you and the store owner only) until the owner approves it.</li><li>Only you can edit or ask to remove your own app. Other users cannot change it.</li><li>Reviews are shown only after approval. Download counts show a number only, never who downloaded.</li><li>Your wishlist (saved apps) stays on your own phone.</li><li>We use Google Analytics (through Firebase) to count visits and which apps are opened. It does not include your name or email. You can turn it off below.</li><li>The store owner can remove anything unsafe or misleading.</li></ul><p><button class="b3" data-ga style="width:auto;padding:8px 14px">${localStorage.getItem("nova_noga")==='1'?"Turn analytics on":"Turn analytics off"}</button></p>`]
  };
  $("inb").innerHTML=["about","contact","terms","privacy"].map(x=>`<section class="info-s" data-sec="${x}"><h3>${T[x][0]}</h3>${T[x][1]}</section>`).join("");
  $("in").classList.add("show");
@@ -729,6 +826,7 @@ function shrink(file,max){max=max||480;return new Promise((res,rej)=>{const url=
  const cfg=window.FIREBASE_CONFIG;
  if(!window.firebase||!cfg||!cfg.apiKey||cfg.apiKey==="PASTE_HERE"){loaded=true;render();return}
  firebase.initializeApp(cfg);
+ try{if(cfg.measurementId&&firebase.analytics&&localStorage.getItem("nova_noga")!=="1"){const ga=firebase.analytics();window.novaGa=ga;window.novaLog=(n,pr)=>{try{ga.logEvent(n,pr||{})}catch(e){}}}else if(cfg.measurementId&&firebase.analytics){window.novaGa=null}}catch(e){}
  const auth=firebase.auth(),fs=firebase.firestore(),FP=firebase.firestore.FieldPath;
  const wr=r=>({id:r.id,get:()=>r.get(),set:d=>r.set(d),delete:()=>r.delete(),update:d=>{const a=[];(function w(o,p){Object.keys(o).forEach(k=>{const v=o[k];if(v&&typeof v==="object"&&!Array.isArray(v))w(v,p.concat(k));else a.push(new FP(...p.concat(k)),v)})})(d,[]);return r.update(...a)}});
  db={doc:p=>wr(fs.doc(p)),collection:p=>({doc:id=>wr(id?fs.collection(p).doc(id):fs.collection(p).doc())})};
@@ -736,18 +834,21 @@ function shrink(file,max){max=max||480;return new Promise((res,rej)=>{const url=
  const tm=setTimeout(()=>{if(!loaded){loaded=true;render()}},10000);
  fs.collection("apps").orderBy("created","desc").onSnapshot(s=>{clearTimeout(tm);loaded=true;apps=s.docs.map(x=>Object.assign({},x.data(),{id:x.id}));render();if(!routed)routed=route()},()=>{clearTimeout(tm);loaded=true;apps=[];render()});
  fs.collection("approved").onSnapshot(s=>{approved={};s.docs.forEach(x=>{approved[x.id]=(x.data()||{}).list||[]});refreshRv()},()=>{});
- fs.collection("dl").onSnapshot(s=>{const m={};s.docs.forEach(x=>{const ap=(x.data()||{}).apps||{};Object.keys(ap).forEach(k=>{m[k]=(m[k]||0)+1;if(x.id===uid)myDl[k]=1})});dlMap=m;render()},()=>{});
+ fs.collection("dl").onSnapshot(s=>{const m={};s.docs.forEach(x=>{const ap=(x.data()||{}).apps||{};Object.keys(ap).forEach(k=>{m[k]=(m[k]||0)+1;if(x.id===uid)myDl[k]=1})});dlMap=m;dlUsers=s.size;render();if($("ds").classList.contains("show"))paintDash()},()=>{});
  let un=[];
  auth.onAuthStateChanged(async u=>{
   un.forEach(f=>f());un=[];
   uid=u?u.uid:null;canW=!!u;isAdmin=false;
   if(u){try{isAdmin=(await fs.doc("admins/"+u.uid).get()).exists}catch(e){}}
-  $("adminOpen").hidden=!isAdmin;$("revOpen").hidden=!isAdmin;$("authBtn").textContent=u?"Sign out":"Sign in";if(u)$("au").classList.remove("show");
+  $("adminOpen").hidden=!isAdmin;$("revOpen").hidden=!isAdmin;$("dashOpen").hidden=!isAdmin;$("authBtn").textContent=u?"Sign out":"Sign in";if(u)$("au").classList.remove("show");
   const rd=(c,set)=>{
    if(isAdmin)un.push(fs.collection(c).onSnapshot(s=>{set(s.docs.map(x=>({uid:x.id,items:(x.data()||{}).items||{}})));refreshRv()},()=>{}));
    else if(u)un.push(fs.doc(c+"/"+u.uid).onSnapshot(d=>{set(d.exists?[{uid:u.uid,items:(d.data()||{}).items||{}}]:[]);refreshRv()},()=>{}));
    else set([])};
   rd("reviews",v=>{revDocs=v});rd("submissions",v=>{subDocs=v});
+  if(isAdmin)un.push(fs.collection("blocked").onSnapshot(s=>{blockDocs=s.docs.map(x=>Object.assign({},x.data(),{uid:x.id}));if($("ds").classList.contains("show"))paintDash()},()=>{}));
+  else if(u)un.push(fs.doc("blocked/"+u.uid).onSnapshot(d=>{meBlocked=d.exists;if(currentId)renderForm()},()=>{}));
+  else meBlocked=false;
   if(isAdmin)un.push(fs.collection("reports").onSnapshot(s=>{repDocs=s.docs.map(x=>({uid:x.id,items:(x.data()||{}).items||{}}));refreshRv()},()=>{}));else repDocs=[];
   render();refreshRv();if(currentId)renderForm();
  });
