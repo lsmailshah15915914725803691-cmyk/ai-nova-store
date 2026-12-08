@@ -369,7 +369,7 @@ body.ready .hd{animation:none}
 </main>
 
 <button class="tt" id="tt">Back to top</button>
-<div class="ft"><div class="g"><div class="cr"><img src="ismailgptx-logo.png" onerror="this.style.display='none'" alt="IsmailGPT X logo"><div><b>AI NOVA STORE</b>An independent store for AI assistants, created by Ismail Shah (IsmailGPT X).</div></div><div><b>Shop</b><a href="#res" data-cat="AI Assistant">AI Assistants</a><a href="#res" data-cat="Voice Assistant">Voice AI</a><a href="#res" data-cat="Coding Assistant">Coding AI</a></div><div><b>Good to know</b>Check the developer and link before installing any app.<a href="#top" data-info="privacy">Privacy</a><a href="#top" data-info="terms">Terms</a><a href="#top" data-info="about">About</a><a href="#top" data-info="contact">Contact</a><a href="#top" data-install>Install app</a></div></div></div>
+<div class="ft"><div class="g"><div class="cr"><img src="ismailgptx-logo.png" onerror="this.style.display='none'" alt="IsmailGPT X logo"><div><b>AI NOVA STORE</b>An independent store for AI assistants, created by Ismail Shah (IsmailGPT X).</div></div><div><b>Shop</b><a href="#res" data-cat="AI Assistant">AI Assistants</a><a href="#res" data-cat="Voice Assistant">Voice AI</a><a href="#res" data-cat="Coding Assistant">Coding AI</a></div><div><b>Good to know</b>Check the developer and link before installing any app.<a href="#top" data-info="privacy">Privacy</a><a href="#top" id="signOutLink" hidden>Sign out</a><a href="#top" data-info="terms">Terms</a><a href="#top" data-info="about">About</a><a href="#top" data-info="contact">Contact</a><a href="#top" data-install>Install app</a></div></div></div>
 <div class="ft2">© <span id="yr"></span> AI NOVA STORE · Discover · Explore · Innovate</div>
 
 <div class="modal" id="dm"><div class="dlg"><button class="x" data-close aria-label="Close">×</button><div id="db"></div></div></div>
@@ -804,6 +804,8 @@ function openInfo(k){
  const wa=String(C.whatsapp||"").replace(/\D/g,"");if(wa.length>=8)cl.push(`<li>WhatsApp: <a href="https://wa.me/${wa}" target="_blank" rel="noopener noreferrer">+${wa}</a></li>`);
  const ch=String(C.whatsappChannel||"");if(/^https:\/\/(whatsapp\.com\/channel\/|chat\.whatsapp\.com\/)[A-Za-z0-9_-]+$/.test(ch))cl.push(`<li>${hi?"WhatsApp चैनल":"WhatsApp channel"}: <a href="${safe(ch)}" target="_blank" rel="noopener noreferrer">${hi?"जुड़ें":"Join"}</a></li>`);
  const ig=String(C.instagram||"").replace(/^@/,"").replace(/[^A-Za-z0-9._]/g,"");if(ig)cl.push(`<li>Instagram: <a href="https://instagram.com/${ig}" target="_blank" rel="noopener noreferrer">@${ig}</a></li>`);
+ const yt=String(C.youtube||"");if(/^https:\/\/(www\.)?youtube\.com\/@[A-Za-z0-9._-]+$/.test(yt))cl.push(`<li>YouTube: <a href="${safe(yt)}" target="_blank" rel="noopener noreferrer">${hi?"चैनल देखें":"Watch channel"}</a></li>`);
+ const tg=String(C.telegram||"");if(/^https:\/\/t\.me\/[A-Za-z0-9_+-]+$/.test(tg))cl.push(`<li>Telegram: <a href="${safe(tg)}" target="_blank" rel="noopener noreferrer">${hi?"जुड़ें":"Join"}</a></li>`);
  const T=hi?{
   about:["हमारे बारे में",`<p>AI NOVA STORE एक स्वतंत्र स्टोर है जहाँ आप Android, Windows, iOS और वेब के लिए AI असिस्टेंट खोज और डाउनलोड कर सकते हैं। हर ऐप स्टोर मालिक या किसी डेवलपर ने जोड़ा है, और लाइव होने से पहले स्टोर मालिक उसे मंज़ूर करता है।</p><p>इस्माइल शाह (IsmailGPT X) द्वारा बनाया गया।</p>`],
   contact:["संपर्क",(cl.length?`<ul>${cl.join("")}</ul>`:`<p>संपर्क की जानकारी जल्द जोड़ी जाएगी।</p>`)+`<p>किसी ऐप में गड़बड़ दिखे तो ऐप खोलकर “इस ऐप की रिपोर्ट करें” दबाएँ।</p>`],
@@ -840,7 +842,7 @@ function shrink(file,max){max=max||480;return new Promise((res,rej)=>{const url=
   un.forEach(f=>f());un=[];
   uid=u?u.uid:null;canW=!!u;isAdmin=false;
   if(u){try{isAdmin=(await fs.doc("admins/"+u.uid).get()).exists}catch(e){}}
-  $("adminOpen").hidden=!isAdmin;$("revOpen").hidden=!isAdmin;$("dashOpen").hidden=!isAdmin;$("authBtn").textContent=u?"Sign out":"Sign in";if(u)$("au").classList.remove("show");
+  $("adminOpen").hidden=!isAdmin;$("revOpen").hidden=!isAdmin;$("dashOpen").hidden=!isAdmin;$("authBtn").textContent="Sign in";$("authBtn").hidden=!!u;{const so=document.getElementById("signOutLink");if(so)so.hidden=!u}if(u)$("au").classList.remove("show");
   const rd=(c,set)=>{
    if(isAdmin)un.push(fs.collection(c).onSnapshot(s=>{set(s.docs.map(x=>({uid:x.id,items:(x.data()||{}).items||{}})));refreshRv()},()=>{}));
    else if(u)un.push(fs.doc(c+"/"+u.uid).onSnapshot(d=>{set(d.exists?[{uid:u.uid,items:(d.data()||{}).items||{}}]:[]);refreshRv()},()=>{}));
@@ -856,6 +858,7 @@ function shrink(file,max){max=max||480;return new Promise((res,rej)=>{const url=
  const say=(t,ok)=>{const m=$("auM");m.className="msg"+(ok?" ok":"");m.textContent=t};
  auth.getRedirectResult().catch(e=>{$("au").classList.add("show");say(em(e))});
  $("authBtn").onclick=async()=>{if(auth.currentUser){await auth.signOut();return}say("");$("au").classList.add("show")};
+ document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.closest("#signOutLink");if(!t)return;e.preventDefault();if(auth.currentUser&&confirm("Sign out of AI NOVA STORE?"))await auth.signOut()});
  $("auG").onclick=async()=>{
   say("Opening Google…",true);const p=new firebase.auth.GoogleAuthProvider();
   try{await auth.signInWithPopup(p)}catch(e){
