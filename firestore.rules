@@ -12,6 +12,10 @@ service cloud.firestore {
         exists(/databases/$(database)/documents/blocked/$(request.auth.uid));
     }
     function isMe(uid) { return signedIn() && request.auth.uid == uid; }
+    function isDev(uid) {
+      return exists(/databases/$(database)/documents/developers/$(uid)) &&
+        get(/databases/$(database)/documents/developers/$(uid)).data.status == 'approved';
+    }
     function canWriteOwn(uid) { return isAdmin() || (isMe(uid) && !isBlocked()); }
 
     // Admin list: you add yourself by hand in the console. Nobody can write from the site.
@@ -71,7 +75,34 @@ service cloud.firestore {
     // Submitted apps: private to the author and the admin until approved. Blocked users cannot write.
     match /submissions/{uid} {
       allow read: if isMe(uid) || isAdmin();
-      allow write: if canWriteOwn(uid);
+      allow write: if isAdmin() || (isMe(uid) && !isBlocked() && isDev(uid));
+    }
+
+    // Developer accounts: a user creates their own (always "pending"); only the admin can approve/reject.
+    // Feedback: one message per user (latest overwrites). Only the author and the admin can read it.
+    match /feedback/{uid} {
+      allow read: if isMe(uid) || isAdmin();
+      allow create, update: if isAdmin() || (isMe(uid) && !isBlocked()
+        && request.resource.data.keys().hasOnly(['text','ts'])
+        && request.resource.data.text is string
+        && request.resource.data.text.size() >= 3 && request.resource.data.text.size() <= 500);
+      allow delete: if isAdmin();
+    }
+
+    match /developers/{uid} {
+      allow read: if isMe(uid) || isAdmin();
+      allow create: if isMe(uid) && !isBlocked()
+        && request.resource.data.keys().hasOnly(['name','link','agreed','status','ts'])
+        && request.resource.data.status == 'pending'
+        && request.resource.data.agreed == true
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 40;
+      allow update: if isAdmin() || (isMe(uid) && !isBlocked()
+        && request.resource.data.status == resource.data.status
+        && request.resource.data.keys().hasOnly(['name','link','agreed','status','ts'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 40);
+      allow delete: if isAdmin();
     }
   }
 }

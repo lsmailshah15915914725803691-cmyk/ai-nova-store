@@ -402,12 +402,32 @@ body.ready .hd{animation:none}
 .rst{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:600;background:var(--soft)}
 .rst.ok{background:#12372A;color:#5FE3A1}.rst.wait{background:#3A3115;color:#F5C451}.rst.no{background:var(--soft);color:var(--muted)}
 .saf .fc{cursor:default;padding:3px 10px;font-size:12.5px;display:inline-block;margin:2px}
+/* ===== v15 ===== */
+.yt{display:grid;place-items:center;width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:#000 center/cover no-repeat;cursor:pointer;margin-top:8px}
+.yt span{width:60px;height:60px;border-radius:50%;background:#000a;color:#fff;font-size:26px;display:grid;place-items:center;padding-left:4px}
+/* ===== v16 ===== */
+.mf{margin-top:6px;padding:12px;border:1px dashed var(--line);border-radius:14px}
+.mfb{display:block;text-align:center;padding:11px 14px;border-radius:999px;background:var(--g1,#01875F);color:#fff!important;font-weight:700;text-decoration:none}
+.mf ol{margin:10px 0 8px 18px;padding:0;font-size:13.5px}.mf li{margin:3px 0}
+/* ===== v17 ===== */
+.accr{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:13px 12px;margin:6px 0;border:1px solid var(--line);border-radius:14px;background:transparent;color:var(--ink);cursor:pointer;font:inherit}
+.accr .ai{font-size:22px;width:30px;text-align:center}.accr b{display:block;font-size:15px}.accr small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.accr.danger b{color:#FF7B7B}
+.hlp{margin:10px 0;border:1px solid var(--line);border-radius:14px;padding:10px 12px}.hlp summary{cursor:pointer;font-weight:600}.hlp ol{margin:8px 0 0 18px;padding:0;font-size:13.5px}.hlp li{margin:5px 0}
+.accl{display:flex;gap:14px;flex-wrap:wrap;margin:12px 4px}.accl a{color:var(--link)}
+/* ===== v18 ===== */
+#hintBar{display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 12px;background:#10204A;color:#DDE6FF;font-size:13.5px;text-align:center;border-bottom:1px solid var(--line)}
+#hintBar[hidden]{display:none}#hintBar button{border:0;border-radius:999px;padding:5px 12px;background:var(--g1);color:#fff;font-weight:600;cursor:pointer;white-space:nowrap}
+/* ===== v20 ===== */
+.lkr{display:flex;gap:6px;margin:6px 0}.lkr input{flex:1;min-width:0}.lkr button{padding:0 12px}
+#ytHome{margin-top:16px}
 </style>
 </head>
 <body>
 <div class="splash" id="splash" aria-hidden="true"><div class="sp-in"><div class="ring"></div><img src="nova-logo.png" onerror="this.onerror=null;this.src=NOVA_LOGO" alt=""><b>AI NOVA STORE</b><span>Discover the future of AI apps</span></div></div>
+<div id="hintBar" hidden><span>👤 <b>Menu</b> mein sab kuch hai: Sign in, apna app dalna, Install app, Help.</span><button id="hintX" type="button">Got it</button></div>
 <div id="annBar" hidden><span id="annT"></span><button id="annX" aria-label="Close">×</button></div>
-<header class="hd"><div class="in"><div class="r1"><a class="logo" href="#top"><img class="lg" src="nova-logo.png" onerror="this.onerror=null;this.src=NOVA_LOGO" alt="">ai nova<b>.store</b></a><div class="acts"><button class="hb" id="adminOpen" hidden aria-label="Upload app">+<span class="hide-s"> Upload</span></button><button class="hb" id="langBtn" aria-label="Language">हिं</button><button class="hb" id="authBtn">Sign in</button><button class="hb" id="subOpen" hidden aria-label="Submit your AI">＋<span class="hide-s"> Submit your AI</span></button><button class="hb" id="dashOpen" hidden aria-label="Dashboard">📊</button><button class="hb" id="revOpen" hidden>📝<span class="hide-s"> Reviews</span> <span class="cnt" id="rvn">0</span></button><button class="hb" id="cartBtn" aria-label="Cart" hidden>🛒<span class="hide-s"> Cart</span> <span class="cnt" id="cn">0</span></button></div></div><form class="sb" id="sf" role="search"><select id="sCat" aria-label="Category"><option value="All">All</option><option value="AI Assistant">AI</option><option value="Voice Assistant">Voice</option><option value="Coding Assistant">Coding</option><option value="Creative Assistant">Creative</option></select><input id="q" type="search" placeholder="Search AI assistants" aria-label="Search"><button type="submit" aria-label="Search">⌕</button></form></div>
+<header class="hd"><div class="in"><div class="r1"><a class="logo" href="#top"><img class="lg" src="nova-logo.png" onerror="this.onerror=null;this.src=NOVA_LOGO" alt="">ai nova<b>.store</b></a><div class="acts"><button class="hb" id="adminOpen" hidden aria-label="Upload app">+<span class="hide-s"> Upload</span></button><button class="hb" id="langBtn" aria-label="Language">हिं</button><button class="hb" id="authBtn">Sign in</button><button class="hb" id="accOpen" aria-label="Menu and account">👤<span class="hide-s"> Menu</span></button><button class="hb" id="subOpen" hidden aria-label="Submit your AI">＋<span class="hide-s"> Submit your AI</span></button><button class="hb" id="dashOpen" hidden aria-label="Dashboard">📊</button><button class="hb" id="revOpen" hidden>📝<span class="hide-s"> Reviews</span> <span class="cnt" id="rvn">0</span></button><button class="hb" id="cartBtn" aria-label="Cart" hidden>🛒<span class="hide-s"> Cart</span> <span class="cnt" id="cn">0</span></button></div></div><form class="sb" id="sf" role="search"><select id="sCat" aria-label="Category"><option value="All">All</option><option value="AI Assistant">AI</option><option value="Voice Assistant">Voice</option><option value="Coding Assistant">Coding</option><option value="Creative Assistant">Creative</option></select><input id="q" type="search" placeholder="Search AI assistants" aria-label="Search"><button type="button" id="micBtn" aria-label="Voice search" hidden style="background:transparent;border:0;color:inherit;font-size:18px;padding:0 10px;cursor:pointer">🎤</button><button type="submit" aria-label="Search">⌕</button></form></div>
 <div class="fl" id="fl" role="group" aria-label="Filters"><button class="fc" data-fo="Android">Android</button><button class="fc" data-fo="Windows">Windows</button><button class="fc" data-fo="iOS">iOS</button><button class="fc" data-fo="Web">Web</button><span class="fs"></span><button class="fc" data-fw>♡ Wishlist</button><button class="fc" data-fv>✓ Verified</button><button class="fc" data-f4>4★ &amp; up</button><button class="fc" data-fclear hidden>✕ Clear</button></div>
 <div class="fl" id="dynRow" hidden aria-label="Tags and languages"></div>
 <nav class="sub" id="sub"><button data-cat="All" class="on">☰ All</button><button data-cat="AI Assistant">AI Assistants</button><button data-cat="Voice Assistant">Voice AI</button><button data-cat="Coding Assistant">Coding AI</button><button data-cat="Creative Assistant">Creative AI</button></nav></header>
@@ -417,6 +437,7 @@ body.ready .hd{animation:none}
 <main class="w">
   <div class="cats" id="cats"></div>
   <div class="nb" id="newBar" hidden><span id="nbt"></span><button class="fc on" data-newsince>View</button></div>
+  <div class="bx" id="ytHome" hidden></div>
   <div class="bx" id="watchBar" hidden></div>
   <div id="pbRows"></div>
   <div class="bx" id="trBox" hidden><h2>Trending now</h2><div class="hs" id="trRow"></div></div>
@@ -446,6 +467,7 @@ body.ready .hd{animation:none}
 <div class="modal" id="sm"><div class="dlg sm"><button class="x" data-close aria-label="Close">×</button><h2 style="margin:0 0 6px">Your AI apps</h2>
 <p class="note">Add your own AI to the store. It goes live only after the store owner approves it. Until then only you and the store owner can see it. Nobody else can edit or remove your app.</p>
 <p class="note" id="subNote" hidden style="margin-top:10px">Please sign in (top right) to submit an app.</p>
+<button class="b2" id="devBtn" type="button" hidden style="width:100%;margin:12px 0">Create developer account</button>
 <button class="b2" id="subNew" data-subnew style="width:100%;margin:12px 0">＋ Add your AI</button><div id="sml"></div></div></div>
 <div class="modal" id="pv"><div class="dlg sm"><button class="x" data-close aria-label="Close">×</button><h2 style="margin:0 0 8px">Privacy</h2>
 <div class="desc" style="font-size:14px">• You sign in with Google or email. Your email is only used for sign-in and is never shown to other users. We do not collect your phone number or location.
@@ -459,6 +481,14 @@ body.ready .hd{animation:none}
 <div id="admTools"><h3 class="dsec">Announcement banner</h3>
 <input id="anT" maxlength="140" placeholder="Naya app aa gaya! 🎉" style="width:100%"><input id="anL" maxlength="300" placeholder="Link (optional, https://…)" style="width:100%;margin-top:6px">
 <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button class="b3" id="anSave" type="button">Show banner</button><button class="b3" id="anOff" type="button">Hide banner</button></div>
+<h3 class="dsec">YouTube &amp; social links</h3>
+<p class="note" style="margin:0 0 6px">Jo box khaali rakhoge ya ✕ dabaoge wo link site se hat jayega. Bharoge to lag jayega. File badalne ki zarurat nahi.</p>
+<div class="lkr"><input id="lkY" placeholder="YouTube channel: https://youtube.com/@naam"><button class="b3" type="button" data-lkx="youtube" aria-label="Remove">✕</button></div>
+<div class="lkr"><input id="lkV" placeholder="YouTube video (home par chalega): https://youtu.be/…"><button class="b3" type="button" data-lkx="video" aria-label="Remove">✕</button></div>
+<div class="lkr"><input id="lkT" placeholder="Telegram: https://t.me/…"><button class="b3" type="button" data-lkx="telegram" aria-label="Remove">✕</button></div>
+<div class="lkr"><input id="lkI" placeholder="Instagram username: ismailgpt_x"><button class="b3" type="button" data-lkx="instagram" aria-label="Remove">✕</button></div>
+<div class="lkr"><input id="lkW" placeholder="WhatsApp channel: https://whatsapp.com/channel/…"><button class="b3" type="button" data-lkx="whatsappChannel" aria-label="Remove">✕</button></div>
+<button class="b3" id="lkSave" type="button" style="margin-top:6px">Save links</button>
 <h3 class="dsec">Coupon codes</h3><textarea id="cpT" rows="4" maxlength="600" placeholder="NOVA20 20%&#10;FLAT50 ₹50" style="width:100%"></textarea>
 <p class="note" style="margin:4px 0">Har line mein: CODE aur 20% (percent) ya ₹50 (flat). Codes site ke data mein public padhne layak hote hain, isliye bade/secret discount ke liye mat use karo.</p>
 <button class="b3" id="cpSave" type="button">Save coupons</button><span id="admMsg" class="note" style="margin-left:8px"></span>
@@ -482,7 +512,11 @@ body.ready .hd{animation:none}
 <div class="field"><label for="fDv">Developer name (shown publicly, optional)</label><input id="fDv" maxlength="40"></div>
 <div class="field"><label for="fS">Short description *</label><input id="fS" required maxlength="110"></div>
 <div class="field"><label for="fD">Full description</label><textarea id="fD" maxlength="1500"></textarea></div>
-<div class="field"><label for="fL">Download or app link</label><input id="fL" type="url" placeholder="https://..."></div>
+<div class="field"><label for="fL">APK / download link</label><input id="fL" type="url" placeholder="https://www.mediafire.com/file/…"><div class="mf"><a class="mfb" href="https://app.mediafire.com/folder/myfiles" target="_blank" rel="noopener noreferrer">📤 MediaFire kholo aur apna APK upload karo</a>
+<ol><li>Upar ke button se MediaFire kholo (login karo; account nahi hai to mediafire.com par free banao).</li><li>Apna <b>APK upload</b> karo.</li><li>Upload hone ke baad file ke <b>Share / Copy link</b> par dabao.</li><li>Wo link neeche box mein <b>paste</b> karo.</li></ol>
+<span class="note">Har koi apne MediaFire account mein apna APK rakhta hai. Doosre ka folder link mat daalo: file ka share link hi daalo. Aapka app store owner ki manzoori ke baad dikhega.</span></div></div>
+<div class="field"><label for="fYt">YouTube video link (optional)</label><input id="fYt" type="url" maxlength="300" placeholder="https://youtu.be/… ya youtube.com/watch?v=…"></div>
+<div class="field"><label for="fYc">YouTube channel link (optional)</label><input id="fYc" type="url" maxlength="300" placeholder="https://youtube.com/@channel"></div>
 <div class="field" id="fldIu" hidden><label for="fIu">Icon image link (https, optional)</label><input id="fIu" type="url" placeholder="https://..."></div>
 <div class="field" id="fldI"><label for="fI">App icon (image)</label><input id="fI" type="file" accept="image/*"><div class="prev" id="ip"></div></div>
 <div class="field" id="fldSu" hidden><label for="fSu">Screenshot links, one per line (up to 5, optional)</label><textarea id="fSu"></textarea></div>
@@ -505,7 +539,7 @@ let fPrice="",fPlat=new Set(),f4=false,uid=null,canW=null,approved={},revDocs=[]
 let dlMap={},myDl={},userMode=false,subEditing=null,subDocs=[];
 const cs=(v,n)=>String(v==null?"":v).slice(0,n);
 const mySubs=()=>{const r=subDocs.find(x=>x.uid===uid);return r&&r.items?r.items:{}};
-const cleanSub=it=>({name:cs(it.name,45).trim()||"Untitled",category:CATS.includes(it.category)?it.category:"AI Assistant",platform:["Android","Windows","iOS","Web"].includes(it.platform)?it.platform:"Android",price:0,mrp:0,version:cs(it.version,20),short:cs(it.short,110),desc:cs(it.desc,1500),link:okLink(it.link)?cs(it.link,500):"",icon:typeof it.icon==="string"&&it.icon.startsWith("https://")?cs(it.icon,500):"",shots:(Array.isArray(it.shots)?it.shots:[]).filter(x=>typeof x==="string"&&x.startsWith("https://")).slice(0,5).map(x=>cs(x,500)),dev:cs(it.dev,40),news:cs(it.news,200),size:cs(it.size,12),tags:lst(it.tags),langs:lst(it.langs),perms:lst(it.perms),age:["Everyone","12+","16+","18+"].includes(it.age)?it.age:""});
+const cleanSub=it=>({name:cs(it.name,45).trim()||"Untitled",category:CATS.includes(it.category)?it.category:"AI Assistant",platform:["Android","Windows","iOS","Web"].includes(it.platform)?it.platform:"Android",price:0,mrp:0,version:cs(it.version,20),short:cs(it.short,110),desc:cs(it.desc,1500),link:okLink(it.link)?cs(it.link,500):"",icon:typeof it.icon==="string"&&it.icon.startsWith("https://")?cs(it.icon,500):"",shots:(Array.isArray(it.shots)?it.shots:[]).filter(x=>typeof x==="string"&&x.startsWith("https://")).slice(0,5).map(x=>cs(x,500)),dev:cs(it.dev,40),news:cs(it.news,200),yt:ytInfo(it.yt)?cs(it.yt,300):"",ytc:(ytInfo(it.ytc)||{}).t==="c"?cs(it.ytc,300):"",log:(Array.isArray(it.log)?it.log:[]).slice(0,10).map(x=>({v:cs(x&&x.v,20),n:cs(x&&x.n,200),ts:num(x&&x.ts)})),size:cs(it.size,12),tags:lst(it.tags),langs:lst(it.langs),perms:lst(it.perms),age:["Everyone","12+","16+","18+"].includes(it.age)?it.age:""});
 function pendingSubs(){if(!isAdmin)return[];const o=[];subDocs.forEach(r=>Object.keys(r.items||{}).forEach(k=>{const it=r.items[k];if(it&&it.status==="pending")o.push(Object.assign({},it,{uid:r.uid,id:k}))}));return o.sort((a,b)=>num(b.ts)-num(a.ts))}
 const dlTotal=a=>Math.round(num(a.downloads))+(dlMap[a.id]||0);
 const fmtN=n=>{const f=(v,u)=>(Math.round(v*10)/10).toString().replace(/\.0$/,"")+u;return n<1000?String(n):n<999950?f(n/1000,"K"):f(n/1000000,"M")};
@@ -575,6 +609,53 @@ let myRep={};
 function paintMyRep(){const l=$("mrpL");if(!l)return;const ids=Object.keys(myRep).sort((a,b)=>num(myRep[b].ts)-num(myRep[a].ts));
  const st=x=>x.status==="actioned"?["✔ App removed by the store","ok"]:x.status==="dismissed"?["No action needed","no"]:["⏳ Under review","wait"];
  l.innerHTML=ids.length?ids.map(id=>{const x=myRep[id],t=st(x);return `<div class="rvw"><b>${safe(x.app||"App")}</b> <span class="mt">${safe(fdate(x.ts))}</span><div class="note">Reason: ${safe(x.reason||"—")}</div><div><span class="rst ${t[1]}">${t[0]}</span>${x.done?` <span class="mt">${safe(fdate(x.done))}</span>`:""}</div></div>`}).join(""):'<p class="empty">You have not reported any app.</p>'}
+function ytInfo(u){u=String(u||"").trim();let x;try{x=new URL(u)}catch(e){return null}
+ if(x.protocol!=="https:")return null;const h=x.hostname.replace(/^(www\.|m\.)/,""),id=/^[A-Za-z0-9_-]{11}$/;
+ if(h==="youtu.be"){const v=x.pathname.slice(1).split("/")[0];return id.test(v)?{t:"v",id:v}:null}
+ if(h==="youtube.com"){const p=x.pathname.split("/").filter(Boolean);
+  if(p[0]==="watch"){const v=x.searchParams.get("v")||"";return id.test(v)?{t:"v",id:v}:null}
+  if(["shorts","embed","live"].includes(p[0])&&id.test(p[1]||""))return{t:"v",id:p[1]};
+  if(p[0]&&p[0].startsWith("@")&&/^@[A-Za-z0-9._-]{2,60}$/.test(p[0]))return{t:"c"};
+  if(["channel","c","user"].includes(p[0])&&/^[A-Za-z0-9._-]{2,60}$/.test(p[1]||""))return{t:"c"}}
+ return null}
+function logBlock(a){const l=(a.log||[]).filter(x=>x&&x.v).slice(0,5);if(!l.length)return"";
+ return `<div class="wn"><b>Version history</b>${l.map(x=>`<p class="desc" style="margin:6px 0 0"><b>v${safe(x.v)}</b> <span class="mt">${safe(fdate(x.ts))}</span>${x.n?`<br>${safe(x.n)}`:""}</p>`).join("")}</div>`}
+function ytBlock(a){const y=ytInfo(a.yt),yc=ytInfo(a.ytc);let out="";
+ if(y&&y.t==="v")out+=`<div class="wn"><b>Video</b><div class="yt" data-ytplay="${safe(y.id)}" role="button" tabindex="0" aria-label="Play video" style="background-image:url(https://i.ytimg.com/vi/${safe(y.id)}/hqdefault.jpg)"><span>▶</span></div><p class="note" style="margin:6px 0 0"><a class="l" href="${safe(a.yt)}" target="_blank" rel="noopener noreferrer">Open on YouTube</a></p></div>`;
+ const ch=(yc&&yc.t==="c")?a.ytc:(y&&y.t==="c"?a.yt:"");
+ if(ch)out+=`<div class="wn"><b>YouTube channel</b><p class="desc"><a class="b3" style="display:inline-block;text-decoration:none" href="${safe(ch)}" target="_blank" rel="noopener noreferrer">▶ Visit channel</a></p></div>`;
+ return out}
+let devDocs=[],myDev=null,fbDocs=[],updId=null,siteLinks={};
+function contactNow(){const C=Object.assign({},window.NOVA_CONTACT||{});Object.keys(siteLinks||{}).forEach(k=>{C[k]=siteLinks[k]});return C}
+function paintYtHome(filtering){const b=$("ytHome");if(!b)return;const C=contactNow(),v=ytInfo(C.video),c=ytInfo(C.youtube),sv=!!v&&v.t==="v",sc=!!c&&c.t==="c";
+ b.hidden=filtering||!(sv||sc);if(b.hidden){b.innerHTML="";return}
+ b.innerHTML=`<h2>▶ Watch on YouTube</h2>${sv?`<div class="yt" data-ytplay="${safe(v.id)}" role="button" tabindex="0" aria-label="Play video" style="background-image:url(https://i.ytimg.com/vi/${safe(v.id)}/hqdefault.jpg)"><span>▶</span></div>`:""}${sc?`<p style="margin:10px 0 0"><a class="b3" style="display:inline-block;text-decoration:none" href="${safe(C.youtube)}" target="_blank" rel="noopener noreferrer">▶ Visit our YouTube channel</a></p>`:""}`}
+function followHtml(){const C=contactNow(),o=[];
+ const ok=(u,re)=>typeof u==="string"&&re.test(u);
+ if((ytInfo(C.youtube)||{}).t==="c")o.push(["▶ YouTube channel",C.youtube]);
+ if((ytInfo(C.video)||{}).t==="v")o.push(["🎬 Latest video",C.video]);
+ if(ok(C.telegram,/^https:\/\/t\.me\/[A-Za-z0-9_+-]+$/))o.push(["✈ Telegram",C.telegram]);
+ const ig=String(C.instagram||"").replace(/^@/,"").replace(/[^A-Za-z0-9._]/g,"");if(ig)o.push(["📷 Instagram","https://instagram.com/"+ig]);
+ if(ok(C.whatsappChannel,/^https:\/\/(whatsapp\.com\/channel\/|chat\.whatsapp\.com\/)[A-Za-z0-9_-]+$/))o.push(["💬 WhatsApp channel",C.whatsappChannel]);
+ return o.length?`<h3 class="dsec" style="margin:14px 0 4px">Follow us</h3><div class="accl" style="margin-top:4px">${o.map(x=>`<a href="${safe(x[1])}" target="_blank" rel="noopener noreferrer">${x[0]}</a>`).join("")}</div>`:""}
+const pendingFb=()=>isAdmin?fbDocs.slice().sort((a,b)=>num(b.ts)-num(a.ts)):[];
+const devOk=()=>isAdmin||(!!myDev&&myDev.status==="approved");
+const pendingDevs=()=>isAdmin?devDocs.filter(d=>d.status==="pending").sort((a,b)=>num(b.ts)-num(a.ts)):[];
+function paintAcc(){const u=!!uid,ds=isAdmin?"Admin":myDev?(myDev.status==="approved"?"✔ Approved":myDev.status==="rejected"?"Not approved":"⏳ Waiting"):"Not created";
+ const row=(k,i,t,sub,cls)=>`<button class="accr${cls?" "+cls:""}" data-acc="${k}"><span class="ai">${i}</span><span><b>${t}</b>${sub?`<small>${sub}</small>`:""}</span></button>`;
+ $("accB").innerHTML=`<p class="note" style="margin:0 0 8px">${u?"Signed in":"You are not signed in."}</p>
+ ${u?"":row("signin","🔑","Sign in / Create account","Google ya email se")}
+ ${u?row("saved","❤️","Saved apps","Jo apps aapne save kiye"):""}
+ ${row("dev","📤","Add your AI (Developer)",u?"Developer account: "+ds:"Pehle sign in karo")}
+ ${u?row("reports","🚩","My reports","Aapki report par kya hua"):""}
+ ${row("install","📲","Install this store as an app","Home screen par icon")}
+ ${row("lang","🌐","Language","English / हिंदी")}
+ ${row("share","📣","Share this store","Dosto ko bhejo")}
+ ${u?row("feedback","💬","Send feedback / idea","Store owner ko batao"):""}
+ <details class="hlp"><summary>❓ How to use this store</summary><ol><li><b>App dhundho:</b> upar search karo ya Category / Free / Android chips dabao.</li><li><b>Download:</b> app dabao → <b>Download</b> button.</li><li><b>Save, review, report:</b> sign in karo. App page par ♡ Save, ★ review aur Report this app milta hai.</li><li><b>Apna app dalna:</b> Developer account banao → manzoori ke baad “Add your AI” → MediaFire par APK daalo → link paste karo.</li><li><b>Sign out:</b> is Menu mein sabse neeche.</li></ol></details>
+ ${followHtml()}
+ <div class="accl"><a href="#top" data-info="about">About</a><a href="#top" data-info="contact">Contact</a><a href="#top" data-info="privacy">Privacy</a><a href="#top" data-info="terms">Terms</a></div>
+ ${u?row("signout","⎋","Sign out","Pakka poochega","danger"):""}`}
 let rawApps=[],dlDays={},annDoc=null,cpText="",cpApplied=null;
 const toLoc=t=>{t=num(t);if(!t)return"";const d=new Date(t-new Date(t).getTimezoneOffset()*60000);return d.toISOString().slice(0,16)};
 const isLive=a=>isAdmin||!(num(a.publishAt)>Date.now());
@@ -627,7 +708,7 @@ function render(){
  const trend=apps.filter(a=>dlTotal(a)>0).sort((a,b)=>dlTotal(b)-dlTotal(a)).slice(0,8);$("trBox").hidden=filtering||trend.length<3;$("trRow").innerHTML=trend.map(card).join("");
  {const nn=prevVisit?apps.filter(a=>num(a.created)>prevVisit).length:0;$("newBar").hidden=filtering||nn===0;$("nbt").textContent=nn+" new "+(nn===1?"app":"apps")+" since your last visit"}
  $("newBox").hidden=filtering||apps.length<6;$("newRow").innerHTML=apps.slice(0,8).map(card).join("");
- paintRows(filtering);paintDyn();paintWatch();paintSug();paintCmpBar();
+ paintRows(filtering);paintYtHome(filtering);paintDyn();paintWatch();paintSug();paintCmpBar();
  const q=query.toLowerCase();
  let l=apps.filter(a=>(cat==="All"||(cat==="__deals"?(a.featured||num(a.mrp)>num(a.price)):a.category===cat))&&[a.name,a.category,a.short,a.desc,a.dev,(a.tags||[]).join(" "),(a.langs||[]).join(" ")].join(" ").toLowerCase().includes(q)&&passF(a));
  if(sort==="lo")l.sort((a,b)=>num(a.price)-num(b.price));else if(sort==="hi")l.sort((a,b)=>num(b.price)-num(a.price));else if(sort==="rate")l.sort((a,b)=>num(b.rating)-num(a.rating));else if(sort==="dl")l.sort((a,b)=>dlTotal(b)-dlTotal(a));
@@ -641,13 +722,13 @@ function openD(id){
  const sh=(a.shots||[]).filter(okImg).map((u,i)=>`<img src="${safe(u)}" data-shot="${i}" tabindex="0" role="button" alt="Screenshot ${i+1} of ${safe(a.name)}">`).join("");
  const date=a.created?new Date(a.created).toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"}):"—";
  const pdHead=`<div class="pd"><div><div class="big">${ico(a)}</div></div>
- <div><h2>${safe(a.name)}</h2>${a.verified?'<div class="vf2">✓ Verified by AI NOVA</div>':""}<div>${rate(a)||'<span class="note" style="padding:2px 8px">No ratings yet</span>'}</div><div class="pstats"><div><b>${num(a.rating)?num(a.rating).toFixed(1)+" ★":"New"}</b><span>${num(a.ratings)?fmtN(num(a.ratings))+" ratings":"No ratings"}</span></div><div><b>${dlTotal(a)>0?fmtN(dlTotal(a))+"+":"—"}</b><span>Downloads</span></div><div><b>${safe(a.platform||"—")}</b><span>Platform</span></div><div><b>${safe(a.size||a.version||"—")}</b><span>${a.size?"Size":"Version"}</span></div></div>${((a.tags||[]).length||(a.langs||[]).length)?`<div class="tgs">${(a.tags||[]).map(x=>`<button class="fc" data-ftag="${safe(x)}">#${safe(x)}</button>`).join("")}${(a.langs||[]).map(x=>`<button class="fc" data-flang="${safe(x)}">🌐 ${safe(x)}</button>`).join("")}</div>`:""}<hr><div class="pp">${priceHtml(a)}</div><dl class="info"><dt>Category</dt><dd>${safe(a.category)}</dd><dt>Platform</dt><dd>${safe(a.platform||"—")}</dd>${dlTotal(a)>0?`<dt>Downloads</dt><dd>${fmtN(dlTotal(a))}</dd>`:""}${a.dev?`<dt>Developer</dt><dd><button class="l" data-dev="${safe(a.dev)}">${safe(a.dev)}</button></dd>`:""}<dt>Version</dt><dd>${safe(a.version||"Not specified")}</dd><dt>Added</dt><dd>${safe(date)}</dd></dl><hr><b>About this app</b><p class="desc rm" id="dsc">${safe(a.desc||a.short)}</p>${(a.desc||"").length>260?'<button class="l" data-more="dsc">Read more</button>':""}${(a.perms||[]).length||a.age?`<div class="wn saf"><b>App safety</b><p class="desc">${a.age?`Age rating: <b>${safe(a.age)}</b><br>`:""}${(a.perms||[]).length?`Permissions it asks for: ${(a.perms||[]).map(x=>`<span class="fc">${safe(x)}</span>`).join(" ")}`:"Permissions: not listed by the developer."}</p><p class="note">Check these before you install. The store owner cannot guarantee that this list is complete.</p></div>`:""}${a.news?`<div class="wn"><b>What’s new</b><p class="desc">${safe(a.news)}</p></div>`:""}${sh?`<div class="shots">${sh}</div>`:""}</div>`;
+ <div><h2>${safe(a.name)}</h2>${a.verified?'<div class="vf2">✓ Verified by AI NOVA</div>':""}<div>${rate(a)||'<span class="note" style="padding:2px 8px">No ratings yet</span>'}</div><div class="pstats"><div><b>${num(a.rating)?num(a.rating).toFixed(1)+" ★":"New"}</b><span>${num(a.ratings)?fmtN(num(a.ratings))+" ratings":"No ratings"}</span></div><div><b>${dlTotal(a)>0?fmtN(dlTotal(a))+"+":"—"}</b><span>Downloads</span></div><div><b>${safe(a.platform||"—")}</b><span>Platform</span></div><div><b>${safe(a.size||a.version||"—")}</b><span>${a.size?"Size":"Version"}</span></div></div>${((a.tags||[]).length||(a.langs||[]).length)?`<div class="tgs">${(a.tags||[]).map(x=>`<button class="fc" data-ftag="${safe(x)}">#${safe(x)}</button>`).join("")}${(a.langs||[]).map(x=>`<button class="fc" data-flang="${safe(x)}">🌐 ${safe(x)}</button>`).join("")}</div>`:""}<hr><div class="pp">${priceHtml(a)}</div><dl class="info"><dt>Category</dt><dd>${safe(a.category)}</dd><dt>Platform</dt><dd>${safe(a.platform||"—")}</dd>${dlTotal(a)>0?`<dt>Downloads</dt><dd>${fmtN(dlTotal(a))}</dd>`:""}${a.dev?`<dt>Developer</dt><dd><button class="l" data-dev="${safe(a.dev)}">${safe(a.dev)}</button></dd>`:""}<dt>Version</dt><dd>${safe(a.version||"Not specified")}</dd><dt>Added</dt><dd>${safe(date)}</dd></dl><hr><b>About this app</b><p class="desc rm" id="dsc">${safe(a.desc||a.short)}</p>${(a.desc||"").length>260?'<button class="l" data-more="dsc">Read more</button>':""}${(a.perms||[]).length||a.age?`<div class="wn saf"><b>App safety</b><p class="desc">${a.age?`Age rating: <b>${safe(a.age)}</b><br>`:""}${(a.perms||[]).length?`Permissions it asks for: ${(a.perms||[]).map(x=>`<span class="fc">${safe(x)}</span>`).join(" ")}`:"Permissions: not listed by the developer."}</p><p class="note">Check these before you install. The store owner cannot guarantee that this list is complete.</p></div>`:""}${ytBlock(a)}${logBlock(a)}${a.news?`<div class="wn"><b>What’s new</b><p class="desc">${safe(a.news)}</p></div>`:""}${sh?`<div class="shots">${sh}</div>`:""}</div>`;
  const paid=num(a.price)>0,tk=toks[a.id]||"",wa="https://wa.me/?text="+encodeURIComponent(a.name+" – "+location.href.split("#")[0]+"#"+tk);
  const main=paid?(okLink(a.link)?`<a class="b2" data-track="${safe(a.id)}" href="${safe(a.link)}" target="_blank" rel="noopener noreferrer">Buy now</a>`:`<button class="b2" disabled>Link coming soon</button>`)+`<button class="b1" data-add="${safe(a.id)}">Add to cart</button>`:(okLink(a.link)?`<a class="b2" data-track="${safe(a.id)}" href="${safe(a.link)}" target="_blank" rel="noopener noreferrer">Download</a>`:`<button class="b2" disabled>Link coming soon</button>`);
  $("db").innerHTML=pdHead+` <div class="buy"><div class="pp">${priceHtml(a)}</div><div style="color:#067D62">Instant download</div>
  ${main}
  <div class="shr"><button class="b3 wb${wish.includes(a.id)?" on":""}" data-wish="${safe(a.id)}">${wish.includes(a.id)?"♥ Saved":"♡ Save for later"}</button><button class="b3" data-copy="${safe(a.id)}">Copy link</button><button class="b3" data-nshare="${safe(a.id)}" id="nsh" hidden>Share…</button><button class="b3" data-watch="${safe(a.id)}">${watch[a.id]!==undefined?"🔔 Following":"🔕 Notify me"}</button><button class="b3" data-cmp="${safe(a.id)}">${cmp.includes(a.id)?"✓ In compare":"⇄ Compare"}</button><a class="b3" href="${safe(wa)}" target="_blank" rel="noopener noreferrer">Share on WhatsApp</a><input class="lnk" id="lnk" readonly hidden aria-label="Link to this app"><button class="rep" data-rep="${safe(a.id)}">Report this app</button></div>
- ${isAdmin?`<button class="b3" data-edit="${safe(a.id)}">Edit listing</button><button class="dng" data-del="${safe(a.id)}">Delete</button>`:""}</div></div>
+ ${isAdmin?`<button class="b3" data-edit="${safe(a.id)}">Edit listing</button>${(a.yt||a.ytc)?`<button class="dng" data-ytrm="${safe(a.id)}">🗑 Remove YouTube link(s)</button>`:""}<button class="dng" data-del="${safe(a.id)}">Delete</button>`:""}</div></div>
  <div class="rvs"><h3>Customer reviews</h3><div id="rvSum"></div><div id="rvList"></div><div id="rvMine"></div><div id="rvForm"></div></div>${simHtml(a)}`;
  $("dm").classList.add("show");
  novaLog("view_item",{item_id:a.id,item_name:a.name});pushRecent(a.id);if(watch[a.id]!==undefined){watch[a.id]=sigOf(a);saveWatch()}{const n=document.getElementById("nsh");if(n&&navigator.share)n.hidden=false}currentId=a.id;{const dg=$("dm").querySelector(".dlg");if(dg)dg.scrollTop=0}paintRv();renderForm();if(tk&&location.hash!=="#"+tk)location.hash=tk;
@@ -655,40 +736,44 @@ function openD(id){
 
 
 function setMode(u){userMode=u;["rowR","fldDl","fldI","fldSh","fldF","fldV","noteA"].forEach(i=>$(i).hidden=u);["fldIu","fldSu","noteU"].forEach(i=>$(i).hidden=!u);$("sv").textContent=u?"Submit for approval":"Save app"}
-function openMine(){const ok=!!db&&!!uid&&canW!==false&&!meBlocked;$("subNew").hidden=!ok;$("subNote").hidden=ok;$("subNote").textContent=meBlocked?"Your account has been blocked from submitting apps.":"Please sign in (top right) to submit an app.";paintMine();$("sm").classList.add("show")}
+function openMine(){const si=!!db&&!!uid&&canW!==false&&!meBlocked,dv=si&&devOk(),dn=si&&!myDev&&!isAdmin;
+ $("subNew").hidden=!dv;$("devBtn").hidden=!dn;$("subNote").hidden=dv;
+ $("subNote").textContent=meBlocked?"Your account has been blocked from submitting apps.":!si?"Please sign in to submit an app.":dn?"Pehle developer account banao. Uske baad store owner manzoor karega.":myDev&&myDev.status==="rejected"?"Your developer account was not approved. Contact the store owner.":"Your developer account is waiting for approval. Manzoor hote hi yahan “Add your AI” khul jayega.";
+ paintMine();$("sm").classList.add("show")}
 function paintMine(){const it=mySubs(),ids=Object.keys(it).sort((a,b)=>num(it[b].ts)-num(it[a].ts));
  $("sml").innerHTML=ids.length?ids.map(id=>{const x=it[id],live=x.live&&apps.some(a=>a.id===id);
-  const st=x.del?"Removal requested":x.status==="rejected"?"Not approved":x.status==="pending"?"Waiting for approval":live?"Live":"Removed by the store";
-  return `<div class="rvw"><b>${safe(x.name)}</b> <span class="mt">${safe(st)}</span><div style="margin-top:4px"><button class="l" style="margin-right:14px" data-sed="${safe(id)}">Edit</button><button class="l" data-sdel="${safe(id)}">Delete</button></div></div>`}).join(""):'<p class="empty">You have not added any AI yet.</p>'}
+  const st=x.del?"Removal requested":x.status==="rejected"?(live?"Update not approved (old version is live)":"Not approved"):x.status==="pending"?(live?"Update waiting for approval":"Waiting for approval"):live?"Live"+(x.version?" · v"+x.version:""):"Removed by the store";
+  return `<div class="rvw"><b>${safe(x.name)}</b> <span class="mt">${safe(st)}</span><div style="margin-top:4px">${live&&!x.del?`<button class="l" style="margin-right:14px;font-weight:700" data-supd="${safe(id)}">⬆ Post update</button>`:""}<button class="l" style="margin-right:14px" data-sed="${safe(id)}">Edit</button><button class="l" data-sdel="${safe(id)}">Delete</button></div></div>`}).join(""):'<p class="empty">You have not added any AI yet.</p>'}
 function openSubForm(id){
- setMode(true);subEditing=id||null;editing=null;const a=id?(mySubs()[id]||{}):{};
+ setMode(true);$("fDv").readOnly=true;subEditing=id||null;editing=null;const a=id?(mySubs()[id]||{}):{};
  $("ft").textContent=id?"Edit your AI":"Submit your AI";
  $("fN").value=a.name||"";$("fC").value=a.category||"AI Assistant";$("fP").value=a.platform||"Android";$("fPr").value=num(a.price);$("fM").value=num(a.mrp)||"";
- $("fV").value=a.version||"";$("fNw").value=a.news||"";$("fSz").value=a.size||"";$("fTg").value=(a.tags||[]).join(", ");$("fLg").value=(a.langs||[]).join(", ");$("fPm").value=(a.perms||[]).join(", ");$("fAg").value=a.age||"";$("fDv").value=a.dev||"";$("fS").value=a.short||"";$("fD").value=a.desc||"";$("fL").value=a.link||"";
+ $("fV").value=a.version||"";$("fNw").value=a.news||"";$("fYt").value=a.yt||"";$("fYc").value=a.ytc||"";$("fSz").value=a.size||"";$("fTg").value=(a.tags||[]).join(", ");$("fLg").value=(a.langs||[]).join(", ");$("fPm").value=(a.perms||[]).join(", ");$("fAg").value=a.age||"";$("fDv").value=a.dev||"";$("fS").value=a.short||"";$("fD").value=a.desc||"";$("fL").value=a.link||"";
  $("fIu").value=a.icon||"";$("fSu").value=(a.shots||[]).join("\n");
  $("fm").textContent="";$("fm").className="msg";$("sv").disabled=false;$("sm").classList.remove("show");$("am").classList.add("show")}
 async function saveSub(m,b){
  try{
   if(meBlocked)throw new Error("Your account has been blocked from submitting apps.");
   if(!db||!uid||canW===false)throw new Error("Please sign in first.");
-  const link=$("fL").value.trim();if(link&&!okLink(link))throw new Error("The link must start with https://");
+  const link=$("fL").value.trim();if(link&&!okLink(link))throw new Error("The link must start with https://");{const yv=$("fYt").value.trim();if(yv&&!ytInfo(yv))throw new Error("YouTube video link galat hai. https://youtu.be/… ya youtube.com/watch?v=… daalo.");const yc=$("fYc").value.trim();if(yc&&(ytInfo(yc)||{}).t!=="c")throw new Error("YouTube channel link galat hai. https://youtube.com/@naam daalo.")}
   const icon=$("fIu").value.trim();if(icon&&!icon.startsWith("https://"))throw new Error("The icon link must start with https://");
   const shots=$("fSu").value.split("\n").map(x=>x.trim()).filter(Boolean).slice(0,5);if(shots.some(x=>!x.startsWith("https://")))throw new Error("Screenshot links must start with https://");
+  if(!devOk())throw new Error("Create a developer account first and wait for approval.");
   const mine=mySubs(),id=subEditing||("u"+Date.now().toString(36)+Math.random().toString(36).slice(2,6));
   if(!mine[id]&&Object.keys(mine).length>=10)throw new Error("You can add up to 10 apps.");
   const prev=mine[id]||{};
-  const item=Object.assign(cleanSub({name:$("fN").value,category:$("fC").value,platform:$("fP").value,price:$("fPr").value,mrp:$("fM").value,version:$("fV").value,news:$("fNw").value,tags:$("fTg").value,langs:$("fLg").value,perms:$("fPm").value,age:$("fAg").value,size:$("fSz").value,short:$("fS").value,desc:$("fD").value,link,icon,shots,dev:$("fDv").value}),{status:"pending",live:!!prev.live,ts:Date.now()});
+  const item=Object.assign(cleanSub({name:$("fN").value,category:$("fC").value,platform:$("fP").value,price:$("fPr").value,mrp:$("fM").value,version:$("fV").value,news:$("fNw").value,yt:$("fYt").value,ytc:$("fYc").value,tags:$("fTg").value,langs:$("fLg").value,perms:$("fPm").value,age:$("fAg").value,size:$("fSz").value,short:$("fS").value,desc:$("fD").value,link,icon,shots,dev:(myDev&&myDev.name)||$("fDv").value}),{status:"pending",live:!!prev.live,ts:Date.now()});
   await db.doc("submissions/"+uid).set({items:Object.assign({},mine,{[id]:item})});
   m.className="msg ok";m.textContent="Submitted. It goes live after approval.";setTimeout(()=>{$("am").classList.remove("show");openMine()},700);
  }catch(err){m.textContent=(err&&err.message)||"Could not submit. Please try again.";b.disabled=false}
 }
 async function decideSub(u,id,ok){
  const doc=subDocs.find(r=>r.uid===u),it=doc&&doc.items?doc.items[id]:null;if(!it)return;
- if(!ok){await db.doc("submissions/"+u).update({items:{[id]:it.del?{del:false,status:"approved"}:{status:"rejected"}}});return}
+ if(!ok){await db.doc("submissions/"+u).update(it.del?{["items."+id+".del"]:false,["items."+id+".status"]:"approved"}:{["items."+id+".status"]:"rejected"});return}
  if(it.del){await db.collection("apps").doc(id).delete();const rest=Object.assign({},doc.items);delete rest[id];await db.doc("submissions/"+u).set({items:rest});return}
  const ref=db.collection("apps").doc(id),ex=await ref.get(),o=ex.exists?(ex.data()||{}):{};
  await ref.set(Object.assign(cleanSub(it),{emoji:"✦",featured:!!o.featured,verified:!!o.verified,rating:num(o.rating),ratings:Math.round(num(o.ratings)),downloads:Math.round(num(o.downloads)),ownerUid:u,created:o.created||Date.now()}));
- await db.doc("submissions/"+u).update({items:{[id]:{status:"approved",live:true}}});
+ await db.doc("submissions/"+u).update({["items."+id+".status"]:"approved",["items."+id+".live"]:true});
 }
 async function blockUser(u,note){await db.doc("blocked/"+u).set({ts:Date.now(),note:cs(note||"",60)})}
 async function unblockUser(u){await db.doc("blocked/"+u).delete()}
@@ -784,13 +869,15 @@ function paintDash(){
  <h3 class="dsec">Visitors</h3><p class="note">Daily visitors, countries and devices are in Firebase Analytics. Numbers can take up to a day to appear; the Realtime view is faster.</p><a class="b2" style="margin-top:8px;display:block;text-align:center" href="https://console.firebase.google.com/project/ai-nova-store/analytics" target="_blank" rel="noopener noreferrer">Open visitor statistics</a>`}
 function paintQueue(){
  const l=pendingList(),sl=pendingSubs(),rl=pendingReports();
- const subHtml=sl.map(r=>`<div class="rvw"><b>${safe(r.name)}</b> <span class="mt">${safe(r.category)} · ${safe(r.platform)} · ${num(r.price)?"₹"+num(r.price):"Free"}</span>${r.del?'<div class="note" style="margin-top:6px">The developer asked to remove this app.</div>':`<p class="desc" style="margin:4px 0 0">${safe(r.short)}</p>${r.link?`<div class="mt" style="word-break:break-all">${safe(r.link)}</div>`:""}`}<div style="display:flex;gap:8px;margin-top:8px"><button class="b1" style="flex:1" data-sa="${safe(r.id)}" data-su="${safe(r.uid)}" data-ok="1">${r.del?"Remove app":"Approve"}</button><button class="b3" style="flex:1" data-sa="${safe(r.id)}" data-su="${safe(r.uid)}" data-ok="0">${r.del?"Keep":"Reject"}</button></div><button class="blk" data-blk="${safe(r.uid)}" data-bn="${safe(r.dev||r.name)}">Block this user</button></div>`).join("");
+ const subHtml=sl.map(r=>`<div class="rvw"><b>${safe(r.name)}</b> <span class="mt">${safe(r.category)} · ${safe(r.platform)} · ${num(r.price)?"₹"+num(r.price):"Free"}</span>${r.live&&!r.del?`<div class="note" style="margin-top:6px">⬆ UPDATE: v${safe(r.version||"?")} — ${safe(r.news||"")}</div>`:""}${r.del?'<div class="note" style="margin-top:6px">The developer asked to remove this app.</div>':`<p class="desc" style="margin:4px 0 0">${safe(r.short)}</p>${r.link?`<div class="mt" style="word-break:break-all">${safe(r.link)}</div>`:""}`}<div style="display:flex;gap:8px;margin-top:8px"><button class="b1" style="flex:1" data-sa="${safe(r.id)}" data-su="${safe(r.uid)}" data-ok="1">${r.del?"Remove app":"Approve"}</button><button class="b3" style="flex:1" data-sa="${safe(r.id)}" data-su="${safe(r.uid)}" data-ok="0">${r.del?"Keep":"Reject"}</button></div><button class="blk" data-blk="${safe(r.uid)}" data-bn="${safe(r.dev||r.name)}">Block this user</button></div>`).join("");
  const revHtml=l.map(r=>{const a=apps.find(x=>x.id===r.appId);return `<div class="rvw"><b>${safe(a?a.name:"Deleted app")}</b><div><span class="st">${stars(r.stars)}</span> ${safe(r.name)}</div>${r.text?`<p class="desc" style="margin:4px 0 0">${safe(r.text)}</p>`:""}<div style="display:flex;gap:8px;margin-top:8px"><button class="b1" style="flex:1" data-ru="${safe(r.uid)}" data-ra="${safe(r.appId)}" data-ok="1">Approve</button><button class="b3" style="flex:1" data-ru="${safe(r.uid)}" data-ra="${safe(r.appId)}" data-ok="0">Reject</button></div><button class="blk" data-blk="${safe(r.uid)}" data-bn="${safe(r.name)}">Block this user</button></div>`}).join("");
  const repHtml=rl.map(r=>`<div class="rvw"><b>${safe(r.app||"App")}</b> <span class="mt">${r.n>1?r.n+" reports":"1 report"}</span><div>${safe(r.reason)}</div>${r.note?`<p class="desc" style="margin:4px 0 0">${safe(r.note)}</p>`:""}<div style="display:flex;gap:8px;margin-top:8px"><button class="b3" style="flex:1" data-rpu="${safe(r.uid)}" data-rpa="${safe(r.id)}" data-rpok="1">Remove app</button><button class="b1" style="flex:1" data-rpu="${safe(r.uid)}" data-rpa="${safe(r.id)}" data-rpok="0">Dismiss</button></div></div>`).join("");
  const sec=(h,x)=>x?`<h3 style="margin:14px 0 0;font-size:17px">${h}</h3>${x}`:"";
- $("rq").innerHTML=(subHtml||revHtml||repHtml)?sec("Reports",repHtml)+sec("New AI apps",subHtml)+sec("Reviews",revHtml):'<p class="empty">Nothing is waiting for approval.</p>';
+ const devHtml=pendingDevs().map(d=>`<div class="rvw"><b>${safe(d.name)}</b> <span class="mt">${safe(fdate(d.ts))}</span>${d.link?`<div class="mt" style="word-break:break-all">${safe(d.link)}</div>`:""}<div class="mt">ID: ${safe(String(d.uid).slice(0,8))}…</div><div style="display:flex;gap:8px;margin-top:8px"><button class="b1" style="flex:1" data-dvu="${safe(d.uid)}" data-dvok="1">Approve</button><button class="b3" style="flex:1" data-dvu="${safe(d.uid)}" data-dvok="0">Reject</button></div></div>`).join("");
+ const fbHtml=pendingFb().map(d=>`<div class="rvw"><span class="mt">${safe(fdate(d.ts))} · ID ${safe(String(d.uid).slice(0,8))}…</span><p class="desc" style="margin:4px 0 0">${safe(d.text)}</p><button class="b3" style="margin-top:8px" data-fbdone="${safe(d.uid)}">Done (hatao)</button></div>`).join("");
+ $("rq").innerHTML=(fbHtml||devHtml||subHtml||revHtml||repHtml)?sec("Feedback",fbHtml)+sec("Developer accounts",devHtml)+sec("Reports",repHtml)+sec("New AI apps",subHtml)+sec("Reviews",revHtml):'<p class="empty">Nothing is waiting for approval.</p>';
 }
-function refreshRv(){$("rvn").textContent=pendingList().length+pendingSubs().length+pendingReports().length;if($("sm").classList.contains("show"))paintMine();if(currentId&&$("dm").classList.contains("show"))paintRv();if($("rm").classList.contains("show"))paintQueue();if($("ds").classList.contains("show"))paintDash()}
+function refreshRv(){$("rvn").textContent=pendingList().length+pendingSubs().length+pendingReports().length+pendingDevs().length+pendingFb().length;if($("sm").classList.contains("show"))paintMine();if(currentId&&$("dm").classList.contains("show"))paintRv();if($("rm").classList.contains("show"))paintQueue();if($("ds").classList.contains("show"))paintDash()}
 function parseCp(){const m={};cpText.split(/\r?\n/).forEach(x=>{let r=x.trim().match(/^(\S+)\s+(\d{1,3})\s*%$/);if(r){m[r[1].toUpperCase()]={t:"pct",v:Math.min(100,+r[2])};return}r=x.trim().match(/^(\S+)\s+₹?\s*(\d+)$/);if(r)m[r[1].toUpperCase()]={t:"flat",v:+r[2]}});return m}
 function cpHtml(sum){const m=parseCp();if(!Object.keys(m).length)return"";const c=cpApplied&&m[cpApplied];
  let h=`<div class="cpn"><input id="cpIn" placeholder="Coupon code" maxlength="20" value="${safe(cpApplied||"")}"><button class="b3" data-cpapply type="button">Apply</button></div>`;
@@ -844,6 +931,52 @@ document.addEventListener("click",async e=>{
  if(t.closest("[data-cpapply]")){cpApplied=($("cpIn").value||"").trim().toUpperCase()||null;openCart();return}
  if(t.closest("#annX")){try{localStorage.setItem("nova_ann",String(annDoc&&annDoc.ts))}catch(e){}$("annBar").hidden=true;return}
  if(t.closest("#myRepLink")){e.preventDefault();paintMyRep();$("mrp").classList.add("show");return}
+ const yp=t.closest("[data-ytplay]");if(yp){const f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(yp.dataset.ytplay)+"?autoplay=1&rel=0";f.allow="autoplay; encrypted-media; picture-in-picture";f.allowFullscreen=true;f.referrerPolicy="strict-origin-when-cross-origin";f.className="yt";f.title="Video";yp.replaceWith(f);return}
+ if(t.closest("#accOpen")){try{localStorage.setItem("nova_hint","1")}catch(err){}$("hintBar").hidden=true;paintAcc();$("acc").classList.add("show");return}
+ if(t.closest("#devBtn")){$("sm").classList.remove("show");$("dvM").textContent="";$("dvm").classList.add("show");return}
+ {const dv=t.closest("[data-dvu]");if(dv&&isAdmin){const ok=dv.dataset.dvok==="1";try{await db.doc("developers/"+dv.dataset.dvu).update({status:ok?"approved":"rejected",done:Date.now()})}catch(err){dv.textContent="Failed"}return}}
+ if(t.closest("#dvS")){const m=$("dvM");m.className="msg";const n=$("dvN").value.replace(/[<>]/g,"").trim().slice(0,40),l=$("dvL").value.trim();
+  if(!db||!uid||canW===false||meBlocked){m.textContent="Please sign in first.";return}
+  if(n.length<2){m.textContent="Developer name likho (kam se kam 2 akshar).";return}
+  if(l&&!/^https:\/\/\S+$/.test(l)){m.textContent="Link https:// se shuru hona chahiye.";return}
+  if(!$("dvA").checked){m.textContent="Tick karna zaroori hai.";return}
+  try{await db.doc("developers/"+uid).set({name:n,link:l,agreed:true,status:"pending",ts:Date.now()});m.className="msg ok";m.textContent="Done. Store owner ke manzoor karne ka intezaar karo.";setTimeout(()=>{$("dvm").classList.remove("show");openMine()},1200)}catch(err){m.textContent="Could not save. Please try again."}return}
+ {const ac=t.closest("[data-acc]");if(ac){const k=ac.dataset.acc;$("acc").classList.remove("show");
+  if(k==="signin")$("authBtn").click();
+  else if(k==="saved"){fSaved=true;render();$("res").scrollIntoView({behavior:"smooth"})}
+  else if(k==="dev")openMine();
+  else if(k==="reports")$("myRepLink").click();
+  else if(k==="install"){const i=document.querySelector("[data-install]");if(i)i.click()}
+  else if(k==="lang")$("langBtn").click();
+  else if(k==="signout")$("signOutLink").click();
+  else if(k==="share"){const u=location.href.split("#")[0];if(navigator.share)navigator.share({title:"AI NOVA STORE",text:"AI assistants ke liye AI NOVA STORE",url:u}).catch(()=>{});else window.open("https://wa.me/?text="+encodeURIComponent("AI NOVA STORE – "+u),"_blank","noopener")}
+  else if(k==="feedback"){$("fbM").textContent="";$("fbm").classList.add("show")}
+  return}}
+ if(t.closest("#hintX")){try{localStorage.setItem("nova_hint","1")}catch(err){}$("hintBar").hidden=true;return}
+ {const fd=t.closest("[data-fbdone]");if(fd&&isAdmin){try{await db.doc("feedback/"+fd.dataset.fbdone).delete()}catch(err){fd.textContent="Failed"}return}}
+ if(t.closest("#fbS")){const m=$("fbM");m.className="msg";const x=$("fbT").value.replace(/[<>]/g,"").trim().slice(0,500);
+  if(!db||!uid||canW===false||meBlocked){m.textContent="Please sign in first.";return}
+  if(x.length<3){m.textContent="Kuch likho (kam se kam 3 akshar).";return}
+  try{await db.doc("feedback/"+uid).set({text:x,ts:Date.now()});m.className="msg ok";m.textContent="Thank you! Message bhej diya.";$("fbT").value="";setTimeout(()=>$("fbm").classList.remove("show"),1200)}catch(err){m.textContent="Could not send. Please try again."}return}
+ if(t.closest("#micBtn")){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;const r=new SR();r.lang=lang==="hi"?"hi-IN":"en-IN";r.interimResults=false;r.maxAlternatives=1;const b=$("micBtn");b.textContent="🔴";
+  r.onresult=ev=>{const v=((ev.results[0]||[])[0]||{}).transcript||"";if(v){$("q").value=v.slice(0,80);query=$("q").value.trim();saveQ(query);render();$("res").scrollIntoView({behavior:"smooth"})}};
+  r.onend=()=>{b.textContent="🎤"};r.onerror=()=>{b.textContent="🎤"};try{r.start()}catch(err){b.textContent="🎤"}return}
+ {const su=t.closest("[data-supd]");if(su){const it=mySubs()[su.dataset.supd];if(!it)return;updId=su.dataset.supd;$("upH").textContent="Post an update — "+(it.name||"");$("upV").value="";$("upN").value="";$("upL").value="";$("upS").value=it.size||"";$("upY").value="";$("upV").placeholder="Abhi: "+(it.version||"—");$("upM").textContent="";$("sm").classList.remove("show");$("upm").classList.add("show");return}}
+ if(t.closest("#upG")){const m=$("upM");m.className="msg";const b=$("upG");
+  try{if(!db||!uid||canW===false||meBlocked)throw new Error("Please sign in first.");if(!devOk())throw new Error("Developer account approved hona chahiye.");
+   const prev=mySubs()[updId];if(!prev)throw new Error("App nahi mila.");
+   const v=cs($("upV").value,20).trim(),n=cs($("upN").value.replace(/[<>]/g,""),200).trim(),l=$("upL").value.trim(),sz=cs($("upS").value,12).trim(),yt=$("upY").value.trim();
+   if(!v)throw new Error("Naya version likho.");if(n.length<3)throw new Error("Likho ki kya naya hai.");if(v===prev.version)throw new Error("Ye version pehle se hai. Naya version likho.");
+   if(l&&!okLink(l))throw new Error("Link https:// se shuru hona chahiye.");if(yt&&!ytInfo(yt))throw new Error("YouTube link galat hai.");
+   b.disabled=true;m.textContent="Sending…";
+   const item=Object.assign({},prev,{version:v,news:n,size:sz||prev.size||"",link:l||prev.link||"",yt:yt||prev.yt||"",log:[{v,n,ts:Date.now()}].concat(Array.isArray(prev.log)?prev.log:[]).slice(0,10),status:"pending",ts:Date.now()});
+   await db.doc("submissions/"+uid).update({["items."+updId]:item});
+   m.className="msg ok";m.textContent="Sent. Approval ke baad update live hoga.";setTimeout(()=>{$("upm").classList.remove("show");b.disabled=false;openMine()},1100)
+  }catch(err){m.textContent=(err&&err.message)||"Could not send. Try again.";b.disabled=false}return}
+ {const yr=t.closest("[data-ytrm]");if(yr&&isAdmin){const id=yr.dataset.ytrm,a=apps.find(x=>x.id===id);if(!a)return;if(!confirm("Is app ke YouTube link(s) hata dein?"))return;
+  try{await db.collection("apps").doc(id).update({yt:"",ytc:""});a.yt="";a.ytc="";
+   if(a.ownerUid){try{await db.doc("submissions/"+a.ownerUid).update({["items."+id+".yt"]:"",["items."+id+".ytc"]:""})}catch(err){}}
+   openD(id)}catch(err){yr.textContent="Could not remove. Try again."}return}}
  const mo=t.closest("[data-more]");if(mo){const d=document.getElementById(mo.dataset.more);if(d){const o=d.classList.toggle("open");mo.textContent=o?"Show less":"Read more"}return}
  const ns=t.closest("[data-nshare]");if(ns&&navigator.share){const a=apps.find(x=>x.id===ns.dataset.nshare);if(a){navigator.share({title:a.name,text:a.short||a.name,url:location.href.split("#")[0]+"#"+(toks[a.id]||"")}).catch(()=>{})}return}
  const cp=t.closest("[data-copy]");if(cp){const u=location.href.split("#")[0]+"#"+(toks[cp.dataset.copy]||"");
@@ -869,14 +1002,22 @@ document.addEventListener("keydown",e=>{
  if(e.key==="Escape")closeAll();
  if((e.key==="Enter"||e.key===" ")&&e.target&&e.target.dataset&&e.target.dataset.shot!==undefined){e.preventDefault();openLb(+e.target.dataset.shot)}});
 window.addEventListener("hashchange",route);
+function fillLinks(){const C=contactNow();$("lkY").value=C.youtube||"";$("lkV").value=C.video||"";$("lkT").value=C.telegram||"";$("lkI").value=C.instagram||"";$("lkW").value=C.whatsappChannel||""}
 (function(){const say=(t)=>{const m=$("admMsg");if(m)m.textContent=t};
+ const okK={youtube:v=>(ytInfo(v)||{}).t==="c",video:v=>(ytInfo(v)||{}).t==="v",telegram:v=>/^https:\/\/t\.me\/[A-Za-z0-9_+-]+$/.test(v),instagram:v=>/^@?[A-Za-z0-9._]{1,30}$/.test(v),whatsappChannel:v=>/^https:\/\/(whatsapp\.com\/channel\/|chat\.whatsapp\.com\/)[A-Za-z0-9_-]+$/.test(v)};
+ const bad={youtube:"YouTube channel link galat (https://youtube.com/@naam).",video:"YouTube video link galat (watch?v= ya youtu.be).",telegram:"Telegram link galat (https://t.me/…).",instagram:"Instagram username galat.",whatsappChannel:"WhatsApp channel link galat."};
+ $("lkSave").onclick=async()=>{if(!isAdmin||!db)return;const m={youtube:$("lkY").value.trim(),video:$("lkV").value.trim(),telegram:$("lkT").value.trim(),instagram:$("lkI").value.trim().replace(/^@/,""),whatsappChannel:$("lkW").value.trim()};
+  for(const k of Object.keys(m)){if(m[k]&&!okK[k](m[k])){say(bad[k]);return}}
+  try{await db.doc("site/links").set(Object.assign({ts:Date.now()},m),{merge:true});say("Links save ho gaye.")}catch(e){say("Could not save.")}};
+ document.addEventListener("click",async e=>{const x=e.target.closest&&e.target.closest("[data-lkx]");if(!x||!isAdmin||!db)return;const k=x.dataset.lkx;
+  try{await db.doc("site/links").set({[k]:"",ts:Date.now()},{merge:true});fillLinks();say("Hata diya.")}catch(err){say("Could not remove.")}});
  $("anSave").onclick=async()=>{if(!isAdmin||!db)return;const t=$("anT").value.trim().slice(0,140),l=$("anL").value.trim();if(!t){say("Write the banner text first.");return}if(l&&!/^https:\/\//.test(l)){say("Link must start with https://");return}
   try{await db.doc("site/banner").set({text:t,link:l,on:true,ts:Date.now()});say("Banner is live.")}catch(e){say("Could not save.")}};
  $("anOff").onclick=async()=>{if(!isAdmin||!db)return;try{await db.doc("site/banner").set({text:(annDoc&&annDoc.text)||"",link:(annDoc&&annDoc.link)||"",on:false,ts:Date.now()});say("Banner hidden.")}catch(e){say("Could not save.")}};
  $("cpSave").onclick=async()=>{if(!isAdmin||!db)return;try{await db.doc("site/coupons").set({text:$("cpT").value.slice(0,600)});say("Coupons saved.")}catch(e){say("Could not save.")}};
  $("bkBtn").onclick=()=>{if(!isAdmin)return;const o={exportedAt:new Date().toISOString(),apps:rawApps,approvedReviews:approved,downloadTaps:dlMap,banner:annDoc,coupons:cpText};
   const b=new Blob([JSON.stringify(o,null,1)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="ainova-backup-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);say("Backup downloaded.")}})();
-$("subOpen").onclick=openMine;$("dashOpen").onclick=()=>{$("anT").value=(annDoc&&annDoc.text)||"";$("anL").value=(annDoc&&annDoc.link)||"";$("cpT").value=cpText;paintDash();$("ds").classList.add("show")};$("revOpen").onclick=()=>{paintQueue();$("rm").classList.add("show")};
+$("subOpen").onclick=openMine;$("dashOpen").onclick=()=>{$("anT").value=(annDoc&&annDoc.text)||"";$("anL").value=(annDoc&&annDoc.link)||"";$("cpT").value=cpText;fillLinks();paintDash();$("ds").classList.add("show")};$("revOpen").onclick=()=>{paintQueue();$("rm").classList.add("show")};
 $("cartBtn").onclick=openCart;$("tt").onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
 $("sf").addEventListener("submit",e=>{e.preventDefault();query=$("q").value.trim();saveQ(query);setCat($("sCat").value);$("res").scrollIntoView({behavior:"smooth"})});
 $("q").addEventListener("input",()=>{query=$("q").value.trim();render()});
@@ -887,10 +1028,10 @@ $("yr").textContent=new Date().getFullYear();
 /* admin */
 const pv=(el,u)=>{el.textContent="";(u||[]).filter(okImg).forEach(x=>{const i=document.createElement("img");i.src=x;i.alt="";el.appendChild(i)})};
 function openForm(id){
- setMode(false);subEditing=null;editing=id?apps.find(x=>x.id===id):null;const a=editing||{};
+ setMode(false);$("fDv").readOnly=false;subEditing=null;editing=id?apps.find(x=>x.id===id):null;const a=editing||{};
  $("ft").textContent=editing?"Edit listing":"Upload an app";
  $("fN").value=a.name||"";$("fC").value=a.category||"AI Assistant";$("fP").value=a.platform||"Android";$("fPr").value=num(a.price);$("fM").value=num(a.mrp)||"";
- $("fR").value=num(a.rating)||"";$("fRc").value=num(a.ratings)||"";$("fV").value=a.version||"";$("fNw").value=a.news||"";$("fSz").value=a.size||"";$("fTg").value=(a.tags||[]).join(", ");$("fLg").value=(a.langs||[]).join(", ");$("fPa").value=toLoc(a.publishAt);$("fPm").value=(a.perms||[]).join(", ");$("fAg").value=a.age||"";$("fDl").value=num(a.downloads)||"";$("fDv").value=a.dev||"";$("fS").value=a.short||"";$("fD").value=a.desc||"";$("fL").value=a.link||"";
+ $("fR").value=num(a.rating)||"";$("fRc").value=num(a.ratings)||"";$("fV").value=a.version||"";$("fNw").value=a.news||"";$("fYt").value=a.yt||"";$("fYc").value=a.ytc||"";$("fSz").value=a.size||"";$("fTg").value=(a.tags||[]).join(", ");$("fLg").value=(a.langs||[]).join(", ");$("fPa").value=toLoc(a.publishAt);$("fPm").value=(a.perms||[]).join(", ");$("fAg").value=a.age||"";$("fDl").value=num(a.downloads)||"";$("fDv").value=a.dev||"";$("fS").value=a.short||"";$("fD").value=a.desc||"";$("fL").value=a.link||"";
  $("fF").checked=!!a.featured;$("fVf").checked=!!a.verified;$("fI").value="";$("fSh").value="";pv($("ip"),a.icon?[a.icon]:[]);pv($("sp"),a.shots);
  $("fm").textContent="";$("fm").className="msg";$("sv").disabled=false;$("am").classList.add("show");
 }
@@ -904,9 +1045,9 @@ $("af").addEventListener("submit",async e=>{
   const iF=$("fI").files[0],sF=[...$("fSh").files].slice(0,5);
   if((iF||sF.length)&&!assets)throw new Error("Image upload is not available in this view.");
   if(iF)ic=await up(iF);if(sF.length){sh=[];for(const f of sF)sh.push(await up(f))}
-  const link=$("fL").value.trim();if(link&&!okLink(link))throw new Error("The link must start with https://");
+  const link=$("fL").value.trim();if(link&&!okLink(link))throw new Error("The link must start with https://");{const yv=$("fYt").value.trim();if(yv&&!ytInfo(yv))throw new Error("YouTube video link galat hai. https://youtu.be/… ya youtube.com/watch?v=… daalo.");const yc=$("fYc").value.trim();if(yc&&(ytInfo(yc)||{}).t!=="c")throw new Error("YouTube channel link galat hai. https://youtube.com/@naam daalo.")}
   const r=Math.min(5,num($("fR").value));
-  const data={name:$("fN").value.trim(),category:$("fC").value,platform:$("fP").value,price:0,mrp:0,rating:r,ratings:Math.round(num($("fRc").value)),downloads:Math.round(num($("fDl").value)),dev:$("fDv").value.trim(),ownerUid:o.ownerUid||"",version:$("fV").value.trim(),news:$("fNw").value.trim().slice(0,200),publishAt:$("fPa").value?(new Date($("fPa").value).getTime()||0):0,tags:lst($("fTg").value),langs:lst($("fLg").value),perms:lst($("fPm").value),age:$("fAg").value,size:$("fSz").value.trim().slice(0,12),short:$("fS").value.trim(),desc:$("fD").value.trim(),link,icon:ic,emoji:o.emoji||"✦",shots:sh,featured:$("fF").checked,verified:$("fVf").checked,created:o.created||Date.now()};
+  const data={name:$("fN").value.trim(),category:$("fC").value,platform:$("fP").value,price:0,mrp:0,rating:r,ratings:Math.round(num($("fRc").value)),downloads:Math.round(num($("fDl").value)),dev:$("fDv").value.trim(),ownerUid:o.ownerUid||"",version:$("fV").value.trim(),news:$("fNw").value.trim().slice(0,200),yt:$("fYt").value.trim().slice(0,300),ytc:$("fYc").value.trim().slice(0,300),log:(editing&&$("fV").value.trim()&&$("fV").value.trim()!==o.version?[{v:$("fV").value.trim().slice(0,20),n:$("fNw").value.trim().slice(0,200),ts:Date.now()}]:[]).concat(Array.isArray(o.log)?o.log:[]).slice(0,10),publishAt:$("fPa").value?(new Date($("fPa").value).getTime()||0):0,tags:lst($("fTg").value),langs:lst($("fLg").value),perms:lst($("fPm").value),age:$("fAg").value,size:$("fSz").value.trim().slice(0,12),short:$("fS").value.trim(),desc:$("fD").value.trim(),link,icon:ic,emoji:o.emoji||"✦",shots:sh,featured:$("fF").checked,verified:$("fVf").checked,created:o.created||Date.now()};
   await(editing?db.collection("apps").doc(editing.id):db.collection("apps").doc()).set(data);
   m.className="msg ok";m.textContent="Saved.";setTimeout(()=>$("am").classList.remove("show"),500);
  }catch(err){m.textContent=(err&&err.message)||"Could not save. Please try again.";b.disabled=false}
@@ -946,12 +1087,12 @@ function setLang(l){lang=l;try{localStorage.setItem("nova_lang",l)}catch(e){}
 $("langBtn").onclick=()=>setLang(lang==="hi"?"en":"hi");
 
 function openInfo(k){
- const hi=lang==="hi",C=window.NOVA_CONTACT||{},cl=[];
+ const hi=lang==="hi",C=contactNow(),cl=[];
  if(C.email&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(C.email))cl.push(`<li>${hi?"ईमेल":"Email"}: <a href="mailto:${safe(C.email)}">${safe(C.email)}</a></li>`);
  const wa=String(C.whatsapp||"").replace(/\D/g,"");if(wa.length>=8)cl.push(`<li>WhatsApp: <a href="https://wa.me/${wa}" target="_blank" rel="noopener noreferrer">+${wa}</a></li>`);
  const ch=String(C.whatsappChannel||"");if(/^https:\/\/(whatsapp\.com\/channel\/|chat\.whatsapp\.com\/)[A-Za-z0-9_-]+$/.test(ch))cl.push(`<li>${hi?"WhatsApp चैनल":"WhatsApp channel"}: <a href="${safe(ch)}" target="_blank" rel="noopener noreferrer">${hi?"जुड़ें":"Join"}</a></li>`);
  const ig=String(C.instagram||"").replace(/^@/,"").replace(/[^A-Za-z0-9._]/g,"");if(ig)cl.push(`<li>Instagram: <a href="https://instagram.com/${ig}" target="_blank" rel="noopener noreferrer">@${ig}</a></li>`);
- const yt=String(C.youtube||"");if(/^https:\/\/(www\.)?youtube\.com\/@[A-Za-z0-9._-]+$/.test(yt))cl.push(`<li>YouTube: <a href="${safe(yt)}" target="_blank" rel="noopener noreferrer">${hi?"चैनल देखें":"Watch channel"}</a></li>`);
+ const yt=String(C.youtube||"");if((ytInfo(yt)||{}).t==="c")cl.push(`<li>YouTube: <a href="${safe(yt)}" target="_blank" rel="noopener noreferrer">${hi?"चैनल देखें":"Watch channel"}</a></li>`);
  const tg=String(C.telegram||"");if(/^https:\/\/t\.me\/[A-Za-z0-9_+-]+$/.test(tg))cl.push(`<li>Telegram: <a href="${safe(tg)}" target="_blank" rel="noopener noreferrer">${hi?"जुड़ें":"Join"}</a></li>`);
  const T=hi?{
   about:["हमारे बारे में",`<p>AI NOVA STORE एक स्वतंत्र स्टोर है जहाँ आप Android, Windows, iOS और वेब के लिए AI असिस्टेंट खोज और डाउनलोड कर सकते हैं। हर ऐप स्टोर मालिक या किसी डेवलपर ने जोड़ा है, और लाइव होने से पहले स्टोर मालिक उसे मंज़ूर करता है।</p><p>इस्माइल शाह (IsmailGPT X) द्वारा बनाया गया।</p>`],
@@ -984,16 +1125,19 @@ function shrink(file,max){max=max||480;return new Promise((res,rej)=>{const url=
  fs.collection("apps").orderBy("created","desc").onSnapshot(s=>{clearTimeout(tm);loaded=true;rawApps=s.docs.map(x=>Object.assign({},x.data(),{id:x.id,price:0,mrp:0}));applySched();render();if(!routed)routed=route()},()=>{clearTimeout(tm);loaded=true;rawApps=[];apps=[];render()});
  fs.collection("approved").onSnapshot(s=>{approved={};s.docs.forEach(x=>{approved[x.id]=(x.data()||{}).list||[]});refreshRv()},()=>{});
  fs.collection("dl").onSnapshot(s=>{const m={};s.docs.forEach(x=>{const ap=(x.data()||{}).apps||{};Object.keys(ap).forEach(k=>{m[k]=(m[k]||0)+1;if(x.id===uid)myDl[k]=1})});dlMap=m;dlUsers=s.size;{const dd={};s.docs.forEach(x=>{const ap=(x.data()||{}).apps||{};Object.keys(ap).forEach(k=>{const t=num(ap[k]);if(t){const d=new Date(t).toISOString().slice(0,10);dd[d]=(dd[d]||0)+1}})});dlDays=dd}render();if($("ds").classList.contains("show"))paintDash()},()=>{});
+ fs.doc("site/links").onSnapshot(sn=>{siteLinks=sn.exists?(sn.data()||{}):{};render()},()=>{});
  fs.doc("site/banner").onSnapshot(sn=>{annDoc=sn.exists?sn.data():null;paintAnn()},()=>{});
  fs.doc("site/coupons").onSnapshot(sn=>{cpText=sn.exists?String((sn.data()||{}).text||""):"";if($("cm").classList.contains("show"))openCart()},()=>{});
  fs.collection("helpful").onSnapshot(s=>{const m={};s.docs.forEach(x=>{const v=(x.data()||{}).votes||{};Object.keys(v).forEach(k=>{m[k]=(m[k]||0)+1;if(x.id===uid)myHelp[k]=1})});helpMap=m;refreshRv()},()=>{});
  let un=[];
  auth.onAuthStateChanged(async u=>{
   un.forEach(f=>f());un=[];
-  uid=u?u.uid:null;canW=!!u;isAdmin=false;myRep={};paintMyRep();
+  uid=u?u.uid:null;canW=!!u;isAdmin=false;myRep={};paintMyRep();devDocs=[];myDev=null;fbDocs=[];
   if(u){try{isAdmin=(await fs.doc("admins/"+u.uid).get()).exists}catch(e){}}
   applySched();render();
   $("adminOpen").hidden=!isAdmin;$("revOpen").hidden=!isAdmin;$("dashOpen").hidden=!isAdmin;$("authBtn").textContent="Sign in";$("authBtn").hidden=!!u;{const so=document.getElementById("signOutLink");if(so)so.hidden=!u;const mr=document.getElementById("myRepLink");if(mr)mr.hidden=!u}if(u)$("au").classList.remove("show");
+  if(u){if(isAdmin)un.push(fs.collection("developers").onSnapshot(sn=>{devDocs=sn.docs.map(x=>Object.assign({},x.data(),{uid:x.id}));refreshRv()},()=>{}));else un.push(fs.doc("developers/"+u.uid).onSnapshot(d=>{myDev=d.exists?d.data():null;if($("sm").classList.contains("show"))openMine();refreshRv()},()=>{}))}
+  if(u&&isAdmin)un.push(fs.collection("feedback").onSnapshot(sn=>{fbDocs=sn.docs.map(x=>Object.assign({},x.data(),{uid:x.id}));refreshRv()},()=>{}));
   if(u)un.push(fs.doc("reports/"+u.uid).onSnapshot(d=>{myRep=d.exists?((d.data()||{}).items||{}):{};paintMyRep()},()=>{}));
   const rd=(c,set)=>{
    if(isAdmin)un.push(fs.collection(c).onSnapshot(s=>{set(s.docs.map(x=>({uid:x.id,items:(x.data()||{}).items||{}})));refreshRv()},()=>{}));
@@ -1042,11 +1186,30 @@ window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPro
 if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 </script>
 <datalist id="qs"></datalist>
+<div class="modal" id="acc"><div class="dlg sm"><button class="x" data-close aria-label="Close">×</button><h2 style="margin:0 0 4px">Menu</h2><div id="accB"></div></div></div>
+<div class="modal" id="upm"><div class="dlg sm"><button class="x" data-close aria-label="Close">×</button><h2 style="margin:0 0 4px" id="upH">Post an update</h2>
+<p class="note" style="margin:0 0 10px">Naya version aaya? Yahan likho. Store owner ke dekhne ke baad update live hota hai. Tab tak purana app chalta rehta hai.</p>
+<div class="field"><label for="upV">New version *</label><input id="upV" maxlength="20" placeholder="1.1.0"></div>
+<div class="field"><label for="upN">What's new *</label><textarea id="upN" rows="3" maxlength="200" placeholder="Kya naya hai: naye features, bug fixes…" style="width:100%"></textarea></div>
+<div class="field"><label for="upL">New APK / download link (optional)</label><input id="upL" type="url" placeholder="https://www.mediafire.com/file/…"></div>
+<div class="two"><div class="field"><label for="upS">App size (optional)</label><input id="upS" maxlength="12" placeholder="25 MB"></div><div class="field"><label for="upY">YouTube link (optional)</label><input id="upY" type="url" maxlength="300" placeholder="https://youtube.com/…"></div></div>
+<button class="b2" id="upG" type="button" style="width:100%;margin-top:6px">Send update for approval</button><div class="msg" id="upM"></div></div></div>
+<div class="modal" id="fbm"><div class="dlg sm"><button class="x" data-close aria-label="Close">×</button><h2 style="margin:0 0 6px">Feedback / idea</h2>
+<p class="note" style="margin:0 0 10px">Koi galti, suggestion ya naya feature chahiye? Yahan likho. Sirf store owner padhega.</p>
+<textarea id="fbT" rows="5" maxlength="500" placeholder="Apna message likho…" style="width:100%"></textarea>
+<button class="b2" id="fbS" type="button" style="width:100%;margin-top:10px">Send</button><div class="msg" id="fbM"></div></div></div>
+<div class="modal" id="dvm"><div class="dlg sm"><button class="x" data-close aria-label="Close">×</button><h2 style="margin:0 0 6px">Developer account</h2>
+<p class="note" style="margin:0 0 10px">Apna app dalne se pehle ek developer account banao. Store owner use dekhkar manzoor karega.</p>
+<div class="field"><label for="dvN">Developer name (public — apps par dikhega)</label><input id="dvN" maxlength="40" placeholder="Aapka naam ya team ka naam"></div>
+<div class="field"><label for="dvL">Your channel / website (optional, https://)</label><input id="dvL" type="url" maxlength="200" placeholder="https://youtube.com/@…"></div>
+<label style="display:flex;gap:8px;align-items:flex-start;margin:10px 0;font-size:14px"><input id="dvA" type="checkbox" style="margin-top:3px"><span>Mere apps mein virus ya nakli/copy kiya hua maal nahi hai, aur unke saare adhikaar mere paas hain. Galat nikla to app hata diya jayega aur account block ho sakta hai.</span></label>
+<button class="b2" id="dvS" type="button" style="width:100%">Create developer account</button><div class="msg" id="dvM"></div></div></div>
 <button id="cmpBar" hidden>⇄ Compare</button>
 <div class="modal" id="mrp"><div class="dlg sm"><button class="x" data-close aria-label="Close">×</button><h2 style="margin:0 0 6px">My reports</h2><p class="note">Apps you reported and what the store owner decided.</p><div id="mrpL"></div></div></div>
 <div class="modal" id="cmp"><div class="dlg"><button class="x" data-close aria-label="Close">×</button><h2 style="margin:0 0 10px">Compare apps</h2><div id="cmpB"></div></div></div>
 <button id="toTop" aria-label="Back to top" hidden>↑</button>
 <script>
+(function(){try{var m=document.getElementById("micBtn");if(m&&(window.SpeechRecognition||window.webkitSpeechRecognition))m.hidden=false;var h=document.getElementById("hintBar");if(h&&localStorage.getItem("nova_hint")!=="1")h.hidden=false}catch(e){}})();
 (function(){var b=document.getElementById("toTop");if(!b)return;
 window.addEventListener("scroll",function(){b.hidden=window.scrollY<700},{passive:true});
 b.onclick=function(){window.scrollTo({top:0,behavior:"smooth"})};
