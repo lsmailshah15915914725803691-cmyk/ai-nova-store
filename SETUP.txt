@@ -69,3 +69,160 @@ SUPRAKSHA
   - Rules ki wajah se koi doosre ka app, review ya ginti nahi badal sakta.
   - firebase-config.js ki apiKey chhupana zaroori nahi, wo public hoti hai.
   - Admin ki list sirf aap console se badal sakte ho.
+
+
+APNA DOMAIN (jaise ainova.store) LAGANA
+  1. Domain kisi registrar se khareedo (GoDaddy, Namecheap, Hostinger aadi).
+  2. GitHub repo -> Settings -> Pages -> Custom domain mein domain likho -> Save.
+  3. Registrar mein DNS records jodo (GitHub jo batayega wahi: A records ya CNAME).
+  4. Firebase -> Authentication -> Settings -> Authorized domains mein naya domain add karo.
+  5. Mujhe domain bata do, main index.html ke share-preview links naye domain par badal dunga.
+
+CONTACT PAGE
+  firebase-config.js ke neeche NOVA_CONTACT mein apna email, WhatsApp number aur Instagram likho.
+  Jo khali chhodoge wo page par nahi dikhega.
+
+
+VERSION 7 KE BAAD ZAROORI KAAM
+  1. Firestore Rules badlo: Firebase -> Firestore -> Rules mein purana text hatao,
+     firestore.rules ka naya poora text paste karo -> Publish.
+     (Isme "blocked" users ka niyam jodha gaya hai. Bina iske Block button kaam nahi karega.)
+  2. Analytics: firebase-config.js mein measurementId pehle se bhari hai.
+     Visitors ke aankde Firebase -> Analytics mein dikhte hain (dashboard ka
+     "Open visitor statistics" button wahin le jata hai). Pehle aankde aane mein ek din lag sakta hai.
+  3. WhatsApp channel: apna channel banao (WhatsApp -> Updates -> Channels), uska link
+     firebase-config.js ke NOVA_CONTACT mein whatsappChannel mein daalo.
+     Har naya app jodne par channel mein ek message daal do, log wahin se jud jate hain.
+
+VERSION 7 MEIN NAYA
+- Contact mein YouTube, Telegram, Instagram aur WhatsApp channel ke links (firebase-config.js mein).
+- Sign out ab upar header mein nahi hai. Login ke baad header se Sign in gayab ho jata hai
+  aur Sign out sabse neeche footer mein hai, dabane par "pakka?" poochta hai.
+- Contact email abhi khaali hai: firebase-config.js mein email: "" mein apna email likho.
+
+VERSION 8 MEIN NAYA (Play Store jaisa look)
+- App card: gol-square icon, developer, rating, platform, downloads, hara Download button.
+- App page: rating / downloads / platform / version ki patti, hara button, Share… (phone ka native share).
+- Home par rows: Top free, Top paid, Top rated, Editors' choice, Recently viewed.
+
+VERSION 9 MEIN NAYA
+- Upload form mein "What's new" aur "App size" ke naye boxes (user submissions mein bhi).
+- App page: lambi description par "Read more", "What's new" box, stats patti mein size.
+- Neeche daayen "↑" button (upar jaane ke liye) aur keyboard par "/" dabane se search khulta hai.
+
+VERSION 10 MEIN NAYA
+1 Notify me: app page par "Notify me" dabao; app update (version / What's new badle) ho to home par "Updated apps you follow" dikhta hai.
+2 Compare: app page par "Compare" (max 3), neeche "Compare" button se side-by-side table.
+3 Tags: upload form mein Tags; home par #tag chips se filter.
+4 Search suggestions: type karte hi app ke naam aur pichhli searches.
+5 Helpful: review par "Helpful" button; zyada helpful review upar.
+6 Developer page: app par developer ka naam dabao -> uske saare apps.
+7 Language: upload form mein Languages; chips se filter.
+
+ZAROORI: firestore.rules naya hai (helpful collection). Firebase Console -> Firestore -> Rules mein
+is file ka poora text paste karke Publish karo, warna "Helpful" save nahi hoga.
+
+VERSION 11 MEIN NAYA
+8  Dashboard: "Downloads - last 14 days" ka graph (naye taps ke hisaab se; purane taps ka din nahi pata hota).
+9  Announcement banner: Dashboard ke neeche "Announcement banner" mein likho -> sabko upar dikhta hai (user X se band kar sakta hai).
+10 Scheduling: upload form mein "Go live on" tarikh. Us tak app sirf aapko dikhta hai (badge "Goes live ...").
+   Dhyan: ye site mein chhupata hai, database mein data phir bhi hota hai.
+11 Coupon: Dashboard mein har line "NOVA20 20%" ya "FLAT50 ₹50". Cart mein user code lagata hai, bachat dikhti hai.
+   Store payment nahi leta, isliye developer ke page par code chalana aapki zimmedari hai.
+12 Backup: Dashboard mein "Download backup (JSON)".
+
+ZAROORI: firestore.rules naya hai (site collection). Firebase Console -> Firestore -> Rules mein poora text paste karke Publish karo.
+
+VERSION 12 MEIN NAYA
+13 Report status: login ke baad footer mein "My reports" -> user ko dikhta hai ki uski report par kya hua
+   (Under review / App removed / No action needed). Purani galti bhi theek ki: ek user ki nayi report
+   uski pichhli reports ko mita deti thi.
+14 App safety: upload form mein "Permissions" aur "Age rating". App page par "App safety" box.
+Firestore rules mein is version mein koi badlav nahi.
+
+
+VERSION 13: SAB APPS FREE
+  - Store ab sirf free apps ke liye hai. Price ka option form mein "Free" par lock hai.
+  - Paid filter, price sort, Today's Deals, Cart aur Coupon hata diye gaye hain (unka koi kaam nahi).
+  - Firebase -> Firestore -> Rules mein firestore.rules ka naya poora text paste karke Publish karo.
+    Isse database bhi koi paid price (0 se zyada) save hone nahi dega, admin se bhi nahi.
+
+VERSION 15: MEDIAFIRE APK LINK + YOUTUBE
+  - APK upload button nahi hai. "APK / download link" ke neeche MediaFire ka button-link hai
+    (https://app.mediafire.com/folder/myfiles): wahan APK upload karo, Share/Copy link karo, link form mein paste karo.
+  - Naya optional box "YouTube video or channel link": admin aur users dono (submit form mein bhi) daal sakte hain.
+    Video link ho to app page par video chalta hai (dabane par); channel link ho to "Visit channel" button.
+  - Firestore rules mein koi badlav nahi.
+
+VERSION 16: MEDIAFIRE BUTTON SAB KE LIYE
+  - APK link ke upar hara button "MediaFire kholo aur apna APK upload karo" + 4 steps.
+    Admin form aur users ke "Submit app" form dono mein. Har koi apne MediaFire account mein APK rakhta hai
+    aur file ka Share link paste karta hai.
+  - Dhyan: aapka diya link (app.mediafire.com/folder/myfiles) MediaFire ka "My Files" page hai, jo har
+    insaan ko uska apna account kholta hai. Agar kisi ko na khule to mediafire.com se bhi ja sakte hain.
+
+VERSION 17: DEVELOPER ACCOUNT + MENU
+  - Header mein naya "👤 Menu" button: Sign in, Saved apps, Add your AI, My reports, Install app, Language,
+    "How to use", About/Contact/Privacy/Terms aur Sign out (confirm ke saath). Footer tak scroll nahi karna padta.
+  - App dalne se pehle Developer account: user naam + tick (+ optional link) bharta hai -> "pending".
+    Aap Reviews/Approvals (📝) mein "Developer accounts" mein Approve/Reject karte ho. Approve hone par hi "Add your AI" khulta hai.
+    Developer ka naam locked hota hai aur apps par wahi dikhta hai.
+  - firestore.rules naya hai (developers collection + submissions ab sirf approved developer likh sakta hai).
+    Firebase -> Firestore -> Rules mein poora text paste karke Publish karo. Bina Publish ke naye rule kaam nahi karenge.
+  - Jin users ke app pehle se live hain, unhe bhi naya app/edit ke liye developer account banana padega.
+
+VERSION 18: NAYE FEATURES
+  1 Search mein 🎤 voice search (Hindi/English, jahan browser support kare).
+  2 Menu mein "Follow us": YouTube, Telegram, Instagram, WhatsApp channel (firebase-config.js ke links se).
+  3 Menu mein "Share this store" (phone ka share menu, nahi to WhatsApp).
+  4 Menu mein "Send feedback / idea": user likhta hai -> aapko Approvals (📝) mein "Feedback" section mein dikhta hai, "Done" se hatao.
+  5 Pehli baar aane wale ko upar ek patti: "Menu mein sab kuch hai" (Got it dabane par chali jati hai).
+  ZAROORI: firestore.rules naya hai (feedback collection). Firebase Rules mein paste karke Publish karo.
+
+VERSION 19: DEVELOPER UPDATE OPTION
+  - Developer ke "Your AI apps" mein jo app live hai uske saamne "⬆ Post update" button.
+    Naya version + "What's new" (zaroori), naya APK link, size, YouTube (optional).
+  - Update Approvals (📝) mein "⬆ UPDATE: vX — ..." ke saath aata hai. Approve karne par naya version live hota hai,
+    tab tak purana app chalta rehta hai.
+  - App page par "Version history" (pichhle 5 updates). "Notify me" wale users ko update ka alert milta hai.
+  - Admin form mein version badalne par history mein apne aap judta hai.
+  - Ek purani badi galti theek ki: approve/reject karte waqt user ke baaki apps ka data mit sakta tha
+    (database ka "items" poora overwrite ho jata tha). Ab sirf wahi app badalta hai.
+  - firestore.rules mein koi badlav nahi.
+
+VERSION 20: YOUTUBE / SOCIAL LINKS APNE HAATH SE LAGAO-HATAO
+  - Dashboard (📊) mein naya "YouTube & social links": YouTube channel, YouTube video, Telegram, Instagram,
+    WhatsApp channel. Bharo + "Save links" = site par lag jata hai. ✕ dabao ya box khaali karke save = hat jata hai.
+  - Channel link: home par "Visit our YouTube channel" button, Menu ke "Follow us" mein aur Contact page par.
+  - Video link: home par video (dabane par chalta hai) aur Menu mein "Latest video".
+  - Ye links database mein save hote hain (site/links), isliye firebase-config.js badalna nahi padta.
+    Database wale links config wale links par bhaari padte hain.
+  - firestore.rules mein koi badlav nahi (site collection pehle se admin-write hai).
+
+VERSION 21: DEVELOPER KE YOUTUBE LINKS + ADMIN HATA SAKTA HAI
+  - App form mein ab do alag optional box: "YouTube video link" aur "YouTube channel link"
+    (developer ke submit form mein bhi, admin form mein bhi).
+  - App page par video chalta hai aur "Visit channel" button aata hai.
+  - Aap (admin) kisi bhi app ka page kholo -> "🗑 Remove YouTube link(s)" -> dono link hat jate hain
+    (developer ke submission se bhi, taaki update bhejne par wapas na aa jayein).
+  - Developer wapas naya link daal sakta hai; wo phir aapki manzoori ke baad hi live hota hai.
+  - firestore.rules mein koi badlav nahi.
+
+VERSION 22: HEADER
+  - Naam ab "AI Nova Store" (pehle "ai nova .store").
+  - 👤 Menu button ab naam ke bilkul aage (sabse left) hai, upar daayen kone mein nahi.
+
+VERSION 23
+  - 👤 Menu button ab upar ki pehli line mein sabse DAAYEN (right) kone mein hai, "AI Nova Store" naam ke saamne.
+  - App card par "NEW" (7 din tak) aur "UPDATED" (update ke 7 din tak) tag.
+  - App page par "Updated: tareekh".
+  - Developer ke "Your AI apps" mein live app ke neeche downloads, rating, ratings ka count.
+  - Android Chrome par kuch second baad neeche "Install" patti (ek baar band karne par dobara nahi aati).
+  - firestore.rules mein koi badlav nahi.
+
+VERSION 24: GOOGLE SEARCH
+  - Google verification tag (head mein), title "AI Nova Store – ...", description, canonical, JSON-LD (naam + aapke YouTube/Instagram/Telegram/WhatsApp), noscript intro text, sitemap.xml.
+  - Steps: zip GitHub par upload -> Search Console mein Verify -> Sitemaps mein "sitemap.xml" Submit -> "URL inspection" mein site ka link daal kar "Request indexing".
+  - Dhyan: robots.txt nahi banayi, kyunki github.io par project site ke liye Google use root se padhta hai, is folder se nahi.
+
+VERSION 25: Google verification ki asli HTML tag (p9-oOgl...) laga di (purani DNS wali token hata di).
